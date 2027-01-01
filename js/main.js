@@ -133,7 +133,7 @@
   if (!reader) {
     if (chosen || location.hash === "#news") {
       const dest = new URL(chosen?.startsWith("staff-") ? "admin.html" : "articles.html", location.href);
-      if (chosen) dest.searchParams.set("article", chosen);
+      if (chosen) { dest.searchParams.set("article", chosen); dest.hash = location.hash; }
       location.replace(dest.href);
     }
     return;
@@ -167,18 +167,109 @@
   function layout() { toc.open = !compact.matches; }
   layout();
   compact.addEventListener("change", layout);
-  search.addEventListener("input", () => {
-    const term = search.value.trim().toLowerCase();
-    let hits = 0;
-    for (const t of templates) {
-      const a = links.get(t.id);
-      a.hidden = !t.content.textContent.toLowerCase().includes(term);
-      if (!a.hidden) hits++;
+  const index = new Map();
+  const searchable = root => [...root.querySelectorAll("h1,h2,h3,h4,p,li,tr,pre,dt,dd")]
+    .filter(n => !n.matches("li:has(p),li:has(ul),li:has(ol)"));
+  const controls = new Map();
+  for (const t of templates) {
+    const records = [];
+    let heading = "";
+    let number = 0;
+    for (const node of searchable(t.content)) {
+      const level = /^H[234]$/.test(node.tagName);
+      if (level) {
+        node.id ||= t.id + "-part-" + (++number);
+        heading = node.id;
+      }
+      const text = node.textContent.replace(/\s+/g, " ").trim();
+      records.push({text, key:text.toLowerCase(), heading, level:level ? node.tagName : ""});
     }
-    for (const group of directory.children) group.hidden = !group.querySelector("a:not([hidden])");
+    index.set(t.id, records);
+    const nav = document.createElement("div");
+    nav.className = "outline";
+    const results = document.createElement("div");
+    results.className = "passages";
+    links.get(t.id).after(nav, results);
+    controls.set(t.id, {nav,results});
+  }
+  function appendMatch(parent, text, term) {
+    const value = text.toLowerCase();
+    let start = 0, pos;
+    while (term && (pos = value.indexOf(term, start)) !== -1) {
+      const mark = document.createElement("mark");
+      mark.textContent = text.slice(pos, pos + term.length);
+      parent.append(text.slice(start, pos), mark);
+      start = pos + term.length;
+    }
+    parent.append(text.slice(start));
+  }
+  function highlight(term) {
+    for (const mark of articleContent.querySelectorAll("mark.search-hit")) mark.replaceWith(mark.textContent);
+    articleContent.normalize();
+    if (!term) return;
+    const walker = document.createTreeWalker(articleContent, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) if (walker.currentNode.data.toLowerCase().includes(term)) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const parts = document.createDocumentFragment();
+      appendMatch(parts, node.data, term);
+      parts.querySelectorAll("mark").forEach(m => m.className = "search-hit");
+      node.replaceWith(parts);
+    }
+  }
+  function refreshSearch() {
+    const term = search.value.trim().toLowerCase();
+    const aside = search.closest("aside");
+    aside.scrollTop = 0;
+    let hits = 0;
+    for (const [id, rows] of index) {
+      const a = links.get(id);
+      const {results} = controls.get(id);
+      results.replaceChildren();
+      const matches = term ? rows.filter(row => row.key.includes(term)) : [];
+      a.hidden = !!term && !matches.length;
+      if (a.hidden) continue;
+      hits++;
+      if (!term) continue;
+      const render = row => {
+        const link = document.createElement("a");
+        link.href = a.href + (row.heading ? "#" + row.heading : "");
+        link.className = "excerpt";
+        const pos = row.key.indexOf(term);
+        const from = Math.max(0, pos-19), end = pos+term.length+35;
+        appendMatch(link, (from ? "…" : "") + row.text.slice(from,end) + (row.text.length>end?"…":""),term);
+        link.dataset.match = String(rows.indexOf(row));
+        results.append(link);
+      };
+      matches.slice(0,3).forEach(render);
+      if (matches.length>3) {
+        const more=document.createElement("button");
+        more.textContent="再看 "+(matches.length-3)+" 处匹配";
+        more.onclick=()=>{more.remove(); matches.slice(3).forEach(render);};
+        results.append(more);
+      }
+    }
+    for (const group of directory.children) group.hidden = !group.querySelector(":scope > a:not([hidden])");
     document.getElementById("no-hit").hidden = hits > 0;
-  });
-  function display(id, scroll) {
+    highlight(term);
+  }
+  search.addEventListener("input", refreshSearch);
+  function outline() {
+    for (const [id, {nav}] of controls) {
+      nav.replaceChildren();
+      if (id !== activeArticleId) continue;
+      for (const row of index.get(id)) {
+        if (!row.level) continue;
+        const link = document.createElement("a");
+        link.href = links.get(id).href + "#" + row.heading;
+        link.textContent = row.text;
+        link.className = "level-" + row.level;
+        if (link.hash === location.hash) link.setAttribute("aria-current","location");
+        nav.append(link);
+      }
+    }
+  }
+  function display(id, scroll, match) {
     if (lightbox.open) closeLightbox();
     activeArticleId = links.has(id) ? id : templates[0].id;
     const t = document.getElementById(activeArticleId);
@@ -189,10 +280,23 @@
     document.getElementById("category").textContent = t.dataset.group;
     articleContent.replaceChildren(t.content.cloneNode(true));
     prepareArticleImages();
+    outline();
+    highlight(search.value.trim().toLowerCase());
     if (compact.matches) toc.open = false;
-    if (scroll) {
-      articleContent.focus({preventScroll:true});
-      window.scrollTo({top:0,behavior:"instant"});
+    let target = document.getElementById(location.hash.slice(1));
+    if (match !== undefined) {
+      const rows = searchable(articleContent);
+      target = rows[Number(match)] || target;
+    }
+    if (scroll) articleContent.focus({preventScroll:true});
+    if (target && articleContent.contains(target)) {
+      target.scrollIntoView({block:"start",behavior:"instant"});
+    } else if (scroll) window.scrollTo({top:0,behavior:"instant"});
+    if (!compact.matches && !scroll) {
+      const aside = selected.closest("aside");
+      const active = aside.querySelector('[aria-current="location"]') || selected;
+      const offset = active.getBoundingClientRect().top - aside.getBoundingClientRect().top;
+      if (offset > aside.clientHeight - 60) aside.scrollTop += offset - 100;
     }
   }
   reader.addEventListener("click", e => {
@@ -202,8 +306,8 @@
     const id = url.searchParams.get("article");
     if (url.pathname !== location.pathname || url.origin !== location.origin || !links.has(id)) return;
     e.preventDefault();
-    if (id !== activeArticleId) history.pushState({}, "", url);
-    display(id, true);
+    if (url.href !== location.href) history.pushState({}, "", url);
+    display(id, true, a.dataset.match);
   });
   window.addEventListener("popstate", () => display(new URLSearchParams(location.search).get("article"), true));
 
@@ -279,7 +383,6 @@
     shareButton.addEventListener("click", function () {
       if (!activeArticleId) return;
       var shareUrl = new URL(window.location.href);
-      shareUrl.hash = "";
       shareUrl.searchParams.set("article", activeArticleId);
       var link = shareUrl.toString();
       var originalText = shareButton.textContent;

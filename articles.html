@@ -27,7 +27,7 @@
     <aside>
       <details id="toc" open>
         <summary>玩家指南与公告</summary>
-        <input type="search" id="find" aria-label="搜索标题和正文" placeholder="搜索标题、命令或问题">
+        <input type="search" id="find" aria-label="搜索标题和正文" placeholder="搜命令、问题或关键词">
         <nav id="directory" aria-label="文章列表"></nav>
         <p id="no-hit" hidden>没有找到相关文章，请换个关键词。</p>
         <a class="cross" href="admin.html">腐竹与官吏手册 →</a>
@@ -68,8 +68,8 @@
     </div>
   </footer>
 
-<template id="article-welcome" data-group="入服与规则">
-  <h1>三国时代 - 入群必看</h1>
+<template id="article-welcome" data-group="入服与账号">
+<h1>三国时代 - 入群必看</h1>
   <p class="article-lead">欢迎来到 MC 三国时代。进入服务器前，请阅读以下特色与规则，并与其他玩家共同维护良好的游戏环境。</p>
   <h2>服务器特色</h2>
   <ul>
@@ -84,8 +84,8 @@
   <p>请遵守规则、尊重其他玩家。祝你在三国时代游玩愉快！</p>
 </template>
 
-<template id="article-join" data-group="入服与规则">
-  <h1>如何加入服务器</h1>
+<template id="article-join" data-group="入服与账号">
+<h1>如何加入服务器</h1>
   <p class="article-lead">MC 三国时代支持 Java 与基岩版互通，请使用服务器当前支持的游戏版本 <strong>1.21.11</strong>（相近版本也可游玩）。</p>
   <h2>Java 版</h2>
   <p>在多人游戏中添加服务器，地址填写 <code>mc.ithink537.top</code>，无需填写端口。</p>
@@ -97,8 +97,20 @@
   <p>玩家交流群：QQ群 <strong>1091127792</strong>。</p>
 </template>
 
-<template id="article-menu" data-group="玩家指南">
-  <h1>选国与游戏菜单</h1>
+<template id="article-account" data-group="入服与账号">
+<h1>登录、改密与角色异常</h1>
+<h2>第一次注册和再次登录</h2>
+<p>AuthMe 会在游戏内提示当前需要哪一步。提示注册时按提示输入<code>/register 新密码 再输一次新密码</code>，提示登录时输入<code>/login 密码</code>。不要照抄占位文字。密码不要与其他网站共用，不要发到群聊、AI 对话或截图里。若已自动验证，不必重复注册。</p>
+<h2>忘记密码或被提示已经注册</h2>
+<p>核对大小写、基岩版名称前缀和上次登录方式。换端后背包、国籍、钱一起消失，先停下交易，可能进入了另一角色。把两次使用的游戏名、时间和错误提示私下交给官吏。请勿注销重建或让他人替你登录。</p>
+<h2>改密码与下线</h2>
+<p>已登录且允许改密时使用<code>/changepassword 旧密码 新密码</code>。在公用设备离开前输入<code>/logout</code>并退出客户端。怀疑账号异常时记录时间并私下联系腐竹，不要向任何人发送验证码。</p>
+<h2>黑屏、卡在选国大厅或前缀不对</h2>
+<p>先完成登录再用<code>/nation</code>，选魏、蜀或吴。已选国但不能跨出大厅时，重登一次，记录拦截提示和所选国家。若只是聊天前缀不对，一并附上计分板截图。不要重复选国尝试改组。</p>
+</template>
+
+<template id="article-menu" data-group="入服与账号">
+<h1>选国与游戏菜单</h1>
   <p class="article-lead">登录成功后打开聊天栏。Java 版默认按 T，基岩版点击聊天按钮。输入命令时请保留开头的半角斜杠。</p>
   <h2>第一步 · 选择国籍</h2>
   <p>输入 <code>/nation</code> 打开国籍菜单。红色羊毛代表魏，绿色代表蜀，黄色代表吴。确认后左键单击或触屏点选，选定后不能自行改国。</p>
@@ -116,17 +128,123 @@
     <li><strong>圈地上限</strong> · <code>/res limits</code> 查看可申请的范围。</li>
     <li><strong>领地市场</strong> · 点开在售领地查看位置、卖家和总价，确认后购买。</li>
   </ul>
-  <h2>前往资源世界</h2>
-  <p>选国后在 <code>/menu</code> 点击「资源世界」，当前窗口会换成传送点列表。点击指南针前往，点左下角箭头返回，点时钟刷新。也可以输入 <code>/resource</code> 打开列表，或 <code>/resource list</code> 查看名称。</p>
-  <p>例如输入 <code>/resource 白桦营地</code>。初始站点还有西南林地和东北高地，名称以游戏内列表为准。落点被堵时请换一个站点并告诉官吏。出发前确认主城已开放，使用 <code>/capital</code> 返回。</p>
-  <h2>跨区与传送</h2>
-  <p>使用 <code>/tp 玩家名</code> 前往对方身边。拜访前建议先用 <code>/tpa 玩家名</code> 征求同意。进入有名称的领地或保护区，聊天栏会显示欢迎消息。游戏中还有不定时的「你知道吗？」提示。</p>
   <h2>遇到问题</h2>
-  <p>如果提示没有权限，请向玩家群提供游戏名、所在世界、操作时间、输入的命令和报错截图。请遮住登录密码，别发送注册或登录命令的完整截图。</p>
+  <p>如果提示没有权限，请向玩家群提供游戏名、所在世界、操作时间、输入的命令和报错截图。请遮住登录密码，别发送注册或登录命令的完整截图。</p><h2>菜单书丢失或右键无效</h2>
+<p>先登录选国。腾出背包空位，输入<code>/menu item</code>或<code>/menuitem</code>。已有菜单书时不会再送第二本。主手拿书对空气右键，基岩端用物品交互键。也可以直接<code>/menu</code>。死亡后重生会再检查菜单书，石具不重复发放。</p>
+<h2>菜单里的操作入口</h2>
+<p>前往主城、资源点、拜访玩家请看交通。圈地、我的领地和挂牌请看领地系统。余额、国库与玩家商店请看经济。搜索命令时保留斜杠，例如<code>/resource</code>。</p>
 </template>
 
-<template id="article-land" data-group="玩家指南">
-  <h1>第一次圈地与合建</h1>
+<template id="article-commands" data-group="入服与账号">
+<h1>玩家命令速查</h1>
+<p>看见“无权限”时，先查登录、国籍、世界与领地状态。下列名字和材料是示例。点左侧小标题按用途查找。</p>
+<h2>入服与帮助</h2>
+<ul class="reference">
+<li><code>/register 密码 重复密码</code> · 只在 AuthMe 注册提示下使用。</li>
+<li><code>/login 密码</code> · 登录。简写 /l。</li>
+<li><code>/changepassword 旧密码 新密码</code> · 仅在自己设备上操作。</li>
+<li><code>/logout</code> · 登出。</li>
+<li><code>/nation</code> · 选择魏、蜀、吴。</li>
+<li><code>/menu</code> · 打开菜单。</li>
+<li><code>/menuitem</code> · 领菜单书，另可 /menu item。</li>
+<li><code>/guide</code> · 常用命令。</li>
+<li><code>/ai tell 问题</code> · 向小七提问。</li>
+<li><code>/ai status</code> · 检查小七是否在线。</li>
+</ul>
+<h2>交通与家</h2>
+<ul class="reference">
+<li><code>/capital</code> · 返回主城。</li>
+<li><code>/resource</code> · 打开传送点。也可用 /resource menu。</li>
+<li><code>/resource list</code> · 查看当前点名。</li>
+<li><code>/resource 名称</code> · 直接前往。</li>
+<li><code>/spawn</code> · 回出生点。</li>
+<li><code>/warp</code> · 查看公共地标。</li>
+<li><code>/warp 名称</code> · 前往已开放地标。</li>
+<li><code>/sethome</code> · 在脚下设家。</li>
+<li><code>/home</code> · 回家。</li>
+<li><code>/delhome 名称</code> · 删除指定家。</li>
+<li><code>/tp 玩家</code> · 直接传送前先征得同意。</li>
+<li><code>/tpa 玩家</code> · 发送请求。</li>
+<li><code>/tpaccept</code> · 同意请求。</li>
+<li><code>/tpdeny</code> · 拒绝请求。</li>
+</ul>
+<h2>领地与合建</h2>
+<ul class="reference">
+<li><code>/res limits</code> · 查看名额和尺寸。</li>
+<li><code>/res select 4 3 4</code> · 以当前位置为中心选区。</li>
+<li><code>/res select size</code> · 查看选区。</li>
+<li><code>/res create 名称</code> · 创建并扣费。</li>
+<li><code>/res list</code> · 查看已有领地。</li>
+<li><code>/res info</code> · 检查脚下领地。</li>
+<li><code>/res tp 名称</code> · 在获准时传送。</li>
+<li><code>/res pset Steve build true</code> · 允许指定好友施工。false 拒绝，remove 清除独立规则。</li>
+<li><code>/res pset Steve container true</code> · 另授容器权限。</li>
+<li><code>/res market list sell</code> · 查看挂牌。</li>
+<li><code>/res market info 名称</code> · 检查报价。</li>
+<li><code>/res market sell 名称 总价</code> · 卖方挂牌。</li>
+<li><code>/res market unsell 名称</code> · 撤回。</li>
+<li><code>/res market buy 名称</code> · 买方购买，可能立即扣款。</li>
+</ul>
+<h2>创世神与施工</h2>
+<ul class="reference">
+<li><code>//wand</code> · 木斧选区工具。</li>
+<li><code>//pos1</code> · 按站位确定第一点。</li>
+<li><code>//pos2</code> · 按站位确定第二点。</li>
+<li><code>//size</code> · 查看选区大小。</li>
+<li><code>//set stone</code> · 填充普通石头，另可 /buildset stone。</li>
+<li><code>//replace stone glass</code> · 把石头换成玻璃，另可 /buildreplace stone glass。</li>
+</ul>
+<h2>铜钱、商店和上缴</h2>
+<ul class="reference">
+<li><code>/balance</code> · 查余额。</li>
+<li><code>/balancetop</code> · 余额排行。</li>
+<li><code>/pay 玩家 金额</code> · 直接转账。</li>
+<li><code>/qs find 材料</code> · 找店。</li>
+<li><code>/qs buy</code> · 店主收购。</li>
+<li><code>/qs sell</code> · 店主出售。</li>
+<li><code>/qs price 单价</code> · 修改单价。</li>
+<li><code>/supply</code> · 按主手询价。</li>
+<li><code>/supply WHEAT</code> · 查材料报价。</li>
+<li><code>/supply menu</code> · 图形化上缴。</li>
+<li><code>/supply 数量</code> · 只生成报价。</li>
+<li><code>/supply confirm</code> · 确认上一笔有效报价。</li>
+</ul>
+<h2>聊天和日常功能 · 按权限开放</h2>
+<ul class="reference">
+<li><code>/list</code> · 查看在线玩家。</li>
+<li><code>/msg 玩家 内容</code> · 私聊。请勿发送密码或敏感信息。</li>
+<li><code>/r 内容</code> · 回复最近会话，先确认收件人。</li>
+<li><code>/ignore 玩家</code> · 按权限屏蔽消息，必要时向官吏举报。</li>
+<li><code>/mail read</code> · 查看留言。</li>
+<li><code>/mail send 玩家 内容</code> · 给离线好友留言。</li>
+<li><code>/ping</code> · 查看延迟。</li>
+<li><code>/afk</code> · 切换暂离状态。</li>
+<li><code>/rules</code> · 查看已配置规则，另见主页玩家必读。</li>
+<li><code>/help</code> · 查帮助。</li>
+<li><code>/scoreboard toggle</code> · 按权限切换侧边栏。</li>
+<li><code>/iteminfo</code> · 手持物品查看 ChestShop 商品信息。</li>
+<li><code>/shopinfo</code> · 对准商店查看详情。</li>
+</ul>
+</template>
+
+<template id="article-travel" data-group="交通与世界">
+<h1>主城、资源世界与玩家传送</h1><h2>前往资源世界</h2>
+  <p>选国后在 <code>/menu</code> 点击「资源世界」，当前窗口会换成传送点列表。点击指南针前往，点左下角箭头返回，点时钟刷新。也可以输入 <code>/resource</code> 打开列表，或 <code>/resource list</code> 查看名称。</p>
+  <p>例如输入 <code>/resource 白桦营地</code>。名称以游戏内列表为准。落点被堵时请换一个站点并告诉官吏。出发前确认主城已开放，使用 <code>/capital</code> 返回。</p>
+  <h2>跨区与传送</h2>
+  <p>使用 <code>/tp 玩家名</code> 前往对方身边。拜访前建议先用 <code>/tpa 玩家名</code> 征求同意。进入有名称的领地或保护区，聊天栏会显示欢迎消息。游戏中还有不定时的「你知道吗？」提示。</p>
+  <h2>回主城、回家和回出生点的区别</h2>
+<p><code>/capital</code>前往本服主城。<code>/spawn</code>前往 EssentialsXSpawn 配置的出生点。<code>/warp</code>列出获准访问的公共地标，<code>/warp 名称</code>前往地标。资源点单独用<code>/resource menu</code>。列表没有的站点可能已改名或撤下。</p>
+<h2>设置家和删除旧家</h2>
+<p>站在自家安全地板上用<code>/sethome</code>，到附近测试<code>/home</code>。服务器允许命名时用<code>/sethome 名称</code>和<code>/home 名称</code>。<code>/delhome 名称</code>会删除家坐标，先记下位置。设置家不会自动购买领地。</p>
+<h2>拜访、同意与拒绝</h2>
+<p>菜单的「拜访玩家」发送请求。接收方看清名字再用<code>/tpaccept</code>同意或<code>/tpdeny</code>拒绝。对方下线、请求过期或落脚点不安全时请重新确认。基岩名须保留前缀。传送不会授予建造或开箱权。</p>
+<h2>资源点堵塞、掉入危险区或死亡</h2>
+<p>换一个站点，记录世界、站点和脚下坐标，联系官吏处理。出门前记好回家命令和采集点。死亡后提供时间、坐标和物品信息，掉落物有时限，无法保证找回。不要在落点围墙、埋陷阱或堵路。</p>
+</template>
+
+<template id="article-land" data-group="领地系统与建设">
+<h1>第一次圈地与合建</h1>
   <p class="article-lead">先选国，再找地。以下用 <code>JianYe</code> 作领地名，用 <code>Steve</code> 作好友名，输入时换成自己的内容。领地名使用英文字母、数字、短横线或下划线。</p>
   <h2>用菜单圈地</h2>
   <ol>
@@ -144,10 +262,6 @@
     <li>用 <code>/res list</code> 检查名下领地，在房屋各层用 <code>/res info</code> 核对保护范围。</li>
   </ol>
   <p>也可以手持木锄，左、右键分别选取两个对角点，再检查选区。按体积计费时，长 16、宽 16、高 12 格共 3072 格，按每格 1 铜钱计算，费用为 3072 铜钱。魏、蜀、吴公民每人最多 5 块，每块最大长 32、宽 32、高 64 格。</p>
-  <h2>用 WorldEdit 施工</h2>
-  <p>选国后可以直接在允许建造的野外施工，不必先买地。进入他人领地需取得相应权限，公共建筑保护区内不能放置或破坏方块。使用木斧选区，或站在两个对角分别输入 <code>//pos1</code>、<code>//pos2</code>。木锄用于圈地，木斧用于施工。</p>
-  <p>例如用 <code>//set stone</code> 填充石头，或用 <code>//replace stone glass</code> 把石头换成玻璃。选区必须是体积不超过 32768 格的长方体。单次实际修改超过 300 格会整次取消，缩小选区再试。</p>
-  <p class="warning">普通玩家需自备目标材料，原方块不会返还。只支持普通实心方块、玻璃和空气，不能改动容器或受保护区。请先小范围试用。</p>
   <h2>只让好友帮忙建造</h2>
   <p>站在自己的领地里，输入 <code>/res pset Steve build true</code>。需要让对方开箱时，再单独输入 <code>/res pset Steve container true</code>。</p>
   <p>要明确禁止对方建造或开箱，把对应命令末尾的 <code>true</code> 改成 <code>false</code>。请好友实际试一次，确认权限符合预期。</p>
@@ -155,11 +269,29 @@
   <p>卖家在「我的领地」中选择地块，点「挂牌出售」，用数字键输入总价并确认。先搬走私人物品。成交前可在同一位置撤回挂牌。</p>
   <p>买家打开「领地市场」，核对领主、世界、范围和总价。有传送权限时可先实地查看。点击购买并确认，若卖家改价，请刷新后重新核对。市场空白时表示暂无挂牌。</p>
   <p>用命令时，输入 <code>/res market list sell</code> 查在售领地，用 <code>/res market info JianYe</code> 核实范围和售价。买方确认后输入 <code>/res market buy JianYe</code>。</p>
-  <p>卖方先搬走私人物资，再用 <code>/res market sell JianYe 800</code> 按总价 800 挂牌。尚未成交时用 <code>/res market unsell JianYe</code> 撤下。示例价格仅供演示。</p>
+  <p>卖方先搬走私人物资，再用 <code>/res market sell JianYe 800</code> 按总价 800 挂牌。尚未成交时用 <code>/res market unsell JianYe</code> 撤下。示例价格仅供演示。</p><h2>好友离开、权限收回和领地易主</h2>
+<p>在自己的领地内用<code>/res pset Steve build false</code>禁止施工，<code>/res pset Steve container false</code>禁止开箱。<code>remove</code>移除单独规则后会回到继承结果，请让对方复测。交割前另行保管箱内物资并核对权限。买方接手后重新检查授权。</p>
+<h2>已有五块、买地失败、准备迁居</h2>
+<p>先查<code>/res list</code>和<code>/res limits</code>，核对名额、三维尺寸、余额与卖家最新挂牌。已满时先完成转让再买入。撤回挂牌不会释放名额。删家、撤单和删除保护是三件事，需拆分或删除保护时先找官吏评估。</p>
+<h2>进门没有欢迎语</h2>
+<p>停在原地不会反复提示。离开区域后再进入，使用<code>/res info</code>核对名字。看不到欢迎语不代表这里没有公共保护。</p>
 </template>
 
-<template id="article-trade" data-group="玩家指南">
-  <h1>国库上缴、转账与开店</h1>
+<template id="article-build" data-group="领地系统与建设">
+<h1>野外施工与创世神</h1><h2>用 WorldEdit 施工</h2>
+  <p>选国后可以直接在允许建造的野外施工，不必先买地。进入他人领地需取得相应权限，公共建筑保护区内不能放置或破坏方块。使用木斧选区，或站在两个对角分别输入 <code>//pos1</code>、<code>//pos2</code>。木锄用于圈地，木斧用于施工。</p>
+  <p>例如用 <code>//set stone</code> 填充石头，或用 <code>//replace stone glass</code> 把石头换成玻璃。选区必须是体积不超过 32768 格的长方体。单次实际修改超过 300 格会整次取消，缩小选区再试。</p>
+  <p class="warning">普通玩家需自备目标材料，原方块不会返还。只支持普通实心方块、玻璃和空气，不能改动容器或受保护区。请先小范围试用。</p>
+  <h2>填充、替换和清空</h2>
+<p>在自己能施工的地方先试 2 × 2 × 2。<code>/buildset stone</code>等同<code>//set stone</code>，<code>/buildreplace stone glass</code>等同<code>//replace stone glass</code>。<code>//replace stone air</code>会直接移除匹配石头，旧块不会掉落。先核对<code>//size</code>，不要指望普通版操作能用原生撤销。</p>
+<h2>明明只有几块石头却超限</h2>
+<p>选区必须是长方体且体积不超过 32768 格，实际发生变化的格数最多 300。300 格需要备足对应数量的普通方块。附加属性不同的物品可能不计入材料。遇到容器、特殊方块、未加载区块、越界或没有权限的格子，先缩小选区。</p>
+<h2>能开箱却不能改墙</h2>
+<p>开箱、放置、破坏是不同权限。若选区跨过保护边界，先确认<code>/res info</code>和当前世界。公共区域联系官吏，不要绕过保护。木锄圈地，木斧施工。</p>
+</template>
+
+<template id="article-trade" data-group="经济与交易">
+<h1>铜钱、转账与国库上缴</h1>
   <p class="article-lead">涉及钱款的命令可能立即成交。下文的玩家名和金额都是示例，功能与费用以服内实际开放情况为准。</p>
   <h2>直接从菜单上缴</h2>
   <p>把物品放在快捷栏，打开 <code>/menu</code> →「上缴国库」，点选物品切换主手，再选择 1 个、最多 16 个或主手全部。核对物品与总价后点击绿色羊毛确认，红色羊毛取消。也可以输入 <code>/supply menu</code>。</p>
@@ -178,7 +310,16 @@
     <li>例如向 Steve 转 1，输入 <code>/pay Steve 1</code>。如果出现二次确认，先核对收款人和金额。</li>
     <li>双方各查一次余额。对方确认收到后再支付余款。若没有回执，先查账，避免重复付款。</li>
   </ol>
-  <h2>在箱子商店买卖</h2>
+  <h2>查余额与排行榜</h2>
+<p><code>/balance</code>查自己，<code>/balancetop</code>查排行。转账、圈地和商店共用 EssentialsX 铜钱余额。排行榜可能需要刷新，到账以账户实际变化为准。不要使用<code>/sell</code>上缴。</p>
+<h2>报价失效、满仓或耐久不足</h2>
+<p>确认主手数量够用、耐久已修复、容器与收纳袋已清空。附魔等不会另行加价。改价或超过 30 秒后重新报价。满仓先联系官吏，尝试小数量前先检查上一笔是否已成交。</p>
+<h2>已扣物品却没收到钱</h2>
+<p>停下操作，记录游戏名、时间、物品 ID、数量、报价与余额变化。让官吏核对流水后再决定处理方式。不要同时申请多次补发。</p>
+</template>
+
+<template id="article-shop" data-group="经济与交易">
+<h1>箱子商店与交易纠纷</h1><h2>在箱子商店买卖</h2>
   <p>看清招牌上的交易方向。店主<strong>出售</strong>时，你付钱拿货。店主<strong>收购</strong>时，你交货收钱。先核对物品、附魔、每份数量和每份价格。</p>
   <p>在 QuickShop 商店，空手左键轻点箱子，按聊天提示输入数量。基岩版用攻击键轻点一次，别长按。如果没有数量提示，先确认商店类型，别反复点击。</p>
   <h2>开一家出售店</h2>
@@ -187,11 +328,28 @@
     <li>开店权限开放后，在自己有建造权的地方放一个单箱，给商店牌留出空间。</li>
     <li>手持要卖的物品轻点箱子，看到 QuickShop 询价后按提示输入售价。检查生成的商店牌，再把同款商品放入箱中。</li>
     <li>请朋友试买一份，核对库存和到账金额。朋友无法交易时，请管理员检查领地保护与商店权限，别直接开放所有箱子。</li>
-  </ol>
+  </ol><h2>收购和出售方向</h2>
+<p>看准店主是在卖给你，还是在收你的货。QuickShop 面向自己的商店时，可按授权用<code>/qs buy</code>切到店主收购、<code>/qs sell</code>切到店主出售，<code>/qs price 单价</code>改价。操作前备好费用，先用一件测试。<code>/qs find 材料</code>查附近商店。</p>
+<h2>无法开店或点击没反应</h2>
+<p>先区分带牌子的 ChestShop 和 QuickShop，别在同一箱叠加。检查是否为自己的箱子、领地允许交互、主手商品与库存一致、可用资金足够、背包有空位。基岩版注意区分攻击和使用键。</p>
+<h2>交易纠纷或想撤店</h2>
+<p>停下重复点击。记下店主、世界、坐标、商品、方向、每份数量与总价，截图联系官吏。撤店前先保管货物，核对商店插件和拥有者。不要直接砸掉争议箱。</p>
+</template>
+
+<template id="article-help" data-group="社区与求助">
+<h1>问小七、举报与求助</h1>
+<h2>向 AiPlayer 提问</h2>
+<p>聊天中点名小七，或用<code>/ai tell 怎么去资源世界</code>单独提问。<code>/ai help</code>看帮助，<code>/ai status</code>检查状态。走路和观察是灰色提示。小七没有破坏方块权限，不会替你拆屋、砍树、采矿或清地。</p>
+<h2>没收到回复或回答过期</h2>
+<p>确认已登录、网络正常、AI 在线。短时间相同问题可能合并。不要向 AI 发送密码、密钥或私人证据。价格以<code>/supply 材料ID</code>为准，站点以<code>/resource list</code>为准。小七不能替你补钱或裁定争议。</p>
+<h2>建筑被毁、物品失窃或遭到骚扰</h2>
+<p>记下时间、所在世界、坐标、方块或物品、相关角色名。保留原现场，避免自行填回或转移物品。聊天纠纷请保留前后文，私下报给官吏。申诉写清时间与处理结果，不在公共频道公开他人信息。</p>
+<h2>报错模板</h2>
+<p>游戏名与平台、时间和时区、世界与坐标、做了什么、预期结果、实际提示、是否扣钱或扣物。截图裁掉登录信息。网络或登录问题可省略坐标。</p>
 </template>
 
 <template id="article-1" data-group="军情公告">
-  <h1>我国家安全部粉碎“伪汉”亡吴阴谋</h1>
+<h1>我国家安全部粉碎“伪汉”亡吴阴谋</h1>
   <h2>——联合魏国开展“净网排爆”专项行动，伪汉方面拒不认罪终尝败果</h2>
   <p class="article-lead">本报特约记者 建业前线报道</p>
   <p>近日，我大吴国家安全部（Ministry of State Security of Wu）紧密依托魏国情报共享机制，雷霆出击，成功粉碎了一起由伪汉势力蓄意策划的“TNT亡吴计划”。此次行动不仅成功排除了重大安全隐患，更缴获并销毁了敌方非法囤积的19112枚TNT炸药，沉重打击了伪汉方面妄自尊大、破坏服务器和平的嚣张气焰。</p>

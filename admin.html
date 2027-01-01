@@ -27,7 +27,7 @@
     <aside>
       <details id="toc" open>
         <summary>管理手册</summary>
-        <input type="search" id="find" aria-label="搜索标题和正文" placeholder="搜索标题、命令或问题">
+        <input type="search" id="find" aria-label="搜索标题和正文" placeholder="搜命令、问题或关键词">
         <nav id="directory" aria-label="文章列表"></nav>
         <p id="no-hit" hidden>没有找到相关文章，请换个关键词。</p>
         <a class="cross" href="articles.html">返回玩家指南 →</a>
@@ -87,10 +87,78 @@
 <li><a href="?article=staff-server">启动失败、卡顿、版本与备份恢复</a></li>
 </ul>
 <h2>谁来处理</h2>
-<p><strong>官吏 admin</strong> 负责现场核实、日常巡查、标记公共区域、资源传送点和国库。<strong>腐竹 serverowner</strong> 负责权限变更、配置、插件、经济补偿、回滚和备份。下文标注「腐竹」的操作若无权限，请转交处理。控制台输入命令时去掉首个斜杠。</p>
+<p><strong>官吏 admin</strong> 负责现场核实、日常巡查、标记公共区域、资源传送点和国库。<strong>腐竹 serverowner</strong> 负责权限变更、配置、插件、经济补偿、回滚和备份。下文标注「腐竹」的操作若无权限，请转交处理。控制台输入命令时去掉首个斜杠。</p><h2>怎么查完整命令</h2>
+<p>上方搜索可以输入<code>/setcapital</code>、<code>/treasury price</code>或“黑屏”。点击高亮片段跳到原文。打开文章后，目录中会展开本文的小标题。优先从“本服专用命令与权限”查起，再查对应插件。玩家的日常操作另见玩家指南。</p>
+<h2>目录范围和权限口径</h2>
+<p>本手册按 Paper 1.21.11 测试环境整理，参考注册命令、别名、可读取的控制台补全、Residence 语言包和本服插件源码。运行时不一定提供全部参数或分支。被禁用、本服未授权、仅控制台或需要额外模块的功能也可能出现在索引。线上版本不同请以该实例帮助和实际授权为准。本文公开可读，不包含后台凭据。</p>
+<h2>权限提示与账号边界</h2>
+<p>值班官吏先查证和止损。可用管理命令由 LuckPerms 和各插件自己的组判定共同决定。管理手册记录测试服注册表中的 1100 个无命名空间的命令标签（包括别名），以及发生同名冲突时保留的前缀入口。不要将这个数字理解为玩家可执行的功能数。</p>
+<h2>错误发生时要记什么</h2>
+<p>先记下时间和时区、世界、坐标、玩家全名、操作前后状态和原始提示。定向复现一次，记录涉及的插件及版本。核实没有其他人在同时处理该单。记录修复命令和执行人，复测后才通知玩家。需要回滚时要分别处理方块、背包、余额、领地和权限。</p>
 </template>
 
-<template id="staff-login" data-group="值班速查">
+<template id="staff-tke" data-group="值班速查">
+<h1>本服专用命令与权限</h1>
+<h2>怎样读参数</h2>
+<p>下面是本服插件和菜单的入口。名称、材料、玩家、数量是占位文字，请替换成实际值。代码中的空格不能省，双斜杠要保留。需要站在世界中或持有物品的操作必须由玩家执行。官吏为 admin，腐竹为 serverowner，公民为 wei、shu 或 wu。</p>
+<h2>TKEGate 与 DeluxeMenus · 入服</h2>
+<ul class="reference">
+<li><code>/nation</code> · 登录后打开选国菜单。</li>
+<li><code>/tkejoin wei</code> · 魏国按钮实际执行的加入命令。</li>
+<li><code>/tkejoin shu</code> · 蜀国按钮。已有国籍不能用来切换。</li>
+<li><code>/tkejoin wu</code> · 吴国按钮。不要把 LuckPerms 改组权限发给玩家。</li>
+<li><code>/tkesethall</code> · 需要 tkegate.sethall，默认 OP。站在新人大厅内设置冻结点，使用未选国账号复测。</li>
+</ul>
+<h2>TKECivic · 菜单和主城</h2>
+<ul class="reference">
+<li><code>/guide</code> · 登录后显示帮助。</li>
+<li><code>/menu</code> · 选国后打开游戏菜单。</li>
+<li><code>/menuitem</code> · 缺书时补领，优先使用快捷栏末格。</li>
+<li><code>/menu item</code> · 同上，已有书或背包满时不会覆盖物品。</li>
+<li><code>/setcapital</code> · 官吏或腐竹站在安全地面，面向期望方向，保存当前位置和朝向。</li>
+<li><code>/capital</code> · 公民和管理组前往主城。主城未设、世界未加载、落点堵塞或禁传时先排查。</li>
+</ul>
+<h2>TKECivic · 资源世界</h2>
+<ul class="reference">
+<li><code>/resource</code> · 打开分页传送列表。</li>
+<li><code>/resource menu</code> · 同列表。官方菜单点资源世界在原窗口切页。</li>
+<li><code>/resource list</code> · 查询实际名称，空列表时检查配置。</li>
+<li><code>/resource 名称</code> · 前往指定资源点，大小写按列表输入。</li>
+<li><code>/resource help</code> · 管理组查看语法。</li>
+<li><code>/resource add 名称</code> · 官吏或腐竹站在资源世界，脚下完整实心方块，上方两格为空。</li>
+<li><code>/resource move 名称</code> · 在新的安全位置移动已有点，保留名字。</li>
+<li><code>/resource rename 旧名 新名</code> · 只改名。限 1 至 18 个汉字、英文字母、数字、下划线或短横线。避开 list、menu、add、remove、rename、move、help。</li>
+<li><code>/resource remove 名称 confirm</code> · 确认删除传送点，不删世界。先保留可用出口。</li>
+</ul>
+<h2>TKECivic · 建筑</h2>
+<ul class="reference">
+<li><code>/publicarea 区域ID</code> · 官吏或腐竹用 WorldEdit 框长方体。ID 以小写字母开头，最多 36 位，仅小写字母、数字和下划线。拒绝重名和与已有局部保护区重叠。</li>
+<li><code>//set stone</code> · 公民用石头填充。限已加载的长方体，选区体积最多 32768，实际更改最多 300。</li>
+<li><code>/buildset stone</code> · 受限填充入口。需自备材料。</li>
+<li><code>//replace stone glass</code> · 公民把石头换为玻璃。替换前检查建造、放置和破坏权限。</li>
+<li><code>/buildreplace stone glass</code> · 受限替换入口。旧方块不返还。</li>
+</ul>
+<h2>TKEWarehouse · 玩家报价</h2>
+<ul class="reference">
+<li><code>/supply</code> · 主手物品询价。</li>
+<li><code>/supply WHEAT</code> · 按材料 ID 查询，小麦只是示例。</li>
+<li><code>/supply menu</code> · 主手选数量，核对总价再确认。</li>
+<li><code>/supply 16</code> · 取主手现有数量以内的正整数报价，不会立即付款。</li>
+<li><code>/supply confirm</code> · 30 秒内确认，报价后不能更换主手物品。调价会作废旧报价。</li>
+</ul>
+<h2>TKEWarehouse · 官吏和腐竹</h2>
+<ul class="reference">
+<li><code>/treasury list</code> · 查看绑定箱清单。坐标仅在管理范围内使用。</li>
+<li><code>/treasury bind</code> · 对准 5 格内未打开的普通空单箱，绑定通用箱。</li>
+<li><code>/treasury bind WHEAT</code> · 绑定小麦专箱，物品名替换为实际材料 ID。</li>
+<li><code>/treasury unbind</code> · 对准已清空、未打开的绑定单箱解除绑定。</li>
+<li><code>/treasury price 2.50</code> · 按主手材料调整每件收购价，最多两位小数。</li>
+<li><code>/treasury price WHEAT 2.50</code> · 指定目录材料，允许 0 至 100000 铜钱。更改后重新报价。</li>
+<li><code>/treasury price WHEAT 0</code> · 停收小麦。恢复时改回核准单价。</li>
+</ul>
+</template>
+
+<template id="staff-login" data-group="账号与权限">
 <h1>入服、登录与国籍</h1>
 <p class="article-lead">依次检查连接、AuthMe 认证、LuckPerms 组和 WorldGuard 区域。每次只改一处，复测后记录。</p>
 <h2>只有部分玩家无法连接</h2>
@@ -107,7 +175,228 @@
 <p>若操作中断，立即复查是否出现双国籍。不要使用 <code>parent set</code> 一次性替换所有父组。显示异常再核对聊天格式、权重和 PlaceholderAPI。</p>
 </template>
 
-<template id="staff-public" data-group="世界与建筑">
+<template id="staff-permissions" data-group="账号与权限">
+<h1>权限组、登录和跨端连接</h1>
+<p>这里列出隔离服注册的命令。主命令后是插件提供的用法或别名。子命令入口还可能需要参数，按 Tab 或查看该插件帮助。出现在目录不代表玩家或官吏已获授权。尖括号、方括号由各插件自行定义，输入时换成实际内容。</p>
+<h2>谁能做什么</h2>
+<p>先<code>/lp user Steve info</code>，再<code>/lp user Steve parent info</code>。检查实际世界、临时节点与继承。普通公民继承 joined_default 的通用权限。国籍与管理身份分开核对。官吏可处理公共区、物价和资源点，修改权限、改国、回滚及存档操作交腐竹。不要为了解决一次报错授予 OP。</p>
+<h2>单个玩家不能用命令</h2>
+<p>腐竹先让他在报错世界重试。<code>/lp user Steve permission check residence.command.market</code>检查节点，<code>/lp group joined_default permission info</code>核对继承，必要时<code>/lp verbose on</code>，复现一次即<code>/lp verbose off</code>。只给必要节点。变更前记录旧值，操作后用同一普通账号复测。</p>
+<h2>玩家换端后身份不一致</h2>
+<p>先核对完整名字及 UUID、Geyser 和 Floodgate 的在线状态。不要仅凭同名合并背包、领地或密码。AuthMe 账号恢复先走服内核验。不要公开登录记录、IP 或把用户数据上传到诊断站点。</p>
+<h2>LuckPerms · 腐竹操作示例</h2>
+<ul class="reference">
+<li><code>/lp user Steve parent add wei</code> · 补充父组，改国前先记录原父组并核对管理身份。</li>
+<li><code>/lp user Steve parent remove shu</code> · 仅移除确认无误的旧组，复查无双国籍。</li>
+<li><code>/lp group wei parent info</code> · 查看国家继承链。</li>
+<li><code>/lp group wei permission check essentials.tp</code> · 核对单个节点。</li>
+<li><code>/lp group 组名 permission set 节点 true</code> · 显式授权。false 是显式拒绝。</li>
+<li><code>/lp group 组名 permission unset 节点</code> · 删除显式值，恢复继承。</li>
+<li><code>/lp user Steve permission info</code> · 检查用户单独权限。</li>
+<li><code>/lp user Steve meta info</code> · 排查前缀、后缀和权重。</li>
+<li><code>/lp group 组名 meta info</code> · 核对组显示信息。</li>
+<li><code>/lp group 组名 listmembers</code> · 查看成员。</li>
+<li><code>/lp user Steve editor</code> · 交互编辑，生成的编辑链接仅限操作者持有。</li>
+<li><code>/lp export 备份名</code> · 批量修改前做权限备份。恢复导入先在副本演练。</li>
+<li><code>/lp log recent</code> · 核对最近变更。</li>
+</ul>
+<h2>LuckPerms</h2>
+<ul class="reference">
+<li><code>/luckperms</code> · Manage permissions 别名 /lp、/perm、/permission、/permissions、/perms</li>
+<li><code>/lp user · /lp group · /lp track · /lp log · /lp sync</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/lp info · /lp editor · /lp verbose · /lp tree · /lp search</code></li>
+<li><code>/lp networksync · /lp import · /lp export · /lp reloadconfig · /lp bulkupdate</code></li>
+<li><code>/lp translations · /lp creategroup · /lp deletegroup · /lp listgroups · /lp createtrack</code></li>
+<li><code>/lp deletetrack · /lp listtracks</code></li>
+</ul>
+<h2>AuthMe</h2>
+<ul class="reference">
+<li><code>/authme</code> · AuthMe op commands 别名 /authme:authme</li>
+<li><code>/authme register · /authme reg · /authme r · /authme unregister · /authme unreg</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/authme unr · /authme forcelogin · /authme login · /authme password · /authme changepassword</code></li>
+<li><code>/authme changepass · /authme cp · /authme lastlogin · /authme ll · /authme accounts</code></li>
+<li><code>/authme account · /authme email · /authme mail · /authme getemail · /authme getmail</code></li>
+<li><code>/authme setemail · /authme setmail · /authme chgemail · /authme chgmail · /authme getip</code></li>
+<li><code>/authme ip · /authme totp · /authme 2fa · /authme disabletotp · /authme disable2fa</code></li>
+<li><code>/authme deletetotp · /authme delete2fa · /authme spawn · /authme home · /authme setspawn</code></li>
+<li><code>/authme chgspawn · /authme firstspawn · /authme firsthome · /authme setfirstspawn · /authme chgfirstspawn</code></li>
+<li><code>/authme purge · /authme delete · /authme purgeplayer · /authme backup · /authme resetpos</code></li>
+<li><code>/authme purgelastposition · /authme purgelastpos · /authme resetposition · /authme resetlastposition · /authme resetlastpos</code></li>
+<li><code>/authme purgebannedplayers · /authme purgebannedplayer · /authme deletebannedplayers · /authme deletebannedplayer · /authme switchantibot</code></li>
+<li><code>/authme toggleantibot · /authme antibot · /authme reload · /authme rld · /authme version</code></li>
+<li><code>/authme ver · /authme v · /authme about · /authme info · /authme converter</code></li>
+<li><code>/authme convert · /authme conv · /authme messages · /authme msg · /authme recent</code></li>
+<li><code>/authme premium · /authme setpremium · /authme freemium · /authme setfreemium · /authme debug</code></li>
+<li><code>/authme dbg · /authme help · /authme hlp · /authme h · /authme sos</code></li>
+<li><code>/authme ?</code></li>
+<li><code>/captcha</code> · Captcha command 别名 /authme:captcha</li>
+<li><code>/changepassword</code> · Change password of an account 别名 /authme:changepassword、/changepass、/cp</li>
+<li><code>/email</code> · Add email or recover password 别名 /authme:email</li>
+<li><code>/freemium</code> · Disable premium mode 别名 /authme:freemium</li>
+<li><code>/login</code> · Login command 别名 /authme:login、/l、/log</li>
+<li><code>/logout</code> · Logout command 别名 /authme:logout</li>
+<li><code>/premium</code> · Enable premium mode 别名 /authme:premium</li>
+<li><code>/register</code> · Register an account 别名 /authme:register、/reg</li>
+<li><code>/totp code|add|confirm|remove</code> · TOTP commands 别名 /2fa、/authme:totp</li>
+<li><code>/unregister</code> · Unregister an account 别名 /authme:unregister、/unreg</li>
+<li><code>/verification</code> · Verification command 别名 /authme:verification</li>
+</ul>
+<h2>Geyser-Spigot</h2>
+<ul class="reference">
+<li><code>/geyser</code> · 别名 /geyser-spigot:geyser</li>
+<li><code>/geyser connectiontest · /geyser dump · /geyser help · /geyser list · /geyser nethernet</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/geyser reload · /geyser version</code></li>
+</ul>
+<h2>floodgate</h2>
+<ul class="reference">
+<li><code>/floodgate</code> · A set of Floodgate related actions in one command</li>
+<li><code>/floodgate firewall · /floodgate version</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/fwhitelist</code> · Easy way to whitelist Bedrock players</li>
+<li><code>/linkaccount</code> · Link your Java account with your Bedrock account</li>
+<li><code>/unlinkaccount</code> · Unlink your Java account from your Bedrock account</li>
+</ul>
+<h2>ViaVersion</h2>
+<ul class="reference">
+<li><code>/viaversion</code> · Shows ViaVersion Version and more. 别名 /viaver、/vvbukkit</li>
+<li><code>/viaversion pps · /viaversion debug · /viaversion autoteam · /viaversion reload · /viaversion dump</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/viaversion displayleaks · /viaversion player · /viaversion dontbugme · /viaversion list</code></li>
+</ul>
+<h2>LuckPerms · 组与上下文</h2>
+<ul class="reference">
+<li><code>/lp user 玩家 parent info</code> · 直接父组与临时继承。</li>
+<li><code>/lp user 玩家 parent addtemp 组名 时长</code> · 临时授予父组，先核对该组附带权限。</li>
+<li><code>/lp user 玩家 permission set 节点 true world=世界名</code> · 仅指定世界生效。</li>
+<li><code>/lp user 玩家 permission unset 节点 world=世界名</code> · 移除同上下文显式值。</li>
+<li><code>/lp group 组名 permission settemp 节点 true 时长</code> · 临时授权。</li>
+<li><code>/lp group 组名 parent add 父组</code> · 增加组继承，确认无循环。</li>
+<li><code>/lp group 组名 parent remove 父组</code> · 移除继承前记录影响范围。</li>
+<li><code>/lp group 组名 meta setprefix 权重 前缀</code> · 修改前核对聊天变量和优先级。</li>
+<li><code>/lp group 组名 meta removeprefix 权重</code> · 移除对应优先级项目。</li>
+<li><code>/lp user 玩家 promote 轨道</code> · 按已配置轨道晋升，国籍不使用晋升切换。</li>
+<li><code>/lp user 玩家 demote 轨道</code> · 沿轨道降级。</li>
+<li><code>/lp track 轨道 info</code> · 核对轨道顺序。</li>
+<li><code>/lp log userhistory 玩家</code> · 复核权限变更。</li>
+<li><code>/lp search 节点</code> · 查找节点持有者。</li>
+</ul>
+<h2>跨端与验证</h2>
+<ul class="reference">
+<li><code>/authme help</code> · 查验本版本子命令。</li>
+<li><code>/authme lastlogin 玩家</code> · 核对最后登录，仅限授权人员。</li>
+<li><code>/authme version</code> · 核对版本和依赖。</li>
+<li><code>/geyser list</code> · 查看基岩在线连接。</li>
+<li><code>/geyser version</code> · 核对协议版本。</li>
+<li><code>/viaversion list</code> · 核对客户端协议分布。</li>
+<li><code>/viaversion player 玩家</code> · 核对指定客户端。</li>
+<li><code>/floodgate version</code> · 核对跨端身份插件。</li>
+</ul>
+</template>
+
+<template id="staff-travel" data-group="交通与世界">
+<h1>资源传送点、主城与大厅</h1>
+<p class="article-lead">主城是公共返回点，选国大厅只用于新人，资源点保存在独立的 resource 世界。三者互不替代。</p>
+<h2>资源点的增删改查 · 官吏或腐竹</h2>
+<p>先用 <code>/resource list</code> 查当前名称。可用 <code>/resource 站点名</code> 进入该世界（请替换为列表中的实际名字），再走到目标位置。若没有任何点，腐竹先用 <code>/mv list</code> 确认世界，使用 <code>/mvtp resource</code> 前往。</p>
+<ol><li>选远离岩浆、火、悬崖及私人领地的平整位置。脚下需为完整实心方块，脚和头部为空气。站好并朝向出口。</li><li>新增用 <code>/resource add 北岸</code>。名字限 1–18 个汉字、英文字母、数字、短横线或下划线，不能含空格。保留字为 list、menu、help、add、move、rename、remove。</li><li>改名用 <code>/resource rename 北岸 北岸驿站</code>。保留原位置，旧名字不再有效。</li><li>迁移时站在新位置输入 <code>/resource move 北岸驿站</code>。原名称不变。新打开的菜单会读取最新列表。</li><li>确需移除时执行 <code>/resource remove 北岸驿站 confirm</code>。只移除传送点，不删除世界或建筑。</li></ol>
+<p>让非 OP 玩家通过 <code>/menu</code> →「资源世界」及 <code>/resource 北岸驿站</code> 各测试一次，最后确认能用 <code>/capital</code> 返回。</p>
+<h2>落点失效或世界加载失败</h2>
+<p>先查 Multiverse 的世界名、加载状态、传送权限和 WorldGuard 的 entry、exit 标志。落脚地被挖掉或被封住会拒传，请迁移。重置资源世界前先撤离玩家、备份世界与已有点位，确认没有私人财产要保留。重置后旧坐标必须逐一重验。不要直接删除仍在使用的世界目录。</p>
+<h2>主城与新人大厅</h2>
+<p>官吏或腐竹站在主城安全位置执行 <code>/setcapital</code>，用 <code>/capital</code> 复测。新人大厅位置用 <code>/tkesethall</code> 设置，需要对应权限。核对 faction_hall 的范围，不要把主城设成冻结点。普通公民可用 <code>/tp Steve</code>，请求传送用 <code>/tpa Steve</code>。</p><h2>主城搬迁或传送朝向错误</h2>
+<p>先在原主城记下世界、坐标和朝向，留好回程。官吏或腐竹站在新地面，确认脚下能站立、头顶有两格空间，避开门、岩浆与传送门。面向出口执行<code>/setcapital</code>，离开后<code>/capital</code>验证。再用非 OP 公民通过菜单测试。失败先查区域和世界加载，必要时回原坐标重设。</p>
+<h2>玩家固定在错误大厅</h2>
+<p>检查<code>/tkesethall</code>设置的冻结点是否位于 faction_hall 内，目标区是否覆盖整个出口。选国前后分别测试登录、重生和重登。<code>/rg flag faction_hall exit -g nonmembers deny</code>只限制非成员；传送离开另查 exit-via-teleport。核实 wei、shu、wu、admin、serverowner 都是成员组，再查是否有重叠区域。不要把所有 default 都加入成员组。</p>
+</template>
+
+<template id="staff-worlds" data-group="交通与世界">
+<h1>多世界、传送门与出生点</h1>
+<p>这里列出隔离服注册的命令。主命令后是插件提供的用法或别名。子命令入口还可能需要参数，按 Tab 或查看该插件帮助。出现在目录不代表玩家或官吏已获授权。尖括号、方括号由各插件自行定义，输入时换成实际内容。</p>
+<h2>玩家重生、首次出生与主动回城</h2>
+<p>主城用<code>/setcapital</code>，选国冻结点用<code>/tkesethall</code>，EssentialsXSpawn 的组出生点用<code>/setspawn default</code>，Multiverse 世界出生点用<code>/mv setspawn</code>，资源点用<code>/resource add 名称</code>。先确定是首次进入、死亡、重登还是主动传送。床、重生锚、AuthMe 登录恢复和各插件优先级也会影响落点。不要同时改四个位置。</p>
+<h2>资源世界重置或迁移</h2>
+<p>公告停用入口，清点世界内的家、传送门、商店、领地和国库，撤出玩家。停服备份世界目录和对应插件数据，副本验证后再切换。新地形不能照搬旧坐标，逐点重新检查并移动，测试主城返回和跨世界库存。世界删除、重生成和批量清实体属于高风险维护。</p>
+<h2>传送门失效或循环</h2>
+<p><code>/mvp list</code>查门，<code>/mvp info 名称</code>核对目标，<code>/mv list</code>确认目标世界在线。检查传送门坐标是否重叠、落点有无回传门、玩家能否进入目标世界。原版下界门再查<code>/mvnp list</code>。改动前先记双向链接。</p>
+<h2>管理示例</h2>
+<ul class="reference">
+<li><code>/mv list</code> · 列出世界。</li>
+<li><code>/mv info resource</code> · 查资源世界状态。</li>
+<li><code>/mv load resource</code> · 仅在已登记但未加载时使用。</li>
+<li><code>/mvtp resource</code> · 官吏获得相应授权后进入资源世界。</li>
+<li><code>/mv create resource normal</code> · 仅首次且名称未占用时创建，现有资源世界不要重复执行。</li>
+<li><code>/mv import 世界名 normal</code> · 导入已经核实和备份的普通世界目录。</li>
+<li><code>/mv unload 世界名</code> · 先撤离玩家并查插件依赖。</li>
+<li><code>/mv spawn</code> · 前往世界出生点。</li>
+<li><code>/mvp wand</code> · 取得传送门选区工具。</li>
+<li><code>/mvp create 门名 w:世界名</code> · 选区后创建通往目标世界的门。</li>
+<li><code>/mvnp link nether 主世界名 下界名</code> · 设置下界链接，复核反向连接。</li>
+<li><code>/setwarp 名称</code> · 设置 Essentials 公共地标，和资源点分开。</li>
+<li><code>/delwarp 名称</code> · 删除指定地标前记录原坐标。</li>
+</ul>
+<h2>Multiverse-Core</h2>
+<ul class="reference">
+<li><code>/mv</code></li>
+<li><code>/mv import · /mv dumps · /mv teleport · /mv regen · /mv entity-spawn-config</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/mv delete · /mv remove · /mv reload · /mv load · /mv unload</code></li>
+<li><code>/mv create · /mv purge-entities · /mv whoall · /mv info · /mv debug</code></li>
+<li><code>/mv worldborder · /mv coordinates · /mv mv · /mv check · /mv list</code></li>
+<li><code>/mv version · /mv setspawn · /mv confirm · /mv help · /mv modify</code></li>
+<li><code>/mv purge-all-entities · /mv spawn · /mv gamerule · /mv meta · /mv anchor</code></li>
+<li><code>/mv clone · /mv generators · /mv config · /mv who</code></li>
+<li><code>/mvsetspawn</code> · Sets the spawn location of the specified world</li>
+<li><code>/mvspawn</code> · Teleports the specified player to the spawn of the world they are in</li>
+<li><code>/mvtp</code> · Allows you to teleport to a location on your server!</li>
+</ul>
+<h2>Multiverse-Portals</h2>
+<ul class="reference">
+<li><code>/mvp</code></li>
+<li><code>/mvp modify · /mvp debug · /mvp select · /mvp wand · /mvp create</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/mvp list · /mvp config · /mvp remove · /mvp info</code></li>
+</ul>
+<h2>Multiverse-NetherPortals</h2>
+<ul class="reference">
+<li><code>/mvnp</code></li>
+<li><code>/mvnp unlink · /mvnp link · /mvnp list</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+</ul>
+<h2>EssentialsSpawn</h2>
+<ul class="reference">
+<li><code>/setspawn &lt;group&gt;</code> · Sets the spawn point to your current position. 别名 /esetspawn</li>
+<li><code>/spawn [player]</code> · Teleports to the spawn point. 别名 /espawn</li>
+</ul>
+<h2>世界维护与规则</h2>
+<ul class="reference">
+<li><code>/mv modify set 属性 值 世界名</code> · 先在副本用 Tab 检查当前版本的属性名与次序。</li>
+<li><code>/mv gamerule</code> · 查询分世界规则分支，区分主世界与资源世界。</li>
+<li><code>/mv worldborder</code> · 世界边界检查入口。</li>
+<li><code>/mv check</code> · 插件自检入口。</li>
+<li><code>/mv confirm</code> · 仅确认已核实的待处理任务，不可盲目确认。</li>
+<li><code>/mvp select 门名</code> · 选择要编辑的传送门。</li>
+<li><code>/mvp modify dest w:世界名</code> · 修改所选门的目标，旧目标先存档。</li>
+<li><code>/mvp remove 门名</code> · 删除传送门定义，检查另一端是否仍有引用。</li>
+<li><code>/mvnp list</code> · 下界传送链接清单。</li>
+</ul>
+</template>
+
+<template id="staff-land" data-group="领地系统与建设">
+<h1>私人领地与批量施工</h1>
+<p class="article-lead">未被保护且允许建造的野外可以直接施工。圈地用于保护已有或计划中的建筑。跨国建造仍需遵守服务器规则。</p>
+<h2>圈地失败或收费异常</h2>
+<p>先查 <code>/res limits</code>、<code>/res select size</code>、<code>/balance</code>。木锄选领地，木斧选 WorldEdit。按体积每格 1 铜钱，10 × 8 × 10 共 800 铜钱。公民最多 5 块，每块最大 X 32、Y 64、Z 32。Officer 放宽至世界实际范围，不代表自动免单。</p>
+<p>腐竹检查 <code>/lp user Steve permission check residence.group.citizen</code> 和 <code>/lp user Steve permission check residence.group.officer</code>，对照 Residence 的 groups.yml。检查是否选到其他领地、公共区或不允许创建的世界。删除领地不保证退费，别用删地排查。</p>
+<h2>允许合建，仍然不能替换</h2>
+<p>让领主站在目标领地内对指定玩家设置。建造、放置、破坏可以分别限制。替换已有方块通常同时需要破坏和放置权限。只授予确有需要的权限。</p>
+<pre><code>/res pset Steve build true
+/res pset Steve place true
+/res pset Steve destroy true</code></pre>
+<p>撤销时将对应的 true 改为 false，并重新测试。开箱另由 container 控制。再检查子领地及 WorldGuard 是否另有禁止标志。</p>
+<h2>批量操作被取消</h2>
+<p>普通玩家用 <code>//pos1</code>、<code>//pos2</code> 和 <code>//size</code> 核对选区。<code>//set stone</code>、<code>//replace stone glass</code> 的备用入口为 <code>/buildset stone</code>、<code>/buildreplace stone glass</code>。只支持已加载的长方体，选区体积最多 32768 格，单次实际变更最多 300 格。超过 300 格会在写入前拒绝。</p>
+<p>检查背包是否有足量普通材料，选区是否含容器、特殊方块、他人未授权领地或公共区。旧材料不返还，不能依赖普通玩家撤销。因崩服中断时先检查现场和日志，再决定是否恢复。</p><h2>玩家失去领地、改名或被恶意转让</h2>
+<p>先<code>/res info 领地名</code>，核对所有者 UUID、历史昵称、子领地和挂牌状态。对照交易发生前备份、付款记录、原申请人和双方截图。暂缓继续转让。只在确权后由腐竹执行所有者更正，复查原成员是否仍有建造或开箱权限，单独处理钱款。</p>
+<h2>爆炸、活塞、流水与跨界漏斗</h2>
+<p>定位源头和落点是否分属不同区域。查 Residence 旗标、WorldGuard 标志和原版游戏规则。用空箱或测试材料在副本复现后修正局部设置。区域禁止手动破坏不保证能拦住每种环境和自动化效果。</p>
+</template>
+
+<template id="staff-public" data-group="领地系统与建设">
 <h1>公共建筑保护</h1>
 <p class="article-lead">WorldEdit 用于选范围，WorldGuard 保存保护规则。目标是让腐竹和官吏维护建筑，普通玩家可以经过，但不能放置或破坏方块。</p>
 <h2>快捷方式 · 官吏或腐竹</h2>
@@ -127,37 +416,605 @@
 <p>边界错误时腐竹重新选区后用 <code>/rg redefine town_hall</code>，随后检查标志。确需撤销且已备份时用 <code>/rg remove town_hall</code>。该操作解除保护，不会拆除建筑。</p>
 </template>
 
-<template id="staff-land" data-group="世界与建筑">
-<h1>私人领地与批量施工</h1>
-<p class="article-lead">未被保护且允许建造的野外可以直接施工。圈地用于保护已有或计划中的建筑。跨国建造仍需遵守服务器规则。</p>
-<h2>圈地失败或收费异常</h2>
-<p>先查 <code>/res limits</code>、<code>/res select size</code>、<code>/balance</code>。木锄选领地，木斧选 WorldEdit。按体积每格 1 铜钱，10 × 8 × 10 共 800 铜钱。公民最多 5 块，每块最大 X 32、Y 64、Z 32。Officer 放宽至世界实际范围，不代表自动免单。</p>
-<p>腐竹检查 <code>/lp user Steve permission check residence.group.citizen</code> 和 <code>/lp user Steve permission check residence.group.officer</code>，对照 Residence 的 groups.yml。检查是否选到其他领地、公共区或不允许创建的世界。删除领地不保证退费，别用删地排查。</p>
-<h2>允许合建，仍然不能替换</h2>
-<p>让领主站在目标领地内对指定玩家设置。建造、放置、破坏可以分别限制。替换已有方块通常同时需要破坏和放置权限。只授予确有需要的权限。</p>
-<pre><code>/res pset Steve build true
-/res pset Steve place true
-/res pset Steve destroy true</code></pre>
-<p>撤销时将对应的 true 改为 false，并重新测试。开箱另由 container 控制。再检查子领地及 WorldGuard 是否另有禁止标志。</p>
-<h2>批量操作被取消</h2>
-<p>普通玩家用 <code>//pos1</code>、<code>//pos2</code> 和 <code>//size</code> 核对选区。<code>//set stone</code>、<code>//replace stone glass</code> 的备用入口为 <code>/buildset stone</code>、<code>/buildreplace stone glass</code>。只支持已加载的长方体，选区体积最多 32768 格，单次实际变更最多 300 格。超过 300 格会在写入前拒绝。</p>
-<p>检查背包是否有足量普通材料，选区是否含容器、特殊方块、他人未授权领地或公共区。旧材料不返还，不能依赖普通玩家撤销。因崩服中断时先检查现场和日志，再决定是否恢复。</p>
+<template id="staff-residence" data-group="领地系统与建设">
+<h1>Residence 领地与权限字典</h1>
+<p>这里列出隔离服注册的命令。主命令后是插件提供的用法或别名。子命令入口还可能需要参数，按 Tab 或查看该插件帮助。出现在目录不代表玩家或官吏已获授权。尖括号、方括号由各插件自行定义，输入时换成实际内容。</p>
+<h2>领地和区域冲突</h2>
+<p><code>/res info</code>查私人领地，<code>/rg info</code>查公共保护。两者任一拒绝都可能阻止操作。核对高度、子区、持有者、当前世界的权限和默认规则。禁止直接把全局 build 改为 allow。换号核对放置、破坏、容器和门。</p>
+<h2>挂牌、租赁和转让</h2>
+<p><code>/res market list sell</code>是出售列表，单用 list 会显示用法。菜单只展示可买卖的主领地。交易时核对权属、报价、买方名额与范围。出租、战争、银行、商铺等是插件可选分支，有帮助条目不代表本服已开放。转让前先备份并记录双方财产。</p>
+<h2>删除和误操作</h2>
+<p><code>/res remove 名称</code>会要求确认。核对保护范围、子领地和所有者后才用<code>/res confirm</code>，不要在有其他待确认操作时盲目执行。领地保护、建筑本身和账户余额须分别核对。</p>
+<h2>Residence</h2>
+<ul class="reference">
+<li><code>/rc to toggle, /rc l to leave, /rc setprefix to set prefix, /rc setcolor to set color or /rc kick to kick player</code> · Chat in current residence channel.</li>
+<li><code>/res</code> · Manage Residences</li>
+<li><code>/res area · /res attack · /res auto · /res bank · /res check</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/res clearflags · /res command · /res compass · /res confirm · /res contract</code></li>
+<li><code>/res create · /res current · /res defend · /res expand · /res flags</code></li>
+<li><code>/res give · /res gset · /res info · /res kick · /res lease</code></li>
+<li><code>/res leaveraid · /res limits · /res list · /res listall · /res listallhidden</code></li>
+<li><code>/res listhidden · /res lists · /res lset · /res market · /res material</code></li>
+<li><code>/res message · /res mirror · /res padd · /res pdel · /res placeholders</code></li>
+<li><code>/res pmirror · /res pset · /res raid · /res raidstatus · /res rc</code></li>
+<li><code>/res reload · /res remove · /res removeall · /res removeworld · /res rename</code></li>
+<li><code>/res renamearea · /res resadmin · /res reset · /res restore · /res rt</code></li>
+<li><code>/res save · /res select · /res server · /res set · /res setall</code></li>
+<li><code>/res setallfor · /res setallowner · /res setmain · /res setowner · /res shop</code></li>
+<li><code>/res show · /res signupdate · /res sublist · /res subzone · /res tool</code></li>
+<li><code>/res tp · /res tpconfirm · /res tpset · /res unstuck · /res version</code></li>
+<li><code>/resadmin</code> · Residence admin functions.</li>
+<li><code>/residence</code> · Manage Residences</li>
+<li><code>/resload</code> · Load the save file again after you have made modifications.</li>
+<li><code>/resreload</code> · Reload the entire residence plugin.</li>
+</ul>
+<h2>买卖、出租与租约</h2>
+<ul class="reference">
+<li><code>/res market ?</code> · 购买, 出售和出租领地</li>
+<li><code>/res market Info [领地名称]</code> · 查看领地的经济信息</li>
+<li><code>/res market list [rent(出租)/sell(出售)]</code> · 列出正在出租与正在出售的领地</li>
+<li><code>/res market list rent</code> · 列出正在出租的领地</li>
+<li><code>/res market list sell</code> · 列出正在出售的领地</li>
+<li><code>/res market sell [领地名称] [售价]</code> · 出售领地</li>
+<li><code>/res market sign [领地名称]</code> · 设置市场告示牌</li>
+<li><code>/res market buy [领地名称]</code> · 购买领地</li>
+<li><code>/res market unsell [领地名称]</code> · 取消出售领地</li>
+<li><code>/res market rent [领地名称] &lt;自动续租&gt;</code> · 租用领地</li>
+<li><code>/res market rentable [领地名称] [价格] [天数] &lt;可续租&gt; &lt;留在市场&gt; &lt;可自动续租&gt;</code> · 将领地设置为正在出租</li>
+<li><code>/res market autopay [领地名称] [true/false]</code> · 开关领地自动续租</li>
+<li><code>/res market payrent [领地名称]</code> · 支付租金</li>
+<li><code>/res market confirm</code> · 确认退租操作</li>
+<li><code>/res market unrent [领地名称]</code> · 移除领地的被租用或正在出租状态</li>
+</ul>
+<h2>其他领地操作</h2>
+<ul class="reference">
+<li><code>/res auto [领地名称] [范围]</code> · 以你的位置为中心, 创建你能创建最大的领地</li>
+<li><code>/res padd &lt;领地名称&gt; [玩家名称]</code> · 向领地添加玩家</li>
+<li><code>/res signconvert</code> · 转换 ResidenceSign 的告示牌</li>
+<li><code>/res listhidden &lt;页码&gt;</code> · 列出服务器中的所有隐藏领地</li>
+<li><code>/res create [领地名称]</code> · 创建领地</li>
+<li><code>/res listall &lt;页码&gt; &lt;世界名称&gt; &lt;-a/-f&gt;</code> · 列出所有的领地</li>
+<li><code>/res info &lt;领地名称&gt;</code> · 显示领地的信息</li>
+<li><code>/res give &lt;领地名称&gt; [玩家名称] &lt;-s&gt;</code> · 将你拥有的指定领地给予指定玩家</li>
+<li><code>/res renamearea [领地名称] [区域旧名称] [区域新名称]</code> · 修改领地区域名称</li>
+<li><code>/res contract &lt;领地名称&gt; [长度]</code> · 从你面对的方向缩小领地</li>
+<li><code>/res check [领地名称] [权限] &lt;玩家名称&gt;</code> · 查看权限状态</li>
+<li><code>/res list &lt;玩家名称&gt; &lt;页码&gt; &lt;世界名称&gt;</code> · 显示领地列表</li>
+<li><code>/res version</code> · 显示领地插件版本</li>
+<li><code>/res tool</code> · 显示用于领地选区和查看领地信息的工具的名称</li>
+<li><code>/res pdel &lt;领地名称&gt; [玩家名称]</code> · 从领地删除玩家</li>
+<li><code>/res rc [领地名称]</code> · 加入领地聊天频道</li>
+<li><code>/res rc leave</code> · 离开领地聊天频道</li>
+<li><code>/res rc setcolor [颜色代码]</code> · 设置领地聊天频道的文字颜色</li>
+<li><code>/res rc setprefix [前缀]</code> · 设置领地聊天频道的前缀</li>
+<li><code>/res rc kick [玩家名称]</code> · 从领地聊天频道中踢出指定玩家</li>
+<li><code>/res expand &lt;领地名称&gt; [长度]</code> · 向你面对的方向扩展领地</li>
+<li><code>/res compass &lt;领地名称&gt;</code> · 将指南针指向领地</li>
+<li><code>/res lists add &lt;列表名称&gt;</code> · 添加一个列表</li>
+<li><code>/res lists remove &lt;列表名称&gt;</code> · 删除一个列表</li>
+<li><code>/res lists apply &lt;列表名称&gt; &lt;领地名称&gt;</code> · 将列表应用于领地</li>
+<li><code>/res lists set &lt;列表名称&gt; &lt;权限&gt; &lt;true/false/remove&gt;</code> · 设置列表权限组权限</li>
+<li><code>/res lists pset &lt;列表名称&gt; &lt;玩家名称&gt; &lt;权限&gt; &lt;true/false/remove&gt;</code> · 设置列表权限组权限</li>
+<li><code>/res lists gset &lt;列表名称&gt; &lt;权限组&gt; &lt;权限&gt; &lt;true/false/remove&gt;</code> · 设置列表权限组权限</li>
+<li><code>/res lists view &lt;列表名称&gt;</code> · 查看一个列表</li>
+<li><code>/res reset &lt;领地名称/all(全部)&gt;</code> · 将领地重置为默认权限</li>
+<li><code>/res listhidden &lt;玩家名称&gt; &lt;页码&gt;</code> · 显示隐藏领地列表</li>
+<li><code>/res raid start [领地名称] &lt;玩家名称&gt;</code> · 管理领地的袭击</li>
+<li><code>/res setmain &lt;领地名称&gt;</code> · 设置为主领地</li>
+<li><code>/resadmin server [领地名称]</code></li>
+<li><code>/res rt &lt;世界名称&gt; &lt;玩家名称&gt;</code> · 随机传送</li>
+<li><code>/res mirror [来源领地] [目标领地]</code> · 权限克隆</li>
+<li><code>/res lset &lt;领地名称&gt; [blacklist(黑名单)/ignorelist(忽略名单)] [物品]</code> · 更改黑名单和忽略名单选项</li>
+<li><code>/res lset &lt;领地名称&gt; info</code></li>
+<li><code>/res raidstatus &lt;领地名称/玩家名称&gt;</code> · 查看领地的袭击状态</li>
+<li><code>/res show &lt;领地名称&gt;</code> · 显示领地的边界</li>
+<li><code>/res remove [领地名称]</code> · 删除领地</li>
+<li><code>/res signupdate</code> · 更新领地告示牌</li>
+<li><code>/res current</code> · 显示你当前所在的领地</li>
+<li><code>/res reload [config(配置)/lang(语言)/groups(组)/flags(权限)]</code> · 重新加载配置或语言文件</li>
+<li><code>/res leaveraid</code> · 离开袭击</li>
+<li><code>/resadmin setowner [领地名称] [玩家名称] (-keepflags(保持权限))</code></li>
+<li><code>/res defend [领地名称] &lt;玩家名称&gt;</code> · 加入领地袭击的防守</li>
+<li><code>/res attack [领地名称]</code> · 开始对领地进行袭击</li>
+<li><code>/res unstuck</code> · 传送到领地外面</li>
+<li><code>/res subzone &lt;领地名称&gt; [子领地名称]</code> · 在领地中创建子领地</li>
+<li><code>/res removeworld [世界名称] &lt;例外玩家&gt;</code> · 删除指定世界中的所有领地</li>
+<li><code>/res limits &lt;玩家名称&gt;</code> · 显示你的领地限制</li>
+<li><code>/res clearflags &lt;领地名称&gt;</code> · 清除领地所有权限</li>
+<li><code>/res message &lt;领地名称&gt; [enter(进入)/leave(离开)] [消息文本]</code> · 管理加入/离开领地时的提示消息</li>
+<li><code>/res message &lt;领地名称&gt; remove [enter(进入)/leave(离开)]</code> · 管理加入/离开领地时的提示消息</li>
+<li><code>/res command &lt;领地名称&gt; &lt;allow(允许)/block(禁用)/list(查看列表)&gt; &lt;命令&gt;</code> · 管理领地允许或者禁止的命令</li>
+<li><code>/res command &lt;领地名称&gt; &lt;list(查看列表)&gt;</code></li>
+<li><code>/res confirm</code> · 确认删除领地</li>
+<li><code>/res resadmin [on/off]</code> · 关闭或者开启领地管理员</li>
+<li><code>/res tpset</code> · 设置领地的传送点</li>
+<li><code>/res tpconfirm</code> · 忽略传送警告</li>
+<li><code>/res removeall [玩家名称]</code> · 删除玩家的所有领地</li>
+<li><code>/res material [材料ID]</code> · 通过ID查看是否存在对应的材料</li>
+<li><code>/res kick &lt;玩家名称&gt;</code> · 将玩家踢出领地</li>
+<li><code>/res sublist &lt;领地名称&gt; &lt;页码&gt;</code> · 列出指定领地的所有子领地</li>
+<li><code>/res rename [旧名称] [新名称]</code> · 重命名领地</li>
+<li><code>/res setallfor [玩家名称] [权限] [true/false/remove]</code> · 设置所有领地的公共权限</li>
+<li><code>/res lease cost [领地名称]</code> · 管理领地租约</li>
+<li><code>/res lease renew [领地名称]</code> · 管理领地租约</li>
+<li><code>/resadmin lease set [领地名称] [天数/infinite(无限)]</code></li>
+<li><code>/resadmin lease renew &lt;领地名称&gt;</code></li>
+<li><code>/resadmin lease list &lt;领地名称&gt; &lt;页码&gt;</code></li>
+<li><code>/resadmin lease expires &lt;领地名称&gt;</code></li>
+<li><code>/resadmin lease cost &lt;领地名称&gt;</code></li>
+<li><code>/res tp [领地名称]</code> · 传送到领地</li>
+<li><code>/res setall [权限] [true/false/remove]</code> · 设置所有领地的公共权限</li>
+<li><code>/res placeholders &lt;parse&gt; &lt;placeholder&gt; &lt;玩家名称&gt;</code></li>
+<li><code>/res restore [领地名称] [序号]</code></li>
+<li><code>/res save [领地名称]</code></li>
+<li><code>/resadmin setallowner [原拥有者] [新拥有者] (-keepflags)</code></li>
+</ul>
+<h2>区域标志与权限</h2>
+<ul class="reference">
+<li><code>/res set 领地名 anvil true/false/remove</code> · 允许或禁止使用铁砧</li>
+<li><code>/res set 领地名 animalkilling true/false/remove</code> · 允许或禁止击杀动物</li>
+<li><code>/res set &lt;领地名称&gt; animals true/false/remove</code> · 允许或禁止动物生成</li>
+<li><code>/res set 领地名 anchor true/false/remove</code> · 允许或禁止使用重生锚</li>
+<li><code>/res set &lt;领地名称&gt; anvilbreak true/false/remove</code> · 开启或关闭铁砧损坏</li>
+<li><code>/res set &lt;领地&gt; backup true/false/remove</code> · 允许或禁止恢复到以前的备份 (需要 WorldEdit)</li>
+<li><code>/res set 领地名 bank true/false/remove</code> · 允许或禁止使用领地银行</li>
+<li><code>/res set 领地名 bed true/false/remove</code> · 允许或禁止使用床睡觉</li>
+<li><code>/res set 领地名 honey true/false/remove</code> · 允许或禁止获得蜂蜜</li>
+<li><code>/res set 领地名 honeycomb true/false/remove</code> · 允许或禁止获得蜜脾</li>
+<li><code>/res set 领地名 beacon true/false/remove</code> · 允许或禁止与信标交互</li>
+<li><code>/res set 领地名 brew true/false/remove</code> · 允许或禁止使用酿造台</li>
+<li><code>/res set 领地名 build true/false/remove</code> · 允许或禁止放置和破坏</li>
+<li><code>/res set &lt;领地名称&gt; burn true/false/remove</code> · 开启或关闭怪物燃烧</li>
+<li><code>/res set 领地名 button true/false/remove</code> · 允许或禁止使用按钮</li>
+<li><code>/res set 领地名 cake true/false/remove</code> · 允许或禁止食用蛋糕</li>
+<li><code>/res set &lt;领地名称&gt; canimals true/false/remove</code> · 允许或禁止自定义动物生成</li>
+<li><code>/res set 领地名 chorustp true/false/remove</code> · 允许或禁止使用紫颂果传送到领地</li>
+<li><code>/res set 领地名 chat true/false/remove</code> · 允许或禁止加入领地聊天频道</li>
+<li><code>/res set &lt;领地名称&gt; cmonsters true/false/remove</code> · 允许或禁止自定义怪物生成</li>
+<li><code>/res set 领地名 commandblock true/false/remove</code> · 允许或禁止与命令方块交互</li>
+<li><code>/res set 领地名 command true/false/remove</code> · 允许或禁止执行命令, 需要与commandblock权限一起使用</li>
+<li><code>/res set 领地名 container true/false/remove</code> · 允许或禁止使用箱子, 发射器, 熔炉等容器</li>
+<li><code>/res set &lt;领地名称&gt; coords true/false/remove</code> · 显示或隐藏领地坐标</li>
+<li><code>/res set 领地名 copper true/false/remove</code> · 允许或禁止改变铜块状态</li>
+<li><code>/res set &lt;领地名称&gt; creeper true/false/remove</code> · 允许或禁止苦力怕爆炸</li>
+<li><code>/res set &lt;领地名称&gt; dragongrief true/false/remove</code> · 允许或禁止末影龙破坏方块</li>
+<li><code>/res set &lt;领地名称&gt; day true/false/remove</code> · 领地保持白天</li>
+<li><code>/res set 领地名 dye true/false/remove</code> · 允许或禁止给羊染色</li>
+<li><code>/res set &lt;领地名称&gt; damage true/false/remove</code> · 开启或关闭实体伤害</li>
+<li><code>/res set &lt;领地名称&gt; decay true/false/remove</code> · 开启或关闭树叶凋落</li>
+<li><code>/res set 领地名 destroy true/false/remove</code> · 允许或禁止破坏方块, 该权限覆盖 build 权限</li>
+<li><code>/res set &lt;领地名称&gt; dryup true/false/remove</code> · 开启或关闭耕地干涸</li>
+<li><code>/res set 领地名 diode true/false/remove</code> · 允许或禁止使用红石中继器</li>
+<li><code>/res set 领地名 door true/false/remove</code> · 允许或禁止使用门和活板门</li>
+<li><code>/res set 领地名 egg true/false/remove</code> · 允许或禁止与龙蛋交互</li>
+<li><code>/res set 领地名 enchant true/false/remove</code> · 允许或禁止使用附魔台</li>
+<li><code>/res set &lt;领地名称&gt; explode true/false/remove</code> · 允许或禁止爆炸</li>
+<li><code>/res set 领地名 elytra true/false/remove</code> · 允许或禁止使用鞘翅</li>
+<li><code>/res set 领地名 enderpearl true/false/remove</code> · 允许或禁止使用末影珍珠传送到领地</li>
+<li><code>/res set &lt;领地名称&gt; fallinprotection true/false/remove</code> · 阻止或允许方块 (例如沙子和沙砾) 从领地外掉落到领地内, True表示阻止</li>
+<li><code>/res set &lt;领地名称&gt; falldamage true/false/remove</code> · 开启或关闭跌落伤害</li>
+<li><code>/res set &lt;领地名称&gt; feed true/false/remove</code> · 开启或关闭自动为领地内玩家回复饱食度</li>
+<li><code>/res set &lt;领地名称&gt; fireball true/false/remove</code> · 允许或禁止火焰弹, True或Remove表示允许</li>
+<li><code>/res set &lt;领地名称&gt; firespread true/false/remove</code> · 允许或禁止火焰蔓延, True或Remove表示允许</li>
+<li><code>/res set &lt;领地名称&gt; flowinprotection true/false/remove</code> · 阻止或允许流体从领地外流向领地内, True表示阻止</li>
+<li><code>/res set &lt;领地名称&gt; flow true/false/remove</code> · 允许或禁止领地内流体扩散</li>
+<li><code>/res set 领地名 flowerpot true/false/remove</code> · 允许或禁止与花盆交互</li>
+<li><code>/res set &lt;领地名称&gt; grow true/false/remove</code> · 允许或禁止植物生长</li>
+<li><code>/res set &lt;领地名称&gt; glow true/false/remove</code> · 使玩家进入领地时有发光效果</li>
+<li><code>/res set &lt;领地名称&gt; hotfloor true/false/remove</code> · 开启或关闭岩浆块造成的伤害</li>
+<li><code>/res set &lt;领地名称&gt; hidden true/false/remove</code> · 在 list 或 listall 命令中隐藏此领地, True表示隐藏</li>
+<li><code>/res set 领地名 hook true/false/remove</code> · 允许或禁止使用鱼竿钩住实体</li>
+<li><code>/res set &lt;领地名称&gt; healing true/false/remove</code> · 开启或关闭为领地内玩家自动回复生命值</li>
+<li><code>/res set &lt;领地名称&gt; iceform true/false/remove</code> · 允许或禁止水结冰</li>
+<li><code>/res set &lt;领地名称&gt; icemelt true/false/remove</code> · 允许或禁止冰融化</li>
+<li><code>/res set 领地名 ignite true/false/remove</code> · 允许或禁止点火</li>
+<li><code>/res set 领地名 itemdrop true/false/remove</code> · 允许或禁止物品掉落</li>
+<li><code>/res set 领地名 itempickup true/false/remove</code> · 允许或禁止捡起物品</li>
+<li><code>/res set &lt;领地名称&gt; jump2 true/false/remove</code> · 允许或禁止玩家跳跃高度在两格以上</li>
+<li><code>/res set &lt;领地名称&gt; jump3 true/false/remove</code> · 允许或禁止玩家跳跃高度在三格以上</li>
+<li><code>/res set &lt;领地名称&gt; keepinv true/false/remove</code> · 允许或禁止玩家在领地内死亡后保留物品栏</li>
+<li><code>/res set &lt;领地名称&gt; keepexp true/false/remove</code> · 允许或禁止玩家在领地内死亡后保留经验值</li>
+<li><code>/res set &lt;领地名称&gt; lavaflow true/false/remove</code> · 允许或禁止领地内岩浆扩散, 该权限覆盖 flow 权限</li>
+<li><code>/res set 领地名 leash true/false/remove</code> · 允许或禁止使用拴绳</li>
+<li><code>/res set 领地名 lever true/false/remove</code> · 允许或禁止使用拉杆</li>
+<li><code>/res set &lt;领地名称&gt; mobexpdrop true/false/remove</code> · 允许或禁止怪物掉落经验, True或Remove表示允许</li>
+<li><code>/res set &lt;领地名称&gt; mobitemdrop true/false/remove</code> · 允许或禁止怪物掉落物品, True或Remove表示允许</li>
+<li><code>/res set 领地名 mobkilling true/false/remove</code> · 允许或禁止击杀怪物</li>
+<li><code>/res set &lt;领地名称&gt; monsters true/false/remove</code> · 允许或禁止怪物生成</li>
+<li><code>/res set 领地名 move true/false/remove</code> · 允许或禁止移动</li>
+<li><code>/res set 领地名 nametag true/false/remove</code> · 允许或禁止使用命名牌 (待实测)</li>
+<li><code>/res set &lt;领地名称&gt; nanimals true/false/remove</code> · 允许或禁止自然生成动物</li>
+<li><code>/res set &lt;领地名称&gt; nmonsters true/false/remove</code> · 允许或禁止自然生成怪物</li>
+<li><code>/res set &lt;领地名称&gt; night true/false/remove</code> · 领地保持夜晚</li>
+<li><code>/res set 领地名 nofly true/false/remove</code> · 禁止或允许飞行, True表示禁止</li>
+<li><code>/res set 领地名 fly true/false/remove</code> · 开启或关闭自动进入飞行状态</li>
+<li><code>/res set &lt;领地名称&gt; nomobs true/false/remove</code> · 阻止或允许怪物进入领地, True表示阻止</li>
+<li><code>/res set 领地名 note true/false/remove</code> · 允许或禁止使用音符盒</li>
+<li><code>/res set &lt;领地名称&gt; nodurability true/false/remove</code> · 保持或不保持物品耐久度</li>
+<li><code>/res set &lt;领地名称&gt; overridepvp true/false/remove</code> · 覆盖或不覆盖其他插件的PVP保护</li>
+<li><code>/res set 领地名 pressure true/false/remove</code> · 允许或禁止使用压力板</li>
+<li><code>/res set &lt;领地名称&gt; piston true/false/remove</code> · 允许或禁止活塞工作</li>
+<li><code>/res set &lt;领地名称&gt; pistonprotection true/false/remove</code> · 阻止或允许领地外的活塞推/拉至领地内, True表示阻止</li>
+<li><code>/res set 领地名 place true/false/remove</code> · 允许或禁止放置方块, 该权限覆盖 build 权限</li>
+<li><code>/res set &lt;领地名称&gt; pvp true/false/remove</code> · 允许或禁止PVP</li>
+<li><code>/res set &lt;领地名称&gt; rain true/false/remove</code> · 领地保持雨天</li>
+<li><code>/res set 领地名 redstone true/false/remove</code> · 给予 lever, diode, button, pressure 和 note 权限</li>
+<li><code>/res set &lt;领地名称&gt; respawn true/false/remove</code> · 允许或禁止自动复活玩家</li>
+<li><code>/res set 领地名 riding true/false/remove</code> · 允许或禁止骑马</li>
+<li><code>/res set &lt;领地名称&gt; shoot true/false/remove</code> · 允许或禁止使用弓箭射击, 使用喷溅型药水等</li>
+<li><code>/res set &lt;领地名称&gt; sun true/false/remove</code> · 领地保持晴天</li>
+<li><code>/res set &lt;领地名称&gt; shop true/false/remove</code> · 将领地添加到领地商店列表中</li>
+<li><code>/res set &lt;领地名称&gt; snowtrail true/false/remove</code> · 允许或禁止雪傀儡生成雪迹</li>
+<li><code>/res set &lt;领地名称&gt; spread true/false/remove</code> · 允许或禁止方块蔓延</li>
+<li><code>/res set &lt;领地名称&gt; snowball true/false/remove</code> · 允许或禁止雪球击退</li>
+<li><code>/res set &lt;领地名称&gt; sanimals true/false/remove</code> · 允许或禁止刷怪笼或刷怪蛋生成动物</li>
+<li><code>/res set 领地名 shear true/false/remove</code> · 允许或禁止剪羊毛</li>
+<li><code>/res set &lt;领地名称&gt; smonsters true/false/remove</code> · 允许或禁止刷怪笼或刷怪蛋生成怪物</li>
+<li><code>/res set 领地名 subzone true/false/remove</code> · 允许或禁止创建子领地</li>
+<li><code>/res set &lt;领地名称&gt; title true/false/remove</code> · 显示或隐藏领地进入/离开提示消息</li>
+<li><code>/res set 领地名 table true/false/remove</code> · 允许或禁止使用工作台</li>
+<li><code>/res set 领地名 cartography true/false/remove</code> · 允许或禁止使用制图台</li>
+<li><code>/res set 领地名 fletching true/false/remove</code> · 允许或禁止使用制箭台</li>
+<li><code>/res set 领地名 grindstone true/false/remove</code> · 允许或禁止使用砂轮</li>
+<li><code>/res set 领地名 loom true/false/remove</code> · 允许或禁止使用织布机</li>
+<li><code>/res set 领地名 smithing true/false/remove</code> · 允许或禁止使用锻造台</li>
+<li><code>/res set 领地名 stonecutter true/false/remove</code> · 允许或禁止使用切石机</li>
+<li><code>/res set &lt;领地名称&gt; tnt true/false/remove</code> · 允许或禁止TNT爆炸</li>
+<li><code>/res set 领地名 tp true/false/remove</code> · 允许或禁止传送到领地</li>
+<li><code>/res set 领地名 trade true/false/remove</code> · 允许或禁止与村民交易</li>
+<li><code>/res set &lt;领地名称&gt; trample true/false/remove</code> · 允许或禁止踩踏耕地</li>
+<li><code>/res set 领地名 use true/false/remove</code> · 允许或禁止使用门, 杠杆, 按钮等</li>
+<li><code>/res set 领地名 vehicledestroy true/false/remove</code> · 允许或禁止破坏载具</li>
+<li><code>/res set &lt;领地名称&gt; witherspawn true/false/remove</code> · 允许或禁止凋零生成</li>
+<li><code>/res set &lt;领地名称&gt; phantomspawn true/false/remove</code> · 允许或禁止幻翼生成</li>
+<li><code>/res set &lt;领地名称&gt; witherdamage true/false/remove</code> · 允许或禁止凋零造成伤害</li>
+<li><code>/res set &lt;领地名称&gt; witherdestruction true/false/remove</code> · 允许或禁止凋零破坏方块</li>
+<li><code>/res set &lt;领地名称&gt; waterflow true/false/remove</code> · 允许或禁止水扩散, 该权限覆盖 flow 权限</li>
+<li><code>/res set &lt;领地名称&gt; wspeed1 true/false/remove</code> · 设置移动速度为 %1</li>
+<li><code>/res set &lt;领地名称&gt; wspeed2 true/false/remove</code> · 设置移动速度为 %1</li>
+<li><code>/res set &lt;领地&gt; safezone true/false/remove</code> · 清除玩家的负面药水效果</li>
+<li><code>/res set 领地名 brush true/false/remove</code> · 允许或禁止使用方块笔刷</li>
+<li><code>/res set 领地名 harvest true/false/remove</code> · 允许或禁止收获作物</li>
+<li><code>/res set 领地名 animalfeeding true/false/remove</code></li>
+<li><code>/res set &lt;领地名&gt; boarding true/false/remove</code></li>
+<li><code>/res set &lt;领地名&gt; coraldryup true/false/remove</code></li>
+<li><code>/res set 领地名 goathorn true/false/remove</code></li>
+<li><code>/res set &lt;领地名&gt; golemopenchest true/false/remove</code></li>
+<li><code>/res set &lt;领地名&gt; skulk true/false/remove</code></li>
+<li><code>/res set &lt;领地名&gt; visualizer true/false/remove</code></li>
+<li><code>/res set 领地名 vehicleplacing true/false/remove</code></li>
+<li><code>/res set &lt;领地名称&gt; [权限] [true/false/remove]</code> · 设置所有领地的公共权限</li>
+</ul>
+<h2>多选区</h2>
+<ul class="reference">
+<li><code>/res area list [领地名称] &lt;页码&gt;</code> · 列出领地的区域</li>
+<li><code>/res area listall [领地名称] &lt;页码&gt;</code> · 列出领地区域的坐标和详细信息</li>
+<li><code>/res area add [领地名称] [区域ID]</code> · 为领地添加区域</li>
+<li><code>/res area remove [领地名称] [区域ID]</code> · 删除领地的区域</li>
+<li><code>/res area replace [领地名称] [区域ID]</code> · 替换领地的区域</li>
+</ul>
+<h2>指定玩家权限</h2>
+<ul class="reference">
+<li><code>/res pset &lt;领地名称&gt; [玩家名称] [权限] [true/false/remove]</code> · 设置所有领地的公共权限</li>
+<li><code>/res pset &lt;领地名称&gt; [玩家名称] removeall</code> · 为玩家设置指定领地的特定权限</li>
+<li><code>/res pset 领地名 玩家名 anvil true/false/remove</code> · 允许或禁止使用铁砧</li>
+<li><code>/res pset &lt;领地名称&gt; admin true/false/remove</code> · 给予玩家设置领地的权限</li>
+<li><code>/res pset 领地名 玩家名 animalkilling true/false/remove</code> · 允许或禁止击杀动物</li>
+<li><code>/res pset 领地名 玩家名 anchor true/false/remove</code> · 允许或禁止使用重生锚</li>
+<li><code>/res pset 领地名 玩家名 bank true/false/remove</code> · 允许或禁止使用领地银行</li>
+<li><code>/res pset 领地名 玩家名 bed true/false/remove</code> · 允许或禁止使用床睡觉</li>
+<li><code>/res pset 领地名 玩家名 honey true/false/remove</code> · 允许或禁止获得蜂蜜</li>
+<li><code>/res pset 领地名 玩家名 honeycomb true/false/remove</code> · 允许或禁止获得蜜脾</li>
+<li><code>/res pset 领地名 玩家名 beacon true/false/remove</code> · 允许或禁止与信标交互</li>
+<li><code>/res pset 领地名 玩家名 brew true/false/remove</code> · 允许或禁止使用酿造台</li>
+<li><code>/res pset 领地名 玩家名 build true/false/remove</code> · 允许或禁止放置和破坏</li>
+<li><code>/res pset 领地名 玩家名 button true/false/remove</code> · 允许或禁止使用按钮</li>
+<li><code>/res pset 领地名 玩家名 cake true/false/remove</code> · 允许或禁止食用蛋糕</li>
+<li><code>/res pset 领地名 玩家名 chorustp true/false/remove</code> · 允许或禁止使用紫颂果传送到领地</li>
+<li><code>/res pset 领地名 玩家名 chat true/false/remove</code> · 允许或禁止加入领地聊天频道</li>
+<li><code>/res pset 领地名 玩家名 commandblock true/false/remove</code> · 允许或禁止与命令方块交互</li>
+<li><code>/res pset 领地名 玩家名 command true/false/remove</code> · 允许或禁止执行命令, 需要与commandblock权限一起使用</li>
+<li><code>/res pset 领地名 玩家名 container true/false/remove</code> · 允许或禁止使用箱子, 发射器, 熔炉等容器</li>
+<li><code>/res pset 领地名 玩家名 copper true/false/remove</code> · 允许或禁止改变铜块状态</li>
+<li><code>/res pset 领地名 玩家名 dye true/false/remove</code> · 允许或禁止给羊染色</li>
+<li><code>/res pset 领地名 玩家名 destroy true/false/remove</code> · 允许或禁止破坏方块, 该权限覆盖 build 权限</li>
+<li><code>/res pset 领地名 玩家名 diode true/false/remove</code> · 允许或禁止使用红石中继器</li>
+<li><code>/res pset 领地名 玩家名 door true/false/remove</code> · 允许或禁止使用门和活板门</li>
+<li><code>/res pset 领地名 玩家名 egg true/false/remove</code> · 允许或禁止与龙蛋交互</li>
+<li><code>/res pset 领地名 玩家名 enchant true/false/remove</code> · 允许或禁止使用附魔台</li>
+<li><code>/res pset 领地名 玩家名 elytra true/false/remove</code> · 允许或禁止使用鞘翅</li>
+<li><code>/res pset 领地名 玩家名 enderpearl true/false/remove</code> · 允许或禁止使用末影珍珠传送到领地</li>
+<li><code>/res pset &lt;领地名称&gt; friendlyfire true/false/remove</code> · 开启或关闭队友伤害 (待实测)</li>
+<li><code>/res pset 领地名 玩家名 flowerpot true/false/remove</code> · 允许或禁止与花盆交互</li>
+<li><code>/res pset 领地名 玩家名 hook true/false/remove</code> · 允许或禁止使用鱼竿钩住实体</li>
+<li><code>/res pset 领地名 玩家名 ignite true/false/remove</code> · 允许或禁止点火</li>
+<li><code>/res pset 领地名 玩家名 itemdrop true/false/remove</code> · 允许或禁止物品掉落</li>
+<li><code>/res pset 领地名 玩家名 itempickup true/false/remove</code> · 允许或禁止捡起物品</li>
+<li><code>/res pset 领地名 玩家名 leash true/false/remove</code> · 允许或禁止使用拴绳</li>
+<li><code>/res pset 领地名 玩家名 lever true/false/remove</code> · 允许或禁止使用拉杆</li>
+<li><code>/res pset 领地名 玩家名 mobkilling true/false/remove</code> · 允许或禁止击杀怪物</li>
+<li><code>/res pset 领地名 玩家名 move true/false/remove</code> · 允许或禁止移动</li>
+<li><code>/res pset 领地名 玩家名 nametag true/false/remove</code> · 允许或禁止使用命名牌 (待实测)</li>
+<li><code>/res pset 领地名 玩家名 nofly true/false/remove</code> · 禁止或允许飞行, True表示禁止</li>
+<li><code>/res pset 领地名 玩家名 fly true/false/remove</code> · 开启或关闭自动进入飞行状态</li>
+<li><code>/res pset 领地名 玩家名 note true/false/remove</code> · 允许或禁止使用音符盒</li>
+<li><code>/res pset 领地名 玩家名 pressure true/false/remove</code> · 允许或禁止使用压力板</li>
+<li><code>/res pset 领地名 玩家名 place true/false/remove</code> · 允许或禁止放置方块, 该权限覆盖 build 权限</li>
+<li><code>/res pset 领地名 玩家名 redstone true/false/remove</code> · 给予 lever, diode, button, pressure 和 note 权限</li>
+<li><code>/res pset 领地名 玩家名 riding true/false/remove</code> · 允许或禁止骑马</li>
+<li><code>/res pset 领地名 玩家名 shear true/false/remove</code> · 允许或禁止剪羊毛</li>
+<li><code>/res pset 领地名 玩家名 subzone true/false/remove</code> · 允许或禁止创建子领地</li>
+<li><code>/res pset 领地名 玩家名 table true/false/remove</code> · 允许或禁止使用工作台</li>
+<li><code>/res pset 领地名 玩家名 cartography true/false/remove</code> · 允许或禁止使用制图台</li>
+<li><code>/res pset 领地名 玩家名 fletching true/false/remove</code> · 允许或禁止使用制箭台</li>
+<li><code>/res pset 领地名 玩家名 grindstone true/false/remove</code> · 允许或禁止使用砂轮</li>
+<li><code>/res pset 领地名 玩家名 loom true/false/remove</code> · 允许或禁止使用织布机</li>
+<li><code>/res pset 领地名 玩家名 smithing true/false/remove</code> · 允许或禁止使用锻造台</li>
+<li><code>/res pset 领地名 玩家名 stonecutter true/false/remove</code> · 允许或禁止使用切石机</li>
+<li><code>/res pset 领地名 玩家名 tp true/false/remove</code> · 允许或禁止传送到领地</li>
+<li><code>/res pset 领地名 玩家名 trade true/false/remove</code> · 允许或禁止与村民交易</li>
+<li><code>/res pset &lt;领地&gt; [权限] true/false/remove</code> · 设置所有领地的公共权限</li>
+<li><code>/res pset 领地名 玩家名 use true/false/remove</code> · 允许或禁止使用门, 杠杆, 按钮等</li>
+<li><code>/res pset 领地名 玩家名 vehicledestroy true/false/remove</code> · 允许或禁止破坏载具</li>
+<li><code>/res pset 领地名 玩家名 brush true/false/remove</code> · 允许或禁止使用方块笔刷</li>
+<li><code>/res pset 领地名 玩家名 harvest true/false/remove</code> · 允许或禁止收获作物</li>
+<li><code>/res pset 领地名 玩家名 animalfeeding true/false/remove</code></li>
+<li><code>/res pset 领地名 玩家名 goathorn true/false/remove</code></li>
+<li><code>/res pset 领地名 玩家名 vehicleplacing true/false/remove</code></li>
+</ul>
+<h2>组权限</h2>
+<ul class="reference">
+<li><code>/res gset &lt;领地名称&gt; [权限组] [权限] [true/false/remove]</code> · 设置所有领地的公共权限</li>
+</ul>
+<h2>选区</h2>
+<ul class="reference">
+<li><code>/res select [x] [y] [z]</code> · 选区命令</li>
+<li><code>/res select coords</code> · 显示选区的坐标</li>
+<li><code>/res select size</code> · 显示选区的尺寸</li>
+<li><code>/res select auto [玩家名称]</code> · 开启自动选区工具</li>
+<li><code>/res select cost</code> · 显示选区的价格</li>
+<li><code>/res select vert</code> · 纵向扩展选区</li>
+<li><code>/res select sky</code> · 将选区扩展到最大高度</li>
+<li><code>/res select bedrock</code> · 将选区扩展到最大深度</li>
+<li><code>/res select expand &lt;长度&gt;</code> · 向一个方向扩展选区</li>
+<li><code>/res select shift &lt;距离&gt;</code> · 向一个方向平移选区</li>
+<li><code>/res select chunk</code> · 选择你所在的区块</li>
+<li><code>/res select residence &lt;领地名称&gt;</code> · 选择领地中一个存在的区域</li>
+<li><code>/res select worldedit</code> · 以 WorldEdit 当前的选区作为领地选区</li>
+</ul>
+<h2>领地商店</h2>
+<ul class="reference">
+<li><code>/res shop list</code> · 显示领地商店列表</li>
+<li><code>/res shop vote &lt;领地名称&gt; [分数]</code> · 为领地商店评分</li>
+<li><code>/res shop like &lt;领地名称&gt;</code> · 为领地商店点赞</li>
+<li><code>/res shop votes &lt;领地名称&gt; &lt;页码&gt;</code> · 列出领地商店的评分</li>
+<li><code>/res shop likes &lt;领地名称&gt; &lt;页码&gt;</code> · 列出领地商店的赞</li>
+<li><code>/res shop setdesc [描述文字]</code> · 设置领地商店的描述</li>
+<li><code>/res shop createboard [位置]</code> · 创建商店宣传板</li>
+<li><code>/res shop deleteboard</code> · 移除商店宣传板</li>
+</ul>
+<h2>领地银行</h2>
+<ul class="reference">
+<li><code>/res bank [deposit(存入)/withdraw(取出)] &lt;领地名称&gt; [数额]</code> · 管理领地银行</li>
+</ul>
 </template>
 
-<template id="staff-travel" data-group="世界与建筑">
-<h1>资源传送点、主城与大厅</h1>
-<p class="article-lead">主城是公共返回点，选国大厅只用于新人，资源点保存在独立的 resource 世界。三者互不替代。</p>
-<h2>资源点的增删改查 · 官吏或腐竹</h2>
-<p>先用 <code>/resource list</code> 查当前名称。可直接 <code>/resource 建业主城</code> 进入该世界，再走到目标位置。若没有任何点，腐竹先用 <code>/mv list</code> 确认世界，使用 <code>/mvtp resource</code> 前往。</p>
-<ol><li>选远离岩浆、火、悬崖及私人领地的平整位置。脚下需为完整实心方块，脚和头部为空气。站好并朝向出口。</li><li>新增用 <code>/resource add 北岸</code>。名字限 1–18 个汉字、英文字母、数字、短横线或下划线，不能含空格。保留字为 list、menu、help、add、move、rename、remove。</li><li>改名用 <code>/resource rename 北岸 北岸驿站</code>。保留原位置，旧名字不再有效。</li><li>迁移时站在新位置输入 <code>/resource move 北岸驿站</code>。原名称不变。新打开的菜单会读取最新列表。</li><li>确需移除时执行 <code>/resource remove 北岸驿站 confirm</code>。只移除传送点，不删除世界或建筑。</li></ol>
-<p>让非 OP 玩家通过 <code>/menu</code> →「资源世界」及 <code>/resource 北岸驿站</code> 各测试一次，最后确认能用 <code>/capital</code> 返回。</p>
-<h2>落点失效或世界加载失败</h2>
-<p>先查 Multiverse 的世界名、加载状态、传送权限和 WorldGuard 的 entry、exit 标志。落脚地被挖掉或被封住会拒传，请迁移。重置资源世界前先撤离玩家、备份世界与已有点位，确认没有私人财产要保留。重置后旧坐标必须逐一重验。不要直接删除仍在使用的世界目录。</p>
-<h2>主城与新人大厅</h2>
-<p>官吏或腐竹站在主城安全位置执行 <code>/setcapital</code>，用 <code>/capital</code> 复测。新人大厅位置用 <code>/tkesethall</code> 设置，需要对应权限。核对 faction_hall 的范围，不要把主城设成冻结点。普通公民可用 <code>/tp Steve</code>，请求传送用 <code>/tpa Steve</code>。</p>
+<template id="staff-wg" data-group="领地系统与建设">
+<h1>WorldGuard 保护区与标志</h1>
+<p>这里列出隔离服注册的命令。主命令后是插件提供的用法或别名。子命令入口还可能需要参数，按 Tab 或查看该插件帮助。出现在目录不代表玩家或官吏已获授权。尖括号、方括号由各插件自行定义，输入时换成实际内容。</p>
+<h2>检查完工建筑</h2>
+<p>使用木斧选择含地下室和屋顶的长方体。<code>//expand vert</code>会占满纵向空间，慎用于叠层建筑。<code>/publicarea town_hall</code>只保护放置与破坏，保留道路通行。需要额外防火、防爆或锁箱时单独评估标志，避免干扰正常机关和商店。</p>
+<h2>为什么官吏也不能施工</h2>
+<p>检查继承组、所在世界、区域优先级、父子区域、其他插件领地与出生保护。分别用公民、官吏和腐竹测试，OP 的结果不能代表公民。设置错时先导出旧成员和标志，再只撤销错误项。</p>
+<h2>区域管理 · /rg 与 /region</h2>
+<ul class="reference">
+<li><code>/rg list</code> · 列出当前世界区域。</li>
+<li><code>/rg info 区域</code> · 查看成员、标志和优先级。</li>
+<li><code>/rg select 区域</code> · 将原范围载入 WorldEdit。</li>
+<li><code>/rg define 区域</code> · 按照选区新建。已用 /publicarea 成功时不用重复执行。</li>
+<li><code>/rg redefine 区域</code> · 按新选区重定范围。先保存旧坐标。</li>
+<li><code>/rg addmember 区域 g:admin</code> · 允许官吏作为区域成员。</li>
+<li><code>/rg addmember 区域 g:serverowner</code> · 添加腐竹组。</li>
+<li><code>/rg removemember 区域 玩家</code> · 移除明确的成员。</li>
+<li><code>/rg addowner 区域 玩家</code> · 授予区域所有权，不等于普通建造授权。</li>
+<li><code>/rg removeowner 区域 玩家</code> · 撤销所有权前核实留任管理者。</li>
+<li><code>/rg flag 区域 block-break -g nonmembers deny</code> · 阻止非成员破坏。</li>
+<li><code>/rg flag 区域 block-place -g nonmembers deny</code> · 阻止非成员放置。</li>
+<li><code>/rg flag 区域 标志</code> · 省略值通常会清除该标志。先用 info 查看。</li>
+<li><code>/rg flags 区域</code> · 查看可选区域标志。</li>
+<li><code>/rg setpriority 区域 数字</code> · 调整重叠时的优先级。</li>
+<li><code>/rg setparent 子区域 父区域</code> · 设置继承关系。</li>
+<li><code>/rg teleport 区域</code> · 使用已配置的区域传送点。</li>
+<li><code>/rg claim 名称</code> · 按 WorldGuard 规则认领，与本服付费 Residence 圈地不同。</li>
+<li><code>/rg remove 区域</code> · 移除保护前做好备份，确认没有依赖子区。</li>
+<li><code>/rg load</code> · 从存储重新加载区域。未保存数据可能丢失。</li>
+<li><code>/rg save</code> · 保存区域。</li>
+<li><code>/wg version</code> · 查看版本。</li>
+<li><code>/wg report</code> · 生成诊断报告，先脱敏。</li>
+<li><code>/wg reload</code> · 仅重新读取适用配置。</li>
+<li><code>/wg flushstates</code> · 清理区域状态缓存。</li>
+</ul>
+<h2>WorldGuard</h2>
+<ul class="reference">
+<li><code>/allowfire</code> · Allows all fire spread temporarily</li>
+<li><code>/worldguard:god</code> · Enable godmode on a player</li>
+<li><code>/halt-activity</code> · Attempts to cease as much activity in order to stop lag 别名 /haltactivity、/stoplag</li>
+<li><code>/worldguard:heal</code> · Heal a player</li>
+<li><code>/locate</code> · Locate a player</li>
+<li><code>/region</code> · Region management commands 别名 /regions、/rg</li>
+<li><code>/slay</code> · Slay a player</li>
+<li><code>/stack</code> · Stack items 别名 /worldguard:;</li>
+<li><code>/stopfire</code> · Disables all fire spread temporarily</li>
+<li><code>/ungod</code> · Disable godmode on a player</li>
+<li><code>/worldguard</code> · WorldGuard commands 别名 /wg</li>
+</ul>
 </template>
 
-<template id="staff-stock" data-group="国库与经济">
+<template id="staff-we" data-group="领地系统与建设">
+<h1>WorldEdit 原生命令与别名</h1>
+<p>这里列出隔离服注册的命令。主命令后是插件提供的用法或别名。子命令入口还可能需要参数，按 Tab 或查看该插件帮助。出现在目录不代表玩家或官吏已获授权。尖括号、方括号由各插件自行定义，输入时换成实际内容。</p>
+<h2>施工前后</h2>
+<p>普通玩家以本服受限版说明为准。以下是插件原生入口，未授予玩家全套权限。管理员施工先记录世界和边界，<code>//size</code>核量，先小范围验收。原生历史用<code>/undo</code>和<code>/redo</code>前核实会话，菜单施工、插件施工及重启前的历史不一定能撤销。大范围改地或粘贴必须有可恢复备份。</p>
+<h2>选区与统计</h2>
+<ul class="reference">
+<li><code>//chunk [-cs] [coordinates]</code> · Set the selection to your current chunk.</li>
+<li><code>//contract &lt;amount&gt; [reverseAmount] [direction]</code> · Contract the selection area</li>
+<li><code>//count &lt;mask&gt;</code> · Counts the number of blocks matching a mask</li>
+<li><code>//distr [-cd] [-p &lt;page&gt;] [-m &lt;sourceMask&gt;]</code> · Get the distribution of blocks in the selection</li>
+<li><code>//drawsel [drawSelection]</code> · Toggle drawing the current selection</li>
+<li><code>//expand &lt;vert|&lt;amount&gt; [reverseAmount] [direction]&gt;</code> · Expand the selection area</li>
+<li><code>//hpos1</code> · Set position 1 to targeted block</li>
+<li><code>//hpos2</code> · Set position 2 to targeted block</li>
+<li><code>//inset [-hv] &lt;amount&gt;</code> · Inset the selection area</li>
+<li><code>//outset [-hv] &lt;amount&gt;</code> · Outset the selection area</li>
+<li><code>//pos [pos1] [pos2...] [-s &lt;selectorChoice&gt;]</code> · Set positions</li>
+<li><code>//pos1 [coordinates]</code> · Set position 1</li>
+<li><code>//pos2 [coordinates]</code> · Set position 2</li>
+<li><code>//sel [-d] [selectorChoiceOrList]</code> · Choose a region selector 别名 //desel、//deselect、/;</li>
+<li><code>//shift &lt;amount&gt; [direction]</code> · Shift the selection area</li>
+<li><code>//size [-c]</code> · Get information about the selection</li>
+<li><code>//wand [-n]</code> · Get the wand item</li>
+<li><code>//world [world]</code> · Sets the world override</li>
+<li><code>/farwand</code> · Wand at a distance tool</li>
+<li><code>/selwand</code> · Selection wand tool 别名 //selwand</li>
+<li><code>/toggleeditwand</code> · Remind the user that the wand is now a tool and can be unbound with /tool none.</li>
+</ul>
+<h2>剪贴板与历史</h2>
+<ul class="reference">
+<li><code>//copy [-be] [-m &lt;mask&gt;]</code> · Copy the selection to the clipboard</li>
+<li><code>//cut [-be] [leavePattern] [-m &lt;mask&gt;]</code> · Cut the selection to the clipboard</li>
+<li><code>//flip [direction]</code> · Flip the contents of the clipboard across the origin 别名 //mirror</li>
+<li><code>//paste [-abenosv] [-m &lt;sourceMask&gt;]</code> · Paste the clipboard's contents</li>
+<li><code>//revolve [-ber] &lt;pasteCount&gt; [-m &lt;mask&gt;]</code> · Revolve the selection around a vertical axis</li>
+<li><code>//rotate &lt;rotateY&gt; [rotateX] [rotateZ]</code> · Rotate the contents of the clipboard</li>
+<li><code>/clearclipboard</code> · Clear your clipboard</li>
+<li><code>/clearhistory</code> · Clear your history 别名 //clearhistory</li>
+<li><code>/redo [times] [player]</code> · Redoes the last action (from history) 别名 //redo</li>
+<li><code>/restore [snapshot]</code> · Restore the selection from a snapshot 别名 //restore</li>
+<li><code>/schematic &lt;list|formats|load|delete|save|share&gt;</code> · Schematic commands for saving/loading areas 别名 //schem、//schematic、/schem</li>
+<li><code>/snapshot &lt;before|use|sel|after|list&gt;</code> · Snapshot commands for restoring backups 别名 /snap</li>
+<li><code>/undo [times] [player]</code> · Undoes the last action (from history) 别名 //undo</li>
+</ul>
+<h2>区域编辑</h2>
+<ul class="reference">
+<li><code>//center &lt;pattern&gt;</code> · Set the center block(s) 别名 //middle</li>
+<li><code>//curve [-h] &lt;pattern&gt; [thickness]</code> · Draws a spline through selected points</li>
+<li><code>//deform [-clor] &lt;expression...&gt;</code> · Deforms a selected region with an expression</li>
+<li><code>//drain [-w] &lt;radius&gt;</code> · Drain a pool</li>
+<li><code>//faces &lt;pattern&gt;</code> · Build the walls, ceiling, and floor of a selection 别名 //outline</li>
+<li><code>//fill &lt;pattern&gt; &lt;radius&gt; [depth]</code> · Fill a hole</li>
+<li><code>//fillr &lt;pattern&gt; &lt;radius&gt; [depth]</code> · Fill a hole recursively</li>
+<li><code>//flora [density]</code> · Make flora within the region</li>
+<li><code>//forest [type] [density]</code> · Make a forest within the region</li>
+<li><code>//hollow [thickness] [pattern]</code> · Hollows out the object contained in this selection</li>
+<li><code>//line [-h] &lt;pattern&gt; [thickness]</code> · Draws line segments between cuboid selection corners or convex polyhedral selection vertices</li>
+<li><code>//move [-abes] [multiplier] [offset] [replace] [-m &lt;mask&gt;]</code> · Move the contents of the selection</li>
+<li><code>//naturalize</code> · 3 layers of dirt on top then rock below</li>
+<li><code>//overlay &lt;pattern&gt;</code> · Set a block on top of blocks in the region</li>
+<li><code>//replace [from] &lt;to&gt;</code> · 原生用法。普通玩家使用 TKECivic 受限版，详见本服指令。 别名 //re、//rep</li>
+<li><code>//set &lt;pattern&gt;</code> · 原生用法。普通玩家使用 TKECivic 受限版，详见本服指令。</li>
+<li><code>//smooth [iterations] [mask]</code> · Smooth the elevation in the selection</li>
+<li><code>//stack [-abers] [count] [offset] [-m &lt;mask&gt;]</code> · Repeat the contents of the selection</li>
+<li><code>//trim [mask]</code> · Minimize the selection to encompass matching blocks</li>
+<li><code>//update [sideEffectSet]</code> · Apply side effects to your selection</li>
+<li><code>//walls &lt;pattern&gt;</code> · Build the four sides of the selection</li>
+</ul>
+<h2>工具、生成、导航与会话</h2>
+<ul class="reference">
+<li><code>/.s [args...]</code> · Execute last CraftScript</li>
+<li><code>// [superPickaxe]</code> · Toggle the super pickaxe function 别名 /,</li>
+<li><code>//calculate &lt;input...&gt;</code> · Evaluate a mathematical expression 别名 //calc、//eval、//evaluate、//solve</li>
+<li><code>//cone [-h] &lt;pattern&gt; &lt;radii&gt; [height] [thickness]</code> · Generates a cone.</li>
+<li><code>//cyl [-h] &lt;pattern&gt; &lt;radii&gt; [height]</code> · Generates a cylinder.</li>
+<li><code>//fast [fastMode]</code> · Toggle fast mode</li>
+<li><code>//feature &lt;feature&gt;</code> · Generate Minecraft features</li>
+<li><code>//generate [-chor] &lt;pattern&gt; &lt;expression...&gt;</code> · Generates a shape according to a formula. 别名 //g、//gen</li>
+<li><code>//generatebiome [-chor] &lt;target&gt; &lt;expression...&gt;</code> · Sets biome according to a formula. 别名 //gb、//genbiome</li>
+<li><code>//hcyl &lt;pattern&gt; &lt;radii&gt; [height]</code> · Generates a hollow cylinder.</li>
+<li><code>//help [-s] [-p &lt;page&gt;] [command...]</code> · Displays help for WorldEdit commands</li>
+<li><code>//hpyramid &lt;pattern&gt; &lt;size&gt;</code> · Generate a hollow pyramid</li>
+<li><code>//hsphere [-r] &lt;pattern&gt; &lt;radii&gt;</code> · Generates a hollow sphere.</li>
+<li><code>//limit [limit]</code> · Modify block change limit</li>
+<li><code>//perf [-h] [sideEffect] [newState]</code> · Toggle side effects for performance</li>
+<li><code>//pyramid [-h] &lt;pattern&gt; &lt;size&gt;</code> · Generate a filled pyramid</li>
+<li><code>//regen [-bc] [seed]</code> · Regenerates the contents of the selection</li>
+<li><code>//registry &lt;registry&gt; [-p &lt;page&gt;] [queryBits...]</code> · Search through the given registry</li>
+<li><code>//reorder [reorderMode]</code> · Sets the reorder mode of WorldEdit</li>
+<li><code>//replacebiome [-p] &lt;from&gt; &lt;target&gt;</code> · Replaces the biome of your current block or region.</li>
+<li><code>//setbiome [-p] &lt;target&gt;</code> · Sets the biome of your current block or region.</li>
+<li><code>//snowsmooth [iterations] [-l &lt;snowBlockCount&gt;] [-m &lt;mask&gt;]</code> · Smooth the elevation in the selection with snow layers</li>
+<li><code>//sphere [-hr] &lt;pattern&gt; &lt;radii&gt;</code> · Generates a filled sphere.</li>
+<li><code>//structure &lt;feature&gt;</code> · Generate Minecraft structures</li>
+<li><code>//timeout [limit]</code> · Modify evaluation timeout time.</li>
+<li><code>//watchdog [hookMode]</code> · Changes watchdog hook state.</li>
+<li><code>/ascend [levels]</code> · Go up a floor 别名 /asc</li>
+<li><code>/biomeinfo [-pt]</code> · Get the biome of the targeted block.</li>
+<li><code>/biomelist [-p &lt;page&gt;]</code> · Gets all biomes available. 别名 /biomels</li>
+<li><code>/brush &lt;forest|splatter|butcher|paint|none|clipboard|snowsmooth|gravity|heightmap|extinguish|feature|sphere|raise|smooth|cylinder|set|apply|deform|lower|erode|dilate|snow|biome|morph&gt;</code> · Brushing commands 别名 //br、//brush、/br</li>
+<li><code>/butcher [-abfgnprtw] [radius]</code> · Kill all or nearby mobs</li>
+<li><code>/ceil [-fg] [clearance]</code> · Go to the ceiling</li>
+<li><code>/chunkinfo</code> · Get information about the chunk you're inside</li>
+<li><code>/cs &lt;filename&gt; [args...]</code> · Execute a CraftScript</li>
+<li><code>/cycler</code> · Block data cycler tool</li>
+<li><code>/delchunks [-o &lt;beforeTime&gt;]</code> · Delete chunks that your selection includes</li>
+<li><code>/deltree</code> · Floating tree remover tool</li>
+<li><code>/descend [levels]</code> · Go down a floor 别名 /desc</li>
+<li><code>/extinguish [radius]</code> · Extinguish nearby fire 别名 //ex、//ext、//extinguish、/ex、/worldedit:ext</li>
+<li><code>/fixlava &lt;radius&gt;</code> · Fix lava to be stationary 别名 //fixlava</li>
+<li><code>/fixwater &lt;radius&gt;</code> · Fix water to be stationary 别名 //fixwater</li>
+<li><code>/floodfill &lt;pattern&gt; &lt;range&gt;</code> · Flood fill tool 别名 /flood</li>
+<li><code>/forestgen [size] [type] [density]</code> · Generate a forest</li>
+<li><code>/gmask [mask]</code> · Set the global mask 别名 //gmask</li>
+<li><code>/green [-f] [size] [height]</code> · Converts dirt to grass blocks in the area 别名 //green</li>
+<li><code>/info</code> · Block information tool</li>
+<li><code>/jumpto</code> · Teleport to a location 别名 /j</li>
+<li><code>/listchunks [-p &lt;page&gt;]</code> · List chunks that your selection includes</li>
+<li><code>/lrbuild &lt;primary&gt; &lt;secondary&gt;</code> · Long-range building tool 别名 //lrbuild</li>
+<li><code>/mask [mask]</code> · Set the brush mask</li>
+<li><code>/material &lt;pattern&gt;</code> · Set the brush material 别名 //material</li>
+<li><code>/navwand</code> · Navigation wand tool 别名 //navwand</li>
+<li><code>/none</code> · Unbind a bound tool from your current item</li>
+<li><code>/placement &lt;placementType&gt; [multiplier] [offset]</code> · Select which placement to use 别名 //placement</li>
+<li><code>/pumpkins [size]</code> · Generate pumpkin patches</li>
+<li><code>/range &lt;range&gt;</code> · Set the brush range</li>
+<li><code>/remove &lt;remover&gt; &lt;radius&gt;</code> · Remove all entities of a type 别名 /rem、/rement</li>
+<li><code>/removeabove [size] [height]</code> · Remove blocks above your head. 别名 //removeabove</li>
+<li><code>/removebelow [size] [height]</code> · Remove blocks below you. 别名 //removebelow</li>
+<li><code>/removenear &lt;mask&gt; [radius]</code> · Remove blocks near you. 别名 //removenear</li>
+<li><code>/repl &lt;pattern&gt;</code> · Block replacer tool</li>
+<li><code>/replacenear &lt;radius&gt; [from] &lt;to&gt;</code> · Replace nearby blocks 别名 //replacenear</li>
+<li><code>/searchitem [-bi] [-p &lt;page&gt;] &lt;query...&gt;</code> · Search for an item 别名 //l、//search、//searchitem</li>
+<li><code>/size &lt;size&gt;</code> · Set the brush size</li>
+<li><code>/snow [-s] [size] [height]</code> · Simulates snow 别名 //snow</li>
+<li><code>/superpickaxe &lt;single|area|recursive&gt;</code> · Super-pickaxe commands 别名 /pickaxe、/sp</li>
+<li><code>/thaw [size] [height]</code> · Thaws the area 别名 //thaw</li>
+<li><code>/thru</code> · Pass through walls</li>
+<li><code>/toggleplace</code> · Switch between your position and pos1 for placement 别名 //toggleplace</li>
+<li><code>/tool &lt;stacker|repl|farwand|info|none|selwand|deltree|floodfill|cycler|lrbuild|navwand|tree&gt;</code> · Binds a tool to the item in your hand</li>
+<li><code>/tracemask [mask]</code> · Set the mask used to stop tool traces</li>
+<li><code>/tree [type]</code> · Tree generator tool</li>
+<li><code>/unstuck</code> · Escape from being stuck inside a block 别名 /!</li>
+<li><code>/up [-fg] &lt;distance&gt;</code> · Go upwards some distance</li>
+<li><code>/worldedit &lt;help|version|trace|reload|cui|tz|report&gt;</code> · WorldEdit commands 别名 /we</li>
+<li><code>/worldedit help · /worldedit version · /worldedit trace · /worldedit reload · /worldedit cui</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/worldedit tz · /worldedit report</code></li>
+</ul>
+<h2>蓝图、工具与笔刷</h2>
+<ul class="reference">
+<li><code>//copy</code> · 以当前站位为粘贴原点复制。</li>
+<li><code>/schem save 文件名</code> · 将已复制的剪贴板保存为蓝图。</li>
+<li><code>/schem list</code> · 查文件清单。</li>
+<li><code>/schem load 文件名</code> · 载入剪贴板，不会立即粘贴。</li>
+<li><code>//rotate 90</code> · 旋转剪贴板。</li>
+<li><code>//paste -a</code> · 粘贴并忽略源空气，仍可能覆盖已有方块。</li>
+<li><code>/brush sphere stone 2</code> · 管理人员绑定半径 2 的石球笔刷，先在测试区验证。</li>
+<li><code>/mask stone</code> · 限制笔刷作用的目标方块。</li>
+<li><code>/none</code> · 解绑当前工具，避免误触。</li>
+<li><code>//limit 数量</code> · 设置当前编辑会话限制，不能提高本服公民的实际修改上限。</li>
+</ul>
+</template>
+
+<template id="staff-stock" data-group="经济与交易">
 <h1>国库收购、仓库与核账</h1>
 <p class="article-lead">国库按实物入箱并增发铜钱。玩家间买卖走商店。<a href="prices.html">价目表</a>是初始建议价，游戏内价格优先。</p>
 <h2>新建和迁移仓库</h2>
@@ -168,10 +1025,13 @@
 <p>查看主手物品、数量、装备耐久和容器内容。报价 30 秒有效，期间不要换手。管理员打开箱子时该箱暂停入库。至少一个可用箱须能容纳整单，必要时分批上缴。物资不足、满箱、停收、未绑定、世界未加载和经济服务异常应分别排查。</p>
 <h2>扣货后没有到账</h2>
 <p>立即停止重复交易。腐竹按交易时间和 UUID 查 TKEWarehouse 日志中相同流水号的记录。<code>PAID</code> 表示付款接口已成功，先核余额和后续消费。<code>ROLLBACK</code> 表示接口拒付，检查物品是否已退回。<code>CHECK</code> 或只有 <code>BEGIN</code> 时，核对箱子、背包、余额及存档，不要直接补发。</p>
-<p>记录核账结果后再恢复收购。世界、背包和经济插件各自存档，崩服时不能假设三者同时保存。若自动化农场造成异常增发，先停收对应物资再调价。</p>
+<p>记录核账结果后再恢复收购。世界、背包和经济插件各自存档，崩服时不能假设三者同时保存。若自动化农场造成异常增发，先停收对应物资再调价。</p><h2>专箱满了，但别的箱子明明还有空位</h2>
+<p>检查目标箱所在世界和区块、箱子标签、是否仍是单箱。仓库会为一笔货寻找能容纳整笔的箱子，不会把整笔自动拆成几箱。标签、附魔或耐久不同的物品不能随意堆叠。先扩容，再让玩家重新报价。</p>
+<h2>复制、异常高价或集中刷钱</h2>
+<p>先记录物品 ID 和原单价，必要时用<code>/treasury price WHEAT 0</code>临时停收对应品种。核对异常时间段的流水、成交数量、合成拆解成本和库存。先在副本验证新价格，确认不会循环获利后恢复，公告变更。价格网页只列基准，实际以服内查询为准。</p>
 </template>
 
-<template id="staff-money" data-group="国库与经济">
+<template id="staff-money" data-group="经济与交易">
 <h1>玩家商店、税费与余额</h1>
 <p class="article-lead">先确认是 QuickShop 箱子、ChestShop 招牌、国库上缴还是玩家转账。只有商品交易涉及这里的交易税。</p>
 <h2>费用与测试</h2>
@@ -184,7 +1044,65 @@
 <p>若转账未到，复查完整账号、基岩版前缀、确认提示和双方余额。只有经过核账并有处理记录时才补偿。不要用覆盖余额代替差额修正。</p>
 </template>
 
-<template id="staff-audit" data-group="巡查与维护">
+<template id="staff-shop" data-group="经济与交易">
+<h1>商店、经济桥与交易命令</h1>
+<p>这里列出隔离服注册的命令。主命令后是插件提供的用法或别名。子命令入口还可能需要参数，按 Tab 或查看该插件帮助。出现在目录不代表玩家或官吏已获授权。尖括号、方括号由各插件自行定义，输入时换成实际内容。</p>
+<h2>钱怎么没进账</h2>
+<p>先区分 EssentialsX 的转账、QuickShop 或 ChestShop 的玩家买卖、TKEWarehouse 的政府收购。核对账户 UUID、世界、单价、数量、税额和是否实际成交。<code>/vault-info</code>核对经济服务提供方，<code>/balance 玩家</code>核对余额。不要凭聊天成功文案立即补发。核账后确需更正，腐竹记录单号、旧值、变动和新值。</p>
+<h2>商店改价和关店</h2>
+<p>面对箱子确认是 QuickShop 再调整。记录旧价与库存。检查领地的容器和交互权限，先让非店主做一笔小额交易。拆迁时先冻结争议操作、通知店主并清点货款。批量清店、无限库存和改店主仅交授权维护人员。</p>
+<h2>两种商店如何辨认</h2>
+<p>ChestShop 常用四行牌，依次是店主、每份数量、价格和商品。买家视角 B 为买入、S 为卖出。QuickShop 通过敲箱创建，方向从店主视角解释。原版箱、国库箱和商店箱分开使用。确认店牌归属再查对应插件。</p>
+<h2>常用命令示例</h2>
+<ul class="reference">
+<li><code>/qs find stone</code> · 按材料查找。</li>
+<li><code>/qs create 50</code> · 对准自己可用的箱子并持商品，按服内交互提示建店。</li>
+<li><code>/qs buy</code> · 切换为店主收购。</li>
+<li><code>/qs sell</code> · 切换为店主出售。</li>
+<li><code>/qs price 50</code> · 改价，核对 100 铜钱费用。</li>
+<li><code>/qs amount 1</code> · 核对并调整每份数量，按权限开放。</li>
+<li><code>/qs info</code> · 查看信息。</li>
+<li><code>/qs remove</code> · 删除前记录店主和库存。</li>
+<li><code>/qs staff</code> · 员工授权分支，核对实际可用参数。</li>
+<li><code>/qs history</code> · 交易记录入口。</li>
+<li><code>/iteminfo</code> · 查看手中商品信息。</li>
+<li><code>/shopinfo</code> · 查看目标 ChestShop。</li>
+<li><code>/eco give 玩家 金额</code> · 腐竹核账后补款，记录前后余额。</li>
+<li><code>/eco take 玩家 金额</code> · 经复核后扣回重复款。</li>
+<li><code>/eco set 玩家 金额</code> · 直接覆盖余额，高风险，不用于普通补差。</li>
+</ul>
+<h2>QuickShop-Hikari</h2>
+<ul class="reference">
+<li><code>/quickshop</code> · QuickShop command 别名 /cshop、/qs、/quickshop-hikari:chestshop、/quickshop-hikari:shop</li>
+<li><code>/qs about · /qs amount · /qs avoid · /qs benefit · /qs benefitall</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/qs browse · /qs buy · /qs clean · /qs create · /qs currency</code></li>
+<li><code>/qs database · /qs debug · /qs empty · /qs favorite · /qs fetchmessage</code></li>
+<li><code>/qs find · /qs freeze · /qs help · /qs history · /qs info</code></li>
+<li><code>/qs item · /qs lookup · /qs name · /qs paste · /qs permission</code></li>
+<li><code>/qs price · /qs refill · /qs reload · /qs remove · /qs removeall</code></li>
+<li><code>/qs removeworld · /qs sell · /qs setowner · /qs sign · /qs staff</code></li>
+<li><code>/qs staffall · /qs suggestprice · /qs supercreate · /qs tag · /qs taxaccount</code></li>
+<li><code>/qs toggledisplay · /qs toggledisplayall · /qs transferall · /qs transferownership · /qs unlimited</code></li>
+<li><code>/qs watch</code></li>
+</ul>
+<h2>ChestShop</h2>
+<ul class="reference">
+<li><code>/csaccess</code> · Allows trading at shops that you have access to</li>
+<li><code>/csgive &lt;item code&gt; (amount) (player)</code> · Gives an item to the appropriate player</li>
+<li><code>/csmetrics</code> · Shows ChestShop's metrics</li>
+<li><code>/cstoggle</code> · Toggle messages to the owner of a shop</li>
+<li><code>/csversion</code> · Shows the ChestShop's version 别名 /chestshop</li>
+<li><code>/iteminfo (what's the item in hand?) /iteminfo log (what's the item ID of LOG?)</code> · Lists item id and names 别名 /iinfo</li>
+<li><code>/shopinfo (information about the looked at shop)</code> · Shows information about the shop looked at 别名 /shop、/sinfo</li>
+</ul>
+<h2>Vault</h2>
+<ul class="reference">
+<li><code>/vault-convert [economy1] [economy2]</code> · 整库余额迁移。日常查账禁止执行。</li>
+<li><code>/vault-info - Displays Vault information</code> · Displays information about Vault</li>
+</ul>
+</template>
+
+<template id="staff-audit" data-group="巡查与纪律">
 <h1>破坏调查、回滚与申诉</h1>
 <p class="article-lead">先保存现场和证据，明确时间、范围与账号，再决定修复方式。记录中的账号并不自动等同于责任人。</p>
 <h2>查方块和容器 · 官吏</h2>
@@ -199,7 +1117,63 @@
 <p>核对规则生效时间、许可记录、玩家 UUID、处罚插件与处置人。跨国违规按现行群规办理。保留处理依据、期限和申诉结论。多个插件可能注册同名处罚命令，先核对来源，避免双重封禁或漏解封。公开说明不附私人聊天和登录信息。</p>
 </template>
 
-<template id="staff-menu" data-group="巡查与维护">
+<template id="staff-moderation" data-group="巡查与纪律">
+<h1>调查、申诉与处罚命令</h1>
+<p>这里列出隔离服注册的命令。主命令后是插件提供的用法或别名。子命令入口还可能需要参数，按 Tab 或查看该插件帮助。出现在目录不代表玩家或官吏已获授权。尖括号、方括号由各插件自行定义，输入时换成实际内容。</p>
+<h2>先查证，再选择措施</h2>
+<p>临时制止、调查事实、处理申诉分开记录。收到盗窃举报先锁定时间和地点，再判断容器访问、漏斗移动、交易还是领地转让。聊天纠纷取完整上下文。记录处理人、证据、期限和复核结果。不要向无关玩家展示关联账号信息或 IP。</p>
+<h2>处罚命令由谁接管</h2>
+<p>本机注册了 LightBans、EssentialsX 和原版同名命令。先查<code>/help ban</code>和实际权限。不同插件的处罚记录不同，解封也必须找原执行插件。不要把入口权限视为处罚授权。撤销前核实完整玩家名、时间及原单号。</p>
+<h2>CoreProtect · /co</h2>
+<ul class="reference">
+<li><code>/co help</code> · 核对本版本帮助。</li>
+<li><code>/co inspect</code> · 开关检查模式，别名 /co i。</li>
+<li><code>/co lookup t:1h r:5 a:container</code> · 查附近一小时的容器变动。</li>
+<li><code>/co lookup u:Steve t:2h r:10 a:-block</code> · 查玩家在范围内破坏的方块。</li>
+<li><code>/co lookup u:Steve t:2h r:10 a:+block</code> · 核对放置记录。</li>
+<li><code>/co lookup 2</code> · 查看上一查询的下一页。</li>
+<li><code>/co rollback u:Steve t:30m r:5 a:block #preview</code> · 局部预览，先核验世界和时间范围。</li>
+<li><code>/co apply</code> · 只在确认预览无误后应用。</li>
+<li><code>/co cancel</code> · 取消待应用的预览。</li>
+<li><code>/co restore u:Steve t:30m r:5 a:block #preview</code> · 预览恢复被回滚的变更。</li>
+<li><code>/co undo</code> · 撤回最近操作前先查版本支持和影响范围。</li>
+<li><code>/co status</code> · 插件和数据库状态。</li>
+<li><code>/co reload</code> · 重新加载配置。</li>
+<li><code>/co purge</code> · 历史清理分支，可能永久删除证据，先核实保留期和可恢复备份。</li>
+<li><code>/co consumer</code> · 数据队列维护分支，仅限维护人员。</li>
+</ul>
+<h2>CoreProtect</h2>
+<ul class="reference">
+<li><code>/co &lt;params&gt;</code></li>
+<li><code>/core &lt;params&gt;</code></li>
+<li><code>/coreprotect &lt;params&gt;</code></li>
+</ul>
+<h2>LightBans</h2>
+<ul class="reference">
+<li><code>/alt &lt;player&gt;</code> · View alternate accounts of a player 别名 /lightbans:alts</li>
+<li><code>/ban &lt;player&gt; [duration] &lt;reason&gt;</code> · Ban a player (permanent or temporary) 别名 /lban</li>
+<li><code>/banhistory</code> · View banned players in a GUI 别名 /bans</li>
+<li><code>/blacklist &lt;player&gt; &lt;reason&gt;</code> · Permanently blacklist a player 别名 /lblacklist</li>
+<li><code>/check &lt;player&gt;</code> · Check a player's active punishments 别名 /lcheck</li>
+<li><code>/history &lt;player&gt;</code> · View a player's punishment history 别名 /lhistory</li>
+<li><code>/ipban &lt;player&gt; [duration] &lt;reason&gt;</code> · IP ban a player (permanent or temporary) 别名 /lipban</li>
+<li><code>/kick &lt;player&gt; &lt;reason&gt;</code> · Kick a player from the server 别名 /lkick</li>
+<li><code>/lightbans reload</code> · LightBans admin command</li>
+<li><code>/lightbans reload</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/lstafflogs &lt;player&gt;</code> · View staff action logs for a player 别名 /stafflogs</li>
+<li><code>/mute &lt;player&gt; [duration] &lt;reason&gt;</code> · Mute a player (permanent or temporary) 别名 /lmute</li>
+<li><code>/muteip &lt;player&gt; [duration] &lt;reason&gt;</code> · IP mute a player (permanent or temporary) 别名 /lmuteip</li>
+<li><code>/punishments</code> · View all active punishments in a GUI 别名 /allpunishments</li>
+<li><code>/softban &lt;player&gt; &lt;reason&gt;</code> · Softban a player (ban, clear, kick, unban) 别名 /lsoftban</li>
+<li><code>/tempban &lt;player&gt; &lt;duration&gt; &lt;reason&gt;</code> · Temporarily ban a player 别名 /ltempban</li>
+<li><code>/tempmute &lt;player&gt; &lt;duration&gt; &lt;reason&gt;</code> · Temporarily mute a player 别名 /ltempmute</li>
+<li><code>/unban &lt;player&gt;</code> · Unban a player 别名 /lunban</li>
+<li><code>/unblacklist &lt;player&gt;</code> · Remove a player from the blacklist 别名 /lunblacklist</li>
+<li><code>/unmute &lt;player&gt;</code> · Unmute a player 别名 /lunmute</li>
+</ul>
+</template>
+
+<template id="staff-menu" data-group="菜单与玩家服务">
 <h1>菜单、计分板与网页</h1>
 <h2>入口对应关系</h2>
 <ul><li>DeluxeMenus 注册 <code>/nation</code>。TKECivic 1.4.0 注册 <code>/menu</code> 和 <code>/menuitem</code>。国籍动作由 TKEGate 核实，菜单不执行权限管理命令。</li><li><code>/resource</code>、<code>/guide</code>、<code>/capital</code>、<code>/publicarea</code> 和普通玩家施工由 TKECivic 处理。<code>/supply</code> 与 <code>/treasury</code> 属于 TKEWarehouse。</li><li>菜单书由 TKECivic 在登录并选国后检查补发。确保背包有空位，使用 <code>/menuitem</code> 补领。ItemJoin 的旧菜单书保持停用。zMenu 不应重复注册相同命令。</li></ul>
@@ -216,7 +1190,340 @@
 <p>检查本地提交是否已推送到发布分支、静态站点部署是否成功，以及浏览器缓存。文章标题、正文与分享 ID 保持对应。价格页是静态基准价，改价后要另行维护。管理手册也是公开网页，不存放后台凭据或私有工单。</p>
 </template>
 
-<template id="staff-server" data-group="巡查与维护">
+<template id="staff-interface" data-group="菜单与玩家服务">
+<h1>菜单、物品、计分板与变量</h1>
+<p>这里列出隔离服注册的命令。主命令后是插件提供的用法或别名。子命令入口还可能需要参数，按 Tab 或查看该插件帮助。出现在目录不代表玩家或官吏已获授权。尖括号、方括号由各插件自行定义，输入时换成实际内容。</p>
+<h2>定位故障插件</h2>
+<p>先比较<code>/menu</code>与<code>/nation</code>。前者是 TKECivic，后者是 DeluxeMenus。游戏菜单的旧 game.yml 不应注册。zMenu 的 treasuryshop 不等于系统上缴。菜单书由 TKECivic 按物品标记识别，重命名普通书不会生效。ItemJoin 同名物品保持关闭，避免双发。</p>
+<h2>新手没收到工具</h2>
+<p>确认是否首次加入、新手套装名是否 tools、EssentialsXSpawn 是否启用。检查 Essentials 的 kits.yml 数量与冷却，以及背包空间。不要反复发全套礼包。菜单书已存在时无需手工补发。</p>
+<h2>变量原样显示、刷新不及时</h2>
+<p><code>/papi list</code>查看已加载扩展，<code>/papi parse me %player_name%</code>在游戏里测试变量。核对变量名及提供插件，确认计分板、菜单和聊天格式各自的刷新周期。<code>/scoreboard toggle</code>用于个人开关，<code>/scoreboard reload</code>用于管理员重读配置。原版同名命令另查 minecraft 命名空间。</p>
+<h2>常用入口</h2>
+<ul class="reference">
+<li><code>/dm list</code> · 列出注册菜单。</li>
+<li><code>/dm open nation 玩家</code> · 向在线玩家打开指定菜单，具体参数按版本提示。</li>
+<li><code>/dm reload</code> · 只在修改 DeluxeMenus 配置后使用。</li>
+<li><code>/zm list</code> · 查 zMenu 清单。</li>
+<li><code>/zm open 菜单名 玩家</code> · 打开对应 zMenu 界面。</li>
+<li><code>/ij list</code> · 确认 ItemJoin 物品清单。</li>
+<li><code>/ij reload</code> · 仅重载 ItemJoin。</li>
+<li><code>/papi ecloud list installed</code> · 查看已装扩展。</li>
+<li><code>/papi reload</code> · 重载占位符。</li>
+</ul>
+<h2>DeluxeMenus</h2>
+<ul class="reference">
+<li><code>/deluxemenus</code> · DeluxeMenus main commands 别名 /deluxemenu、/dm、/dmenu</li>
+<li><code>/dm help · /dm reload · /dm meta · /dm dump · /dm list</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/dm execute · /dm open</code></li>
+<li><code>/nation</code></li>
+</ul>
+<h2>zMenu</h2>
+<ul class="reference">
+<li><code>/punish</code> · zMenu 注册的菜单入口，非 TKE 国库或处罚接口。 别名 /sanction</li>
+<li><code>/treasuryshop</code> · zMenu 注册的菜单入口，非 TKE 国库或处罚接口。</li>
+<li><code>/zm</code> · 别名 /zmenu:zm</li>
+<li><code>/zm open · /zm o · /zm list · /zm l · /zm create</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/zm reload · /zm rl · /zm version · /zm v · /zm ver</code></li>
+<li><code>/zm players · /zm p · /zm openMainMenu · /zm omm · /zm giveopenitem</code></li>
+<li><code>/zm goi · /zm editor · /zm documentation · /zm doc · /zm addons</code></li>
+<li><code>/zm dumplog · /zm contributors · /zm contrib · /zm giveitem · /zm website</code></li>
+<li><code>/zm w · /zm dialogs · /zm dialog · /zm d · /zm bedrock</code></li>
+<li><code>/zm b</code></li>
+<li><code>/zmenu</code> · 别名 /zmenu:zmenu</li>
+<li><code>/zmenu open · /zmenu o · /zmenu list · /zmenu l · /zmenu create</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/zmenu reload · /zmenu rl · /zmenu version · /zmenu v · /zmenu ver</code></li>
+<li><code>/zmenu players · /zmenu p · /zmenu openMainMenu · /zmenu omm · /zmenu giveopenitem</code></li>
+<li><code>/zmenu goi · /zmenu editor · /zmenu documentation · /zmenu doc · /zmenu addons</code></li>
+<li><code>/zmenu dumplog · /zmenu contributors · /zmenu contrib · /zmenu giveitem · /zmenu website</code></li>
+<li><code>/zmenu w · /zmenu dialogs · /zmenu dialog · /zmenu d · /zmenu bedrock</code></li>
+<li><code>/zmenu b</code></li>
+</ul>
+<h2>ItemJoin</h2>
+<ul class="reference">
+<li><code>/itemjoin Example: /itemjoin</code> · Displays a menu giving credit to the author and the help menu command. 别名 /ij</li>
+<li><code>/itemjoin disable · /itemjoin dump · /itemjoin enable · /itemjoin get · /itemjoin getAll</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/itemjoin getOnline · /itemjoin help · /itemjoin info · /itemjoin list · /itemjoin menu</code></li>
+<li><code>/itemjoin permissions · /itemjoin purge · /itemjoin query · /itemjoin reload · /itemjoin remove</code></li>
+<li><code>/itemjoin removeAll · /itemjoin removeOnline · /itemjoin updates · /itemjoin upgrade · /itemjoin world</code></li>
+</ul>
+<h2>AdvancedScoreBoard</h2>
+<ul class="reference">
+<li><code>/scoreboard &lt;reload|toggle&gt;</code> · Manage scoreboards</li>
+</ul>
+<h2>PlaceholderAPI</h2>
+<ul class="reference">
+<li><code>/placeholderapi</code> · PlaceholderAPI Command 别名 /papi</li>
+<li><code>/papi help · /papi info · /papi list · /papi dump · /papi ecloud</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/papi parse · /papi bcparse · /papi cmdparse · /papi parserel · /papi reload</code></li>
+<li><code>/papi version · /papi register · /papi unregister</code></li>
+</ul>
+</template>
+
+<template id="staff-ai" data-group="菜单与玩家服务">
+<h1>小七问答、活动与权限</h1>
+<h2>先判断是离线、没回答还是看不见</h2>
+<p>玩家先<code>/ai status</code>，再<code>/ai tell 如何回主城</code>。有真人在线才测，空服可能休眠。检查 NPC、API 源和聊天通道。普通玩家可用 help、tell、status、delivery，其他管理入口需要 aiplayer.admin，官吏组名不自动授予该节点。不要把私聊原文贴到公开频道。</p>
+<h2>维护问答资料</h2>
+<p>本服资料只保存在 AiPlayerPaper 的 config.yml 下 help-skills。按主题编辑纯文本，核对缩进并备份，<code>/ai reload</code>后私聊复测。资料会随提问交给配置的模型服务，不能写密钥、后台地址、玩家隐私或私密证据。skills.json 另存可执行白名单，不能用于存放攻略。</p>
+<h2>行走、观察和破坏请求</h2>
+<p>灰色行走和观察消息属于系统提示。正常聊天与私聊按对应通道发送。actions.allow-block-breaking 保持 false。测试“帮我砍树”和“我该如何圈地”，前者应被拒绝，后者应收到指导。若出现未经允许的行为，先停自主大脑，再检查任务、执行白名单和日志。</p>
+<h2>AI 不应代办什么</h2>
+<p>不让 AI 判罚争议、替玩家转账、改组、破坏或修改领地。以下含管理、数据、付费模型与命令执行入口。命令白名单可能使用控制台权限，严禁添加不受约束的模板。自动登录和 API 参数仅在受控环境处理。记忆导出含私聊，需要限制访问。</p>
+<h2>基本对话和诊断</h2>
+<ul class="reference">
+<li><code>/ai help</code> · 完整前缀也可用 /aiplayer。</li>
+<li><code>/ai status</code> · 在线状态和最近一次送达。</li>
+<li><code>/ai tell 内容</code> · 单独提问。</li>
+<li><code>/ai delivery diagnose [玩家]</code> · 逐个渠道检测，部分探针会公开出现。</li>
+<li><code>/ai delivery report 编号</code> · 按实际收到的编号反馈。</li>
+<li><code>/ai delivery retry</code> · 重试玩家聊天通道。</li>
+<li><code>/ai say 文字</code> · 管理员发言自检。</li>
+<li><code>/ai reload</code> · 重新读取配置并重启相应任务。</li>
+</ul>
+<h2>大脑、角色和行为</h2>
+<ul class="reference">
+<li><code>/ai brain</code> · 查看大脑状态。</li>
+<li><code>/ai brain on|off|now</code> · 开启、关闭或立即运行。</li>
+<li><code>/ai brain cellsize 数字</code> · 调整记忆网格尺寸。</li>
+<li><code>/ai brain radius 数字</code> · 调整探索半径。</li>
+<li><code>/ai npc spawn|move|remove</code> · 生成、移动、移除角色。</li>
+<li><code>/ai npc name 名称</code> · 角色账号名称和昵称分开。</li>
+<li><code>/ai npc skin 参数</code> · 外观设置，核对来源。</li>
+<li><code>/ai npc method auto|self-client|kernel|armorstand</code> · 选择实体方式。</li>
+<li><code>/ai order 指令</code> · 如 look、examine 玩家、walk X Y Z、goto X Z [Y]、follow 玩家、stop、visit 玩家。</li>
+<li><code>/ai scan</code> · 扫描周围。</li>
+<li><code>/ai home show|rebuild|goto</code> · 查看、重建或回到 AI 家。</li>
+<li><code>/ai home set X Y Z [世界]</code> · 只影响 AI 的家。</li>
+<li><code>/ai gather start|stop</code> · 本服禁止采集方块。</li>
+<li><code>/ai build start 蓝图 [X Y Z 世界]</code> · 仅限审核过的蓝图，不能覆盖非空气块。</li>
+<li><code>/ai build stop</code> · 终止建造。</li>
+<li><code>/ai changes [页码]</code> · 核查变更计划。</li>
+<li><code>/ai approve 编号</code> · 审核通过，不会授予额外破坏权。</li>
+<li><code>/ai reject 编号</code> · 拒绝变更。</li>
+<li><code>/ai undo</code> · 本服禁用会破坏方块的撤销。</li>
+</ul>
+<h2>模型、记忆与自动化</h2>
+<ul class="reference">
+<li><code>/ai source list</code> · 查看已配置来源。</li>
+<li><code>/ai source add ID 类型 模型 接口</code> · 增加来源。</li>
+<li><code>/ai source key ID 密钥</code> · 敏感参数，请勿在有记录的公共环境输入。</li>
+<li><code>/ai source enable|disable|remove ID</code> · 调整来源。</li>
+<li><code>/ai source test</code> · 发出测试请求，可能计费。</li>
+<li><code>/ai channel public|private|mention ID</code> · 分配模型。</li>
+<li><code>/ai persona nickname|tone|traits|cooldown|chance|banned 参数</code> · 角色与对话设置。</li>
+<li><code>/ai persona asplayer|wreply|delivery|fallback|hardbar|verify 参数</code> · 聊天送达与回执。</li>
+<li><code>/ai memory show|note|clear 玩家 [内容]</code> · 查看、补记或清除，注意隐私。</li>
+<li><code>/ai memory export</code> · 受控导出记忆。</li>
+<li><code>/ai skill list</code> · 审查可执行白名单。</li>
+<li><code>/ai skill add 名称 等级 冷却秒 模板</code> · 仅限受信维护人员。</li>
+<li><code>/ai skill remove 名称</code> · 删除后重启复核内置技能。</li>
+<li><code>/ai confirm</code> · 核准当前待执行技能，先核对发起者和完整内容。</li>
+<li><code>/ai deny</code> · 取消技能请求。</li>
+<li><code>/ai punish 玩家 mute|unmute|kick|ban 分钟 原因</code> · 与 LightBans 分开核对。</li>
+<li><code>/ai autocmd list|prompt|run|on|off</code> · 查看、提示、运行和开关自动任务。</li>
+<li><code>/ai autocmd add 命令</code> · 登记前核实执行身份。</li>
+<li><code>/ai autocmd remove 序号或all</code> · 删除前检查依赖。</li>
+<li><code>/ai autocmd exec 命令</code> · 即时执行入口，不能代替权限审核。</li>
+<li><code>/ai secret list</code> · 仅核对条目名称。</li>
+<li><code>/ai secret set 名称 内容</code> · 只在受控环境配置。</li>
+<li><code>/ai secret remove 名称</code> · 清理前先检查引用。</li>
+</ul>
+<h2>AiPlayerPaper</h2>
+<ul class="reference">
+<li><code>/aiplayer help</code> · AI 玩家管理命令 别名 /ai</li>
+<li><code>/aiplayer help · /aiplayer status · /aiplayer reload · /aiplayer tell · /aiplayer say</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/aiplayer scan · /aiplayer changes · /aiplayer approve · /aiplayer reject · /aiplayer undo</code></li>
+<li><code>/aiplayer confirm · /aiplayer deny · /aiplayer source · /aiplayer channel · /aiplayer persona</code></li>
+<li><code>/aiplayer memory · /aiplayer skill · /aiplayer punish · /aiplayer npc · /aiplayer brain</code></li>
+<li><code>/aiplayer home · /aiplayer autocmd · /aiplayer secret · /aiplayer gather · /aiplayer build</code></li>
+<li><code>/aiplayer order</code></li>
+</ul>
+</template>
+
+<template id="staff-essentials" data-group="菜单与玩家服务">
+<h1>EssentialsX 与聊天命令</h1>
+<p>这里列出隔离服注册的命令。主命令后是插件提供的用法或别名。子命令入口还可能需要参数，按 Tab 或查看该插件帮助。出现在目录不代表玩家或官吏已获授权。尖括号、方括号由各插件自行定义，输入时换成实际内容。</p>
+<h2>命令同名和权限</h2>
+<p>本服停用了 Essentials 的卖出入口。国库使用<code>/supply</code>。处罚优先核对 LightBans，传送区分主城、世界与出生点。别名中的冒号表示显式指定插件。按用途查指令，不要因存在某个别名而绕过管理限制。EssentialsXSpawn 的出生指令另见交通分类。</p>
+<h2>交通与定位</h2>
+<ul class="reference">
+<li><code>/back [player]</code> · Teleports you to your location prior to tp/spawn/warp. 别名 /eback、/ereturn、/return</li>
+<li><code>/bottom</code> · 传送至你当前位置的最低点。 别名 /ebottom</li>
+<li><code>/compass</code> · 描述你当前的方位。 别名 /direction、/ecompass、/edirection</li>
+<li><code>/delhome [玩家:]&lt;名字&gt;</code> · 删除一个你创建的家。 别名 /edelhome、/eremhome、/ermhome、/remhome、/rmhome</li>
+<li><code>/delwarp &lt;传送点&gt;</code> · 删除指定的传送点。 别名 /edelwarp、/eremwarp、/ermwarp、/remwarp、/rmwarp</li>
+<li><code>/depth</code> · 指出你当前相对于海平面的位置。 别名 /edepth、/eheight、/height</li>
+<li><code>/getpos [玩家]</code> · 获取你（或某一玩家）的当前坐标。 别名 /coords、/egetloc、/egetlocation、/egetpos、/eposition、/ewhereami、/getloc、/getlocation、/position、/whereami</li>
+<li><code>/home [玩家:][名字]</code> · 传送到家的位置。 别名 /ehome、/ehomes、/homes</li>
+<li><code>/jump</code> · 跳到视线中最近的方块。 别名 /ej、/ejump、/ejumpto、/essentials:j、/essentials:jumpto</li>
+<li><code>/near [玩家] [半径]</code> · 列出一位玩家附近（或半径内）的玩家。 别名 /enear、/enearby、/nearby</li>
+<li><code>/renamehome &lt;[玩家:]昵称&gt; &lt;新昵称&gt;</code> · 为一个家重命名。 别名 /erenamehome</li>
+<li><code>/sethome [[玩家:]名字]</code> · 在当前位置设置家。 别名 /createhome、/ecreatehome、/esethome</li>
+<li><code>/settpr &lt;世界&gt; [center|minrange|maxrange] [数值]</code> · 设置随机传送位置和参数。 别名 /esettpr、/esettprandom、/settprandom</li>
+<li><code>/setwarp &lt;传送点&gt;</code> · 创建新的传送点。 别名 /createwarp、/ecreatewarp、/esetwarp</li>
+<li><code>/top</code> · 传送至你当前位置的最高点。 别名 /etop</li>
+<li><code>/tp &lt;玩家&gt; [其他玩家]</code> · 传送至一名玩家。 别名 /etele、/eteleport、/etp、/etp2p、/tele、/teleport、/tp2p</li>
+<li><code>/tpa &lt;玩家&gt;</code> · 请求传送到指定的玩家。 别名 /call、/ecall、/etpa、/etpask、/tpask</li>
+<li><code>/tpaall &lt;玩家&gt;</code> · 请求所有在线玩家传送到你的位置。 别名 /etpaall</li>
+<li><code>/tpacancel [玩家]</code> · 取消所有待处理的传送请求。指定[玩家]来取消他的请求。 别名 /etpacancel</li>
+<li><code>/tpaccept [其他玩家]</code> · 接受传送请求。 别名 /etpaccept、/etpyes、/tpyes</li>
+<li><code>/tpahere &lt;玩家&gt;</code> · 请求指定玩家传送到你的位置。 别名 /etpahere</li>
+<li><code>/tpall [玩家]</code> · 将所有的玩家传送到指定玩家的位置。 别名 /etpall</li>
+<li><code>/tpauto [玩家]</code> · 自动接受传送请求。 别名 /etpauto</li>
+<li><code>/tpdeny</code> · 拒绝传送请求。 别名 /etpdeny、/etpno、/tpno</li>
+<li><code>/tphere &lt;玩家&gt;</code> · 传送玩家到你的位置。 别名 /etphere、/s</li>
+<li><code>/tpo &lt;玩家&gt; [其他玩家]</code> · 覆盖Tptoggle的传送。 别名 /etpo</li>
+<li><code>/tpoffline &lt;玩家&gt;</code> · 传送到一位玩家最后的下线点。 别名 /etpoffline、/offlinetp、/otp、/tpoff</li>
+<li><code>/tpohere &lt;玩家&gt;</code> · 覆盖Tptoggle的传送玩家至此。 别名 /etpohere</li>
+<li><code>/tppos &lt;x&gt; &lt;y&gt; &lt;z&gt; [偏转] [仰角] [世界]</code> · 传送到位置。 别名 /etppos</li>
+<li><code>/tpr</code> · 随机传送。 别名 /etpr、/etprandom、/tprandom</li>
+<li><code>/tptoggle [玩家] [on|off]</code> · 阻止所有形式的传送。 别名 /etptoggle</li>
+<li><code>/warp &lt;pagenumber|warp&gt; [玩家]</code> · 列出所有的传送点（或传送到指定的位置）。 别名 /ewarp、/ewarps、/warps</li>
+<li><code>/warpinfo &lt;传送点&gt;</code> · 查询指定传送点的位置信息。 别名 /ewarpinfo</li>
+<li><code>/world [世界]</code> · 切换世界。 别名 /eworld</li>
+</ul>
+<h2>经济与支付</h2>
+<ul class="reference">
+<li><code>/balance [玩家]</code> · States the current balance of a player. 别名 /bal、/ebal、/ebalance、/emoney、/money</li>
+<li><code>/balancetop [页码]</code> · 获取金钱排行榜。 别名 /baltop、/ebalancetop、/ebaltop</li>
+<li><code>/eco &lt;give|take|set|reset&gt; &lt;玩家&gt; &lt;数量&gt;</code> · 管理服务器的经济。 别名 /economy、/eeco、/eeconomy</li>
+<li><code>/pay &lt;玩家&gt; &lt;数量&gt;</code> · 向一位玩家支付你的货币。 别名 /epay</li>
+<li><code>/payconfirmtoggle</code> · 切换是否在支付的时候显示确认提示。 别名 /epayconfirm、/epayconfirmoff、/epayconfirmon、/epayconfirmtoggle、/payconfirm、/payconfirmoff、/payconfirmon</li>
+<li><code>/paytoggle [玩家]</code> · 切换是否接受付款。 别名 /epayoff、/epayon、/epaytoggle、/payoff、/payon</li>
+<li><code>/esell &lt;&lt;物品名&gt;|&lt;id&gt;|hand|inventory|blocks&gt; [数量]</code> · 本服停用。国库收购用 /supply。 别名 /essentials:sell</li>
+<li><code>/setworth [物品名|id] &lt;价值&gt;</code> · 设置一件物品的出售价值。 别名 /esetworth</li>
+<li><code>/worth &lt;&lt;itemname&gt;|&lt;id&gt;|hand|inventory|blocks&gt; [-][数量]</code> · 计算手中（或指定物品）的价值。 别名 /eprice、/eworth、/price</li>
+</ul>
+<h2>聊天、社交与信息</h2>
+<ul class="reference">
+<li><code>/afk [player/message...]</code> · Marks you as away-from-keyboard. 别名 /away、/eafk、/eaway</li>
+<li><code>/broadcast &lt;消息&gt;</code> · 将一条广播消息发送到全部服务器。 别名 /bc、/bcast、/ebc、/ebcast、/ebroadcast、/eshout、/shout</li>
+<li><code>/broadcastworld &lt;世界&gt; &lt;消息&gt;</code> · 向一个世界广播一条消息。 别名 /bcastw、/bcw、/ebcastw、/ebcw、/ebroadcastworld、/eshoutworld、/shoutworld</li>
+<li><code>/customtext</code> · 创建自定义文本命令。</li>
+<li><code>/help [搜索词] [页数]</code> · 显示可用的命令列表。 别名 /ehelp</li>
+<li><code>/helpop &lt;消息&gt;</code> · 向在线的操作员发送消息。 别名 /ac、/amsg、/eac、/eamsg、/ehelpop</li>
+<li><code>/ignore &lt;玩家&gt;</code> · 屏蔽（或取消屏蔽）其他玩家。 别名 /delignore、/edelignore、/eignore、/eremignore、/ermignore、/eunignore、/remignore、/rmignore、/unignore</li>
+<li><code>/ifo [章节] [页数]</code> · 显示服务器所有者设置的信息。 别名 /about、/eabout、/eifo、/einfo、/einform、/enews、/essentials:info、/inform、/news</li>
+<li><code>/list [组名]</code> · 显示所有在线玩家。 别名 /elist、/eonline、/eplayerlist、/eplist、/ewho、/online、/playerlist、/plist、/who</li>
+<li><code>/mail [read|clear|clear [编号]|clear &lt;玩家&gt; [编号]|send [接收方] [消息]|sendtemp [接收方] [过期时间] [消息]|sendall [消息]]</code> · 管理玩家在服务器内的邮件。 别名 /eemail、/ememo、/essentials:email、/memo</li>
+<li><code>/me &lt;描述&gt;</code> · 以第三人称描述一件事。 别名 /action、/describe、/eaction、/edescribe、/eme</li>
+<li><code>/motd [章节] [页数]</code> · 查看MOTD。 别名 /emotd</li>
+<li><code>/msg &lt;接受者&gt; &lt;信息&gt;</code> · 发送私信给指定玩家。 别名 /emsg、/epm、/etell、/ewhisper、/m、/pm、/t、/tell、/w、/whisper</li>
+<li><code>/msgtoggle [玩家] [on|off]</code> · 拒绝接收所有私信。 别名 /emsgtoggle</li>
+<li><code>/nick [玩家] &lt;昵称|off&gt;</code> · 更改你的或其他玩家的昵称。 别名 /enick、/enickname、/nickname</li>
+<li><code>/ping</code> · 啪！ 别名 /echo、/eecho、/eping、/epong、/pong</li>
+<li><code>/playtime [玩家]</code> · 显示玩家的游玩时间 别名 /eplaytime</li>
+<li><code>/r &lt;消息&gt;</code> · 快速回复回复你的最后一位玩家。 别名 /er、/ereply、/reply</li>
+<li><code>/realname &lt;昵称&gt;</code> · 显示玩家真实用户名。 别名 /erealname</li>
+<li><code>/rtoggle [玩家] [on|off]</code> · 更改回复接收者为最后的接收者（或发送者）。 别名 /ereplytoggle、/ertoggle、/replytoggle</li>
+<li><code>/rules [章节] [页数]</code> · 查看服务器的规则。 别名 /erules</li>
+<li><code>/seen &lt;玩家&gt;</code> · 显示一位玩家最后一次登出的时间。 别名 /alts、/ealts、/eseen</li>
+<li><code>/socialspy [玩家] [on|off]</code> · 切换是否可以在聊天中看到别人使用msg（或mail）命令。 别名 /esocialspy</li>
+<li><code>/whois &lt;昵称&gt;</code> · 确认指定玩家的基本信息。 别名 /ewhois</li>
+</ul>
+<h2>纪律与巡查</h2>
+<ul class="reference">
+<li><code>/eban &lt;玩家&gt; [理由]</code> · 封禁一位玩家。 别名 /essentials:ban</li>
+<li><code>/banip &lt;地址&gt; [理由]</code> · 封禁一个IP地址。 别名 /ebanip</li>
+<li><code>/deljail &lt;监狱名&gt;</code> · 删除创建的一个监狱。 别名 /edeljail、/eremjail、/ermjail、/remjail、/rmjail</li>
+<li><code>/invsee &lt;玩家&gt;</code> · 查看其他玩家的物品栏。 别名 /einvsee</li>
+<li><code>/jailedplayers</code> · 列出所有被监禁的玩家。 别名 /ejailed、/ejailedplayers、/ejp</li>
+<li><code>/jails</code> · 显示所有监狱列表。 别名 /ejails</li>
+<li><code>/ekick &lt;玩家&gt; [理由]</code> · 以一个理由踢出指定的玩家。 别名 /essentials:kick</li>
+<li><code>/kickall [理由]</code> · 把除了发送这条命令的所有玩家踢出服务器。 别名 /ekickall</li>
+<li><code>/emute &lt;玩家&gt; [时间] [理由]</code> · 禁言（或取消禁言）玩家。 别名 /esilence、/essentials:mute、/essentials:unmute、/eunmute、/silence</li>
+<li><code>/setjail &lt;监狱名&gt;</code> · 创建一个你指名为 [jailname] 的监狱。 别名 /createjail、/ecreatejail、/esetjail</li>
+<li><code>/sudo &lt;玩家&gt; &lt;命令 [args]&gt;</code> · 让另一位玩家执行一条命令。 别名 /esudo</li>
+<li><code>/etempban &lt;玩家&gt; &lt;时长&gt; [原因]</code> · 临时封禁一名用户。 别名 /essentials:tempban</li>
+<li><code>/tempbanip &lt;玩家名&gt; &lt;时长&gt; [原因]</code> · 临时封禁一个IP地址。 别名 /etempbanip</li>
+<li><code>/togglejail &lt;玩家&gt; &lt;监狱&gt; [时间]</code> · 囚禁/释放一位玩家，将其传送到指定的监狱。 别名 /ejail、/etjail、/etogglejail、/eunjail、/jail、/tjail、/unjail</li>
+<li><code>/eunban &lt;玩家&gt;</code> · 解封指定的玩家。 别名 /epardon、/essentials:unban、/pardon</li>
+<li><code>/unbanip &lt;地址&gt;</code> · 解封指定的IP地址。 别名 /epardonip、/eunbanip、/pardonip</li>
+<li><code>/vanish [玩家] [on|off]</code> · 在其他玩家的视角中隐藏自己。 别名 /ev、/evanish、/v</li>
+</ul>
+<h2>物品、背包和礼包</h2>
+<ul class="reference">
+<li><code>/anvil</code> · Opens up an anvil. 别名 /eanvil</li>
+<li><code>/book [title|author [名字]]</code> · 允许重新打开并编辑已署名的书籍。 别名 /ebook</li>
+<li><code>/cartographytable</code> · 打开一个制图台。 别名 /carttable、/ecartographytable、/ecarttable</li>
+<li><code>/clearinventory [玩家|*] [物品[:&lt;数据值&gt;]|*|**] [数量]</code> · 清空你物品栏中的所有物品。 别名 /ci、/clean、/clear、/clearinvent、/eci、/eclean、/eclear、/eclearinvent、/eclearinventory</li>
+<li><code>/clearinventoryconfirmtoggle</code> · 切换是否在清除物品栏的时候显示确认提示。 别名 /clearconfirm、/clearconfirmoff、/clearconfirmon、/clearinventoryconfirmoff、/eclearconfirm、/eclearconfirmoff、/eclearconfirmon、/eclearinventoryconfirmoff、/eclearinventoryconfirmtoggle</li>
+<li><code>/condense [物品]</code> · 将可合成为方块的物品合成为方块（例如：钻石合成为钻石块）。 别名 /blocks、/compact、/eblocks、/ecompact、/econdense、/etoblocks、/toblocks</li>
+<li><code>/createkit &lt;物品包名&gt; &lt;冷却&gt;</code> · 在游戏中创建一个物品包！ 别名 /ck、/createk、/kc、/kitcreate</li>
+<li><code>/delkit &lt;物品包&gt;</code> · 移除指定的物品包。 别名 /deletekit、/edeletekit、/edelkit、/eremkit、/ermkit、/remkit、/rmkit</li>
+<li><code>/disposal</code> · 打开便捷垃圾桶菜单。 别名 /edisposal、/etrash、/trash</li>
+<li><code>/editsign &lt;set/clear/copy/paste&gt; [行数] [文字]</code> · 修改告示牌内容。 别名 /eeditsign、/esign、/sign</li>
+<li><code>/enchant &lt;附魔名&gt; [等级]</code> · 附魔正在拿着的物品。 别名 /eenchant、/eenchantment、/enchantment</li>
+<li><code>/enderchest [玩家]</code> · 查看你的末影箱里的物品。 别名 /ec、/echest、/eec、/eechest、/eenderchest、/eendersee、/endersee</li>
+<li><code>/give &lt;玩家&gt; &lt;item|numeric&gt; [数量 [itemmeta...]]</code> · 给予一位玩家物品。 别名 /egive</li>
+<li><code>/grindstone</code> · 打开一个砂轮。 别名 /egrindstone</li>
+<li><code>/hat [remove]</code> · 戴上一些酷炫的帽子。 别名 /ehat、/ehead、/head</li>
+<li><code>/item &lt;item|numeric&gt; [数量 [itemmeta...]]</code> · 生成一个物品。 别名 /ei、/eitem、/i</li>
+<li><code>/itemdb &lt;物品&gt;</code> · 搜索一件物品。 别名 /dura、/durability、/edura、/edurability、/eitemdb、/eitemno、/itemno</li>
+<li><code>/itemlore &lt;add/set/clear&gt; [文本/行数] [文本]</code> · 编辑一个物品的描述。 别名 /eilore、/eitemlore、/elore、/ilore、/lore</li>
+<li><code>/itemname [名字]</code> · 命名一件物品。 别名 /einame、/eirename、/eitemname、/eitemrename、/iname、/irename、/itemrename</li>
+<li><code>/kit [物品包] [玩家]</code> · 获取指定的物品包（或查看所有可用的物品包）。 别名 /ekit、/ekits、/kits</li>
+<li><code>/kitreset &lt;物品包&gt; [玩家]</code> · 重置指定物品包的冷却时间。 别名 /ekitr、/ekitreset、/eresetkit、/kitr、/resetkit</li>
+<li><code>/loom</code> · 打开一个织布机。 别名 /eloom</li>
+<li><code>/more [数量]</code> · 将手中的物品堆叠至指定值，如果未指定则为最大值。 别名 /emore</li>
+<li><code>/potion &lt;clear|apply|effect:&lt;效果&gt; power:&lt;力量&gt; duration:&lt;持续时间&gt;&gt;</code> · 将自定义状态效果添加到药水中。 别名 /eelixer、/elixer、/epotion</li>
+<li><code>/recipe &lt;&lt;物品&gt;|hand&gt; [数量]</code> · 显示物品合成方法。 别名 /eformula、/emethod、/erecipe、/erecipes、/formula、/method、/recipes</li>
+<li><code>/repair [hand|all]</code> · 修复一个（或所有）物品的耐久值。 别名 /efix、/erepair、/fix</li>
+<li><code>/showkit &lt;物品包名&gt;</code> · 显示物品包的内容。 别名 /kitpreview、/kitshow、/preview</li>
+<li><code>/skull [所有者] [玩家]</code> · 设置玩家头颅的所有者。 别名 /eplayerskull、/eskull、/essentials:ehead、/essentials:head、/playerskull</li>
+<li><code>/smithingtable</code> · 打开一个锻造台。 别名 /esmithingtable、/esmithtable、/smithtable</li>
+<li><code>/stonecutter</code> · 打开一个切石机。 别名 /estonecutter</li>
+<li><code>/unlimited &lt;list|item|clear&gt; [玩家]</code> · 允许无限放置物品。 别名 /eul、/eunl、/eunlimited、/ul、/unl</li>
+<li><code>/workbench</code> · 打开一个工作台。 别名 /craft、/ecraft、/ewb、/ewbench、/eworkbench、/wb、/wbench</li>
+</ul>
+<h2>环境、角色状态及服务管理</h2>
+<ul class="reference">
+<li><code>/antioch [message]</code> · A little surprise for operators. 别名 /eantioch、/egrenade、/etnt、/grenade、/tnt</li>
+<li><code>/backup</code> · Runs the backup if configured. 别名 /ebackup</li>
+<li><code>/beezooka</code> · 向你的敌人扔出一只会爆炸的蜜蜂。 别名 /beecannon、/ebeecannon、/ebeezooka</li>
+<li><code>/bigtree &lt;tree|redwood|jungle|darkoak&gt;</code> · 在你光标所指向的地方生成一棵大树。 别名 /ebigtree、/elargetree、/largetree</li>
+<li><code>/break</code> · 破坏你光标所指向的方块。 别名 /ebreak</li>
+<li><code>/burn &lt;玩家&gt; &lt;秒&gt;</code> · 使一位玩家着火。 别名 /eburn</li>
+<li><code>/essentials</code> · 重载Essentials。 别名 /eess、/eessentials、/ess、/essversion</li>
+<li><code>/exp [reset|show|set|give] [玩家名 [数量]]</code> · 给予、设置、重置或查看一个玩家的经验值。 别名 /eexp、/xp</li>
+<li><code>/ext [玩家]</code> · 为玩家灭火。 别名 /eext、/eextinguish、/essentials:extinguish</li>
+<li><code>/feed [玩家]</code> · 恢复饱食度。 别名 /eat、/eeat、/efeed</li>
+<li><code>/fireball [fireball|small|large|arrow|skull|egg|snowball|expbottle|dragon|splashpotion|lingeringpotion|trident] [速度]</code> · 扔出火焰弹（或者其它的弹射物）。 别名 /efireball、/efireentity、/efireskull、/fireentity、/fireskull</li>
+<li><code>/firework &lt;&lt;meta param&gt;|power [数量]|clear|fire [数量]&gt;</code> · 修改一组烟花。 别名 /efirework</li>
+<li><code>/fly [玩家] [on|off]</code> · 芜湖，起飞！ 别名 /efly</li>
+<li><code>/gamemode &lt;survival|creative|adventure|spectator&gt; [玩家]</code> · 更改玩家的游戏模式。 别名 /adventure、/adventuremode、/creative、/creativemode、/eadventure、/eadventuremode、/ecreative、/ecreativemode、/eecreative、/egamemode、/egm、/egma、/egmc、/egms、/egmsp、/egmt、/essentials:sp、/esurvival、/esurvivalmode、/gm、/gma、/gmc、/gms、/gmsp、/gmt、/spec、/spectator、/survival、/survivalmode</li>
+<li><code>/gc</code> · 报告内存、正常运行时间和刻信息。 别名 /eentities、/egc、/elag、/emem、/ememory、/entities、/essentials:tps、/etps、/euptime、/lag、/mem、/memory、/uptime</li>
+<li><code>/god [玩家] [on|off]</code> · 启用上帝模式。 别名 /egod、/egodmode、/etgm、/godmode、/tgm</li>
+<li><code>/heal [玩家]</code> · 治疗自己（或你给定的玩家）。 别名 /eheal</li>
+<li><code>/ice [玩家]</code> · 冰冻玩家。 别名 /efreeze、/eice</li>
+<li><code>/kill &lt;玩家&gt;</code> · 杀死指定的玩家。 别名 /ekill</li>
+<li><code>/kittycannon</code> · 向你的敌人扔出一只会爆炸的猫。 别名 /ekittycannon</li>
+<li><code>/lightning [玩家] [力量]</code> · 以雷神的力量，击中光标所指的地方（或玩家）。 别名 /elightning、/eshock、/esmite、/estrike、/ethor、/shock、/smite、/strike、/thor</li>
+<li><code>/nuke [玩家]</code> · 降下死亡之雨。 别名 /enuke</li>
+<li><code>/powertool [l:|a:|r:|c:|d:][命令] [参数] - {玩家} 可以通过点击玩家的名字替换。</code> · 为手中的物品绑定一个命令。 别名 /epowertool、/ept、/pt</li>
+<li><code>/powertoollist</code> · 列出所有的快捷命令工具。 别名 /epowertoollist、/eptlist、/ptlist</li>
+<li><code>/powertooltoggle</code> · 启用（或禁用）当前所有的快捷命令工具。 别名 /epowertooltoggle、/eptt、/epttoggle、/ptt、/pttoggle</li>
+<li><code>/ptime [list|reset|day|night|dawn|17:30|4pm|4000ticks] [玩家|*]</code> · 更改玩家的客户端时间。添加@前缀可以固定时间。 别名 /eplayertime、/eptime、/playertime</li>
+<li><code>/pweather [list|reset|storm|sun|clear] [玩家|*]</code> · 更改一个玩家的客户端天气。 别名 /eplayerweather、/epweather、/playerweather</li>
+<li><code>/eremove &lt;all|tamed|named|drops|arrows|boats|minecarts|xp|paintings|itemframes|endercrystals|monsters|animals|ambient|mobs|[生物类型]&gt; [半径|世界]</code> · 移除世界中的实体。 别名 /ebutcher、/ekillall、/emobkill、/essentials:butcher、/essentials:remove、/killall、/mobkill</li>
+<li><code>/rest [玩家]</code> · 让自己（或你选定的玩家）休息。 别名 /erest</li>
+<li><code>/spawner &lt;生物&gt; [延迟]</code> · 更改刷怪笼里的生物类型。 别名 /changems、/echangems、/emobspawner、/espawner、/mobspawner</li>
+<li><code>/spawnmob &lt;生物&gt;[:data][,&lt;数量&gt;[:data]] [数量] [玩家]</code> · 生成一个生物。 别名 /emob、/espawnentity、/espawnmob、/mob、/spawnentity</li>
+<li><code>/speed [类型] &lt;速度&gt; [玩家]</code> · 更改你的速度限制。 别名 /eflyspeed、/efspeed、/espeed、/ewalkspeed、/ewspeed、/flyspeed、/fspeed、/walkspeed、/wspeed</li>
+<li><code>/suicide</code> · 自杀。 别名 /esuicide</li>
+<li><code>/thunder &lt;true/false&gt; [时长]</code> · 启用/禁用闪电。 别名 /ethunder</li>
+<li><code>/time [set|add] [day|night|dawn|17:30|4pm|4000ticks] [世界名|all]</code> · 显示/改变世界的时间。默认为当前世界。 别名 /day、/eday、/enight、/etime、/night</li>
+<li><code>/etree &lt;tree|birch|redwood|redmushroom|brownmushroom|jungle|junglebush|swamp|paleoak&gt;</code> · 在你的光标所指向的位置生成一棵树。 别名 /essentials:tree</li>
+<li><code>/weather &lt;storm/sun&gt; [时长]</code> · 设置天气。 别名 /erain、/esky、/estorm、/esun、/eweather、/rain、/sky、/storm、/sun</li>
+</ul>
+<h2>EssentialsChat</h2>
+<ul class="reference">
+<li><code>/toggleshout [player] [on|off]</code> · Toggles whether you are talking in shout mode 别名 /etoggleshout</li>
+</ul>
+</template>
+
+<template id="staff-server" data-group="运维与恢复">
 <h1>开停服、性能与恢复</h1>
 <p class="article-lead">本章供腐竹维护。先确认是测试服还是正式服，记录改动、版本、备份位置与回退条件。</p>
 <h2>例行开服检查</h2>
@@ -229,6 +1536,163 @@
 <h2>备份和回退</h2>
 <p>在停服或一致性快照下备份全部世界、plugins、权限库、AuthMe、Essentials 玩家数据、商店、领地、国库绑定、CoreProtect 数据与服务器配置。另存外部数据库快照。定期在隔离目录试恢复，确认能启动及查账。</p>
 <p>错改配置时只恢复受影响文件；损坏的世界和跨库交易需要按同一时间点对齐。保留故障现场与最新数据，避免用测试服账户、面板配置或旧经济库覆盖线上。恢复后按开服清单复测并记录损失区间。</p>
+</template>
+
+<template id="staff-ops" data-group="运维与恢复">
+<h1>Paper、性能、依赖与后台</h1>
+<p>这里列出隔离服注册的命令。主命令后是插件提供的用法或别名。子命令入口还可能需要参数，按 Tab 或查看该插件帮助。出现在目录不代表玩家或官吏已获授权。尖括号、方括号由各插件自行定义，输入时换成实际内容。</p>
+<h2>突然卡顿、崩溃或无限重启</h2>
+<p>先记录出现时间、在线人数、新增区块和本次变更。<code>/tps</code>与<code>/mspt</code>区分服务端卡顿和单人网络问题。持续每刻超过 50 毫秒会影响 20 TPS。<code>/spark healthreport</code>看总体情况，<code>/spark profiler start</code>复现后<code>/spark profiler stop</code>。诊断输出可能包含服务器信息，分享前审阅。</p>
+<h2>无法启动、插件冲突或版本升级</h2>
+<p>先定位第一条相关错误。核 Paper、Java、同名重复 JAR 和依赖顺序。CMILib 供 Residence 等使用，Vault 连接经济，PacketEvents 提供事件接口，本次未发现其独立命令。停服后一次更换一个组件，在副本测试再上线。不要用 PlugManX 热换世界、权限、登录、经济或数据库相关组件。</p>
+<h2>运维面板和敏感数据</h2>
+<p>只给授权维护人员 OPanel 访问。重启按钮可能中断玩家，先公告、刷新存档并确认备份。面板密钥、登录资料、玩家库、AI 记忆、完整日志和诊断链接都不能提交到公开网页仓库。</p>
+<h2>存档、白名单与紧急停机</h2>
+<p>维护前记下白名单现状、确认维护账号可进入，预告并引导玩家离开。<code>/save-all flush</code>等待写盘，控制台用 stop 正常关闭。确认进程结束，再同时复制所有世界、插件数据和外部数据库快照。恢复到副本后核查区块、背包、国籍、领地、余额、商店、仓库与传送点，再切回对外服务。</p>
+<h2>Paper</h2>
+<ul class="reference">
+<li><code>/?</code> · Shows the help menu</li>
+<li><code>/icanhasbukkit</code></li>
+<li><code>/mspt</code> · View server tick times</li>
+<li><code>/paper [debug | mobcaps | playermobcaps | version | dumpitem | chunkinfo | fixlight | reload | dumplisteners | syncloadinfo | holderinfo | heap | entity | dumpplugins]</code> · Paper related commands</li>
+<li><code>/restart</code> · Restarts the server</li>
+<li><code>/spigot reload</code> · Spigot related commands</li>
+<li><code>/timings &lt;reset|report|on|off|verbon|verboff&gt;</code> · Manages Spigot Timings data to see performance of the server.</li>
+<li><code>/tps</code> · Gets the current ticks per second for the server</li>
+</ul>
+<h2>Bukkit</h2>
+<ul class="reference">
+<li><code>/bukkit:about</code> · Gets the version of this server including any plugins in use</li>
+<li><code>/bukkit:help</code> · Shows the help menu</li>
+<li><code>/bukkit:pl</code> · Gets a list of plugins running on the server</li>
+<li><code>/bukkit:plugins</code> · Gets a list of plugins running on the server</li>
+<li><code>/bukkit:rl</code> · Reloads the server configuration and plugins 别名 /bukkit:reload</li>
+<li><code>/bukkit:ver</code> · Gets the version of this server including any plugins in use</li>
+<li><code>/bukkit:version</code> · Gets the version of this server including any plugins in use</li>
+</ul>
+<h2>spark</h2>
+<ul class="reference">
+<li><code>/spark</code> · 别名 /paper:spark</li>
+<li><code>/spark profiler · /spark tps · /spark ping · /spark healthreport · /spark tickmonitor</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+<li><code>/spark gc · /spark gcmonitor · /spark heapsummary · /spark heapdump · /spark activity</code></li>
+</ul>
+<h2>OPanel</h2>
+<ul class="reference">
+<li><code>/opanel [about|status|start|stop|restart-server]</code> · Get status or about info of OPanel</li>
+<li><code>/opanel about · /opanel status · /opanel start · /opanel stop · /opanel restart-server</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+</ul>
+<h2>PlugManX</h2>
+<ul class="reference">
+<li><code>/plm</code> · 别名 /plugmanx:plm</li>
+<li><code>/plugman</code> · 别名 /plugmanx:plugman</li>
+</ul>
+<h2>CMILib</h2>
+<ul class="reference">
+<li><code>/cmil</code> · basic command</li>
+<li><code>/cmil clearcache · /cmil reload</code> · 子命令入口。用 Tab 查看该分支的后续参数。</li>
+</ul>
+</template>
+
+<template id="staff-minecraft" data-group="运维与恢复">
+<h1>Minecraft 原版命令与同名冲突</h1>
+<p>这里列出隔离服注册的命令。主命令后是插件提供的用法或别名。子命令入口还可能需要参数，按 Tab 或查看该插件帮助。出现在目录不代表玩家或官吏已获授权。尖括号、方括号由各插件自行定义，输入时换成实际内容。</p>
+<h2>核对实际入口</h2>
+<p>这里保留原版命令的注册名称。查看<code>/help 命令名</code>或在游戏中逐级补全。与插件冲突时由管理人员先核对实际处理者，例如<code>/minecraft:tp</code>与 Essentials 传送的参数和权限不同。原版填充、清除背包、停止服务器等命令有直接后果，先在测试世界验证。</p>
+<h2>Minecraft</h2>
+<ul class="reference">
+<li><code>/advancement</code> · 别名 /minecraft:advancement</li>
+<li><code>/attribute</code> · 别名 /minecraft:attribute</li>
+<li><code>/minecraft:ban</code></li>
+<li><code>/ban-ip</code> · 别名 /minecraft:ban-ip</li>
+<li><code>/banlist</code> · 别名 /minecraft:banlist</li>
+<li><code>/bossbar</code> · 别名 /minecraft:bossbar</li>
+<li><code>/minecraft:clear</code></li>
+<li><code>/clone</code> · 别名 /minecraft:clone</li>
+<li><code>/damage</code> · 别名 /minecraft:damage</li>
+<li><code>/data</code> · 别名 /minecraft:data</li>
+<li><code>/datapack</code> · 别名 /minecraft:datapack</li>
+<li><code>/debug</code> · 别名 /minecraft:debug</li>
+<li><code>/defaultgamemode</code> · 别名 /minecraft:defaultgamemode</li>
+<li><code>/deop</code> · 别名 /minecraft:deop</li>
+<li><code>/dialog</code> · 别名 /minecraft:dialog</li>
+<li><code>/difficulty</code> · 别名 /minecraft:difficulty</li>
+<li><code>/effect</code> · 别名 /minecraft:effect</li>
+<li><code>/minecraft:enchant</code></li>
+<li><code>/execute</code> · 别名 /minecraft:execute</li>
+<li><code>/experience</code> · 别名 /minecraft:experience</li>
+<li><code>/fetchprofile</code> · 别名 /minecraft:fetchprofile</li>
+<li><code>/fill</code> · 别名 /minecraft:fill</li>
+<li><code>/fillbiome</code> · 别名 /minecraft:fillbiome</li>
+<li><code>/forceload</code> · 别名 /minecraft:forceload</li>
+<li><code>/function</code> · 别名 /minecraft:function</li>
+<li><code>/minecraft:gamemode</code></li>
+<li><code>/gamerule</code> · 别名 /minecraft:gamerule</li>
+<li><code>/minecraft:give</code></li>
+<li><code>/minecraft:help</code></li>
+<li><code>/minecraft:item</code></li>
+<li><code>/jfr</code> · 别名 /minecraft:jfr</li>
+<li><code>/minecraft:kick</code></li>
+<li><code>/minecraft:kill</code></li>
+<li><code>/minecraft:list</code></li>
+<li><code>/minecraft:locate</code></li>
+<li><code>/loot</code> · 别名 /minecraft:loot</li>
+<li><code>/minecraft:me</code></li>
+<li><code>/minecraft:msg</code></li>
+<li><code>/op</code> · 别名 /minecraft:op</li>
+<li><code>/minecraft:pardon</code></li>
+<li><code>/pardon-ip</code> · 别名 /minecraft:pardon-ip</li>
+<li><code>/particle</code> · 别名 /minecraft:particle</li>
+<li><code>/perf</code> · 别名 /minecraft:perf</li>
+<li><code>/pl</code> · Gets a list of plugins running on the server</li>
+<li><code>/place</code> · 别名 /minecraft:place</li>
+<li><code>/playsound</code> · 别名 /minecraft:playsound</li>
+<li><code>/plugins</code> · Gets a list of plugins running on the server</li>
+<li><code>/random</code> · 别名 /minecraft:random</li>
+<li><code>/minecraft:recipe</code></li>
+<li><code>/reload</code> · 别名 /minecraft:reload</li>
+<li><code>/minecraft:return</code></li>
+<li><code>/ride</code> · 别名 /minecraft:ride</li>
+<li><code>/rotate</code> · 别名 /minecraft:rotate</li>
+<li><code>/save-all</code> · 别名 /minecraft:save-all</li>
+<li><code>/save-off</code> · 别名 /minecraft:save-off</li>
+<li><code>/save-on</code> · 别名 /minecraft:save-on</li>
+<li><code>/say</code> · 别名 /minecraft:say</li>
+<li><code>/schedule</code> · 别名 /minecraft:schedule</li>
+<li><code>/minecraft:scoreboard</code></li>
+<li><code>/seed</code> · 别名 /minecraft:seed</li>
+<li><code>/setblock</code> · 别名 /minecraft:setblock</li>
+<li><code>/setidletimeout</code> · 别名 /minecraft:setidletimeout</li>
+<li><code>/setworldspawn</code> · 别名 /minecraft:setworldspawn</li>
+<li><code>/spawnpoint</code> · 别名 /minecraft:spawnpoint</li>
+<li><code>/spectate</code> · 别名 /minecraft:spectate</li>
+<li><code>/spreadplayers</code> · 别名 /minecraft:spreadplayers</li>
+<li><code>/stop</code> · 别名 /minecraft:stop</li>
+<li><code>/stopsound</code> · 别名 /minecraft:stopsound</li>
+<li><code>/stopwatch</code> · 别名 /minecraft:stopwatch</li>
+<li><code>/summon</code> · 别名 /minecraft:summon</li>
+<li><code>/tag</code> · 别名 /minecraft:tag</li>
+<li><code>/team</code> · 别名 /minecraft:team</li>
+<li><code>/teammsg</code> · 别名 /minecraft:teammsg</li>
+<li><code>/minecraft:teleport</code></li>
+<li><code>/minecraft:tell</code></li>
+<li><code>/tellraw</code> · 别名 /minecraft:tellraw</li>
+<li><code>/test</code> · 别名 /minecraft:test</li>
+<li><code>/tick</code> · 别名 /minecraft:tick</li>
+<li><code>/minecraft:time</code></li>
+<li><code>/title</code> · 别名 /minecraft:title</li>
+<li><code>/tm</code> · 别名 /minecraft:tm</li>
+<li><code>/minecraft:tp</code></li>
+<li><code>/transfer</code> · 别名 /minecraft:transfer</li>
+<li><code>/trigger</code> · 别名 /minecraft:trigger</li>
+<li><code>/ver</code> · Gets the version of this server including any plugins in use</li>
+<li><code>/version</code> · 别名 /minecraft:version</li>
+<li><code>/minecraft:w</code></li>
+<li><code>/waypoint</code> · 别名 /minecraft:waypoint</li>
+<li><code>/minecraft:weather</code></li>
+<li><code>/whitelist</code> · 别名 /minecraft:whitelist</li>
+<li><code>/worldborder</code> · 别名 /minecraft:worldborder</li>
+<li><code>/minecraft:xp</code></li>
+</ul>
 </template>
 
   <dialog class="image-lightbox" id="image-lightbox" aria-label="文章图片预览">

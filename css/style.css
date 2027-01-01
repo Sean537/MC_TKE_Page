@@ -353,3 +353,21 @@ footer { padding: 30px 0 22px; border-top: 1px solid var(--line); color: #888b80
  .reader-page .brand-name {display:none;}
  .reader-page .nav-links {gap:18px;}
 }
+/* 阅读目录与全文检索 */
+#directory .outline, #directory .passages { margin:0 0 5px 13px; border-left:1px solid var(--line); }
+#directory .outline:empty, #directory .passages:empty, #directory > section > a[hidden] + .outline { display:none; }
+#directory .outline a, #directory .passages a { font-size:13px; padding:6px 10px; color:var(--muted); overflow-wrap:anywhere; }
+#directory .outline .level-H3, #directory .outline .level-H4 { padding-left:22px; }
+#directory .outline a:hover, #directory .passages a:hover, #directory .outline [aria-current] { color:var(--gold); background:#d9b66d12; }
+#directory .passages button { background:none; color:var(--gold); cursor:pointer; border:0; padding:6px 12px; }
+.reading mark { background:#efd28a; color:#221b0e; border-radius:2px; }
+.reading .article-content :is(h2,h3,h4,p,li,tr,pre,dt,dd) { scroll-margin-top:16px; }
+.reading .article-content :target { color:var(--gold); }
+.reading .article-content .reference { padding-left:0; list-style:none; }
+.reference li { padding:9px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.reference li small { display:block; color:var(--muted); font-size:13px; }
+.reading .reference code { white-space:pre-wrap; overflow-wrap:anywhere; }
+.reading .reference li:last-child { border-bottom:0; }
+@media(min-width:761px) {
+  .reading #find { position:sticky; top:0; z-index:1; background:var(--surface); }
+}

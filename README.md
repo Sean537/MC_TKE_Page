@@ -50,6 +50,10 @@ Minecraft Three Kingdoms Era 服务器的静态主页，使用原生 HTML、CSS 
 
 在 `articles.html`（玩家）或 `admin.html`（管理）复制一个带 `data-group` 的 template，设置唯一 id、分组和 h1。相邻同组模板自动组成左侧目录，正文可搜索。链接格式为 `articles.html?article=article-menu` 或 `admin.html?article=staff-public`。旧首页的 article 参数会转到阅读页。不要修改已发布的文章 ID。管理手册是公开资料，不要放凭据或私人记录。
 
+正文使用 h2、h3 或 h4 时，当前文章的标题会展开为段落目录。已有小标题可设置固定且全页唯一的英文 id。未设置时采用文章 ID 加段落序号。搜索会显示高亮片段，点片段进入原文。复制链接可保留当前小标题。
+
+更新插件时，请在隔离环境重新核对注册命令、别名、子命令和权限。玩家速查在 article-commands，管理专用入口在 staff-tke。服务端问答资料单独维护在本服 AiPlayerPaper 配置中，只能写公开内容。
+
 ## 部署到 GitHub Pages
 
 仓库中的 `.github/workflows/static.yml` 监听 `537main` 分支。使用该工作流时，请在 **Settings → Pages** 将来源选为 **GitHub Actions**，推送后在 Actions 检查部署结果。页面使用相对路径，支持项目子路径。
