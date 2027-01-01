@@ -202,9 +202,13 @@
 <template id="staff-menu" data-group="巡查与维护">
 <h1>菜单、计分板与网页</h1>
 <h2>入口对应关系</h2>
-<ul><li><code>/nation</code> 和 <code>/menu</code> 由 DeluxeMenus 注册。国籍动作由 TKEGate 核实，菜单不执行权限管理命令。</li><li><code>/resource</code>、<code>/guide</code>、<code>/capital</code>、<code>/publicarea</code> 和普通玩家施工由 TKECivic 处理。<code>/supply</code> 与 <code>/treasury</code> 属于 TKEWarehouse。</li><li>菜单书为 ItemJoin 的可选物品。没有自动发书时可直接用 <code>/menu</code>。zMenu 不应重复注册相同命令。</li></ul>
+<ul><li>DeluxeMenus 注册 <code>/nation</code>。TKECivic 1.4.0 注册 <code>/menu</code> 和 <code>/menuitem</code>。国籍动作由 TKEGate 核实，菜单不执行权限管理命令。</li><li><code>/resource</code>、<code>/guide</code>、<code>/capital</code>、<code>/publicarea</code> 和普通玩家施工由 TKECivic 处理。<code>/supply</code> 与 <code>/treasury</code> 属于 TKEWarehouse。</li><li>菜单书由 TKECivic 在登录并选国后检查补发。确保背包有空位，使用 <code>/menuitem</code> 补领。ItemJoin 的旧菜单书保持停用。zMenu 不应重复注册相同命令。</li></ul>
 <h2>菜单打不开或点击无效</h2>
-<p>先试底层命令。能执行则查按钮、物品栏位置和左键动作。腐竹用 <code>/dm list</code> 确认 nation 与 game，核对 DeluxeMenus 的 config.yml 及 gui_menus 目录。仅调整菜单 YAML 后可用 <code>/dm reload</code>，检查日志是否解析失败。改 JAR 要完整重启。</p>
+<p>用 <code>/dm list</code> 检查 nation。旧 game 菜单不再注册。若仍看到旧版界面，请核实 TKECivic 版本和 DeluxeMenus 的 config.yml，确保没有重复的 menu 命令。更新 JAR 后完整重启。</p>
+<ul><li>新人缺工具时，检查 EssentialsXSpawn、Essentials 的 newbies.kit 和 kits.yml 下的 tools。石剑、斧、镐、锹、锄各一件，仅首次发放。老玩家重登不会重发工具。</li>
+<li>资源点应在当前窗口内显示。若没有列表，核对 <code>/resource list</code> 和世界加载状态。点时钟刷新。</li>
+<li>用 <code>/res market list sell</code> 核对在售领地。两名普通玩家分别测试挂牌、改价后重新确认和撤回。余额、数量、尺寸、领地重叠与传送许可由 Residence 检查。出现异常先核实归属和双方余额，避免重复交易。</li>
+<li>快速圈地最小预设为 125 格。确认前可以取消。木锄与菜单共用 Residence 选区，木斧用于 WorldEdit。</li></ul>
 <h2>欢迎语、提示或计分板有问题</h2>
 <p>TKECivic 的 region-names 将 WorldGuard 区域 ID 映射为中文。已设置 greeting 时使用原提示。Residence 旧领地可能另有自定义消息。确认离开再进入，检查是否重叠。随机提示默认每 8–18 分钟出现一次，检查 tips 和已选国状态。</p>
 <p>余额或前缀显示原始占位符时，查 PlaceholderAPI 的 Vault 和 LuckPerms 扩展是否加载，再核对玩家实际组、权重和 EssentialsXChat 格式。不要同时启用多个同名扩展。</p>

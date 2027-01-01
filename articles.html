@@ -104,18 +104,20 @@
   <p>输入 <code>/nation</code> 打开国籍菜单。红色羊毛代表魏，绿色代表蜀，黄色代表吴。确认后左键单击或触屏点选，选定后不能自行改国。</p>
   <p>看到加入成功的提示后，等待几秒让视野恢复。如果能转身移动，却在大厅边缘被拦下，请把提示截图发给管理员，无需反复选国。</p>
   <h2>第二步 · 日常操作</h2>
-  <p>选国后输入 <code>/menu</code>。点「帮助」或输入 <code>/guide</code> 查看常用命令。点「传送至主城」或输入 <code>/capital</code> 返回主城。</p>
+  <p>首次入服可获石剑、石镐、石斧、石锹和石锄各一把。登录并选国后，系统会检查背包，缺少菜单书时优先放在快捷栏第九格。背包已满请腾出空位，用 <code>/menuitem</code> 补领。手持菜单书右键，或输入 <code>/menu</code> 打开。点「帮助」或输入 <code>/guide</code> 查看常用命令。点「传送至主城」或输入 <code>/capital</code> 返回主城。</p>
   <ul>
-    <li><strong>上缴国库</strong> · 手持物品选数量，再确认报价。<a href="prices.html">查询基础价目表</a>。</li>
+    <li><strong>上缴国库</strong> · 在快捷栏选择物资，再选数量、确认报价。<a href="prices.html">查询基础价目表</a>。</li>
     <li><strong>开店指南</strong> · 查看如何用自己的空箱创建商店。</li>
     <li><strong>我的余额</strong> · <code>/balance</code> 查看可用资金。</li>
-    <li><strong>我的领地</strong> · <code>/res list</code> 核对自己的领地名称。</li>
+    <li><strong>拜访玩家</strong> · 点在线玩家发出传送请求，对方接受后前往。</li>
+    <li><strong>划定领地</strong> · 选角点或按中心快速圈地，核价后命名并确认。</li>
+    <li><strong>我的领地</strong> · 选中领地后传送、挂牌出售或撤回挂牌。</li>
     <li><strong>脚下领地</strong> · <code>/res info</code> 查看所在位置的领主与权限。</li>
     <li><strong>圈地上限</strong> · <code>/res limits</code> 查看可申请的范围。</li>
-    <li><strong>领地市场</strong> · <code>/res market list</code> 浏览在售领地。</li>
+    <li><strong>领地市场</strong> · 点开在售领地查看位置、卖家和总价，确认后购买。</li>
   </ul>
   <h2>前往资源世界</h2>
-  <p>选国后在 <code>/menu</code> 点击「资源世界」，再点目的地的指南针。也可以输入 <code>/resource</code> 打开列表，或 <code>/resource list</code> 查看名称。</p>
+  <p>选国后在 <code>/menu</code> 点击「资源世界」，当前窗口会换成传送点列表。点击指南针前往，点左下角箭头返回，点时钟刷新。也可以输入 <code>/resource</code> 打开列表，或 <code>/resource list</code> 查看名称。</p>
   <p>例如输入 <code>/resource 白桦营地</code>。初始站点还有西南林地和东北高地，名称以游戏内列表为准。落点被堵时请换一个站点并告诉官吏。出发前确认主城已开放，使用 <code>/capital</code> 返回。</p>
   <h2>跨区与传送</h2>
   <p>使用 <code>/tp 玩家名</code> 前往对方身边。拜访前建议先用 <code>/tpa 玩家名</code> 征求同意。进入有名称的领地或保护区，聊天栏会显示欢迎消息。游戏中还有不定时的「你知道吗？」提示。</p>
@@ -126,8 +128,14 @@
 <template id="article-land" data-group="玩家指南">
   <h1>第一次圈地与合建</h1>
   <p class="article-lead">先选国，再找地。以下用 <code>JianYe</code> 作领地名，用 <code>Steve</code> 作好友名，输入时换成自己的内容。领地名使用英文字母、数字、短横线或下划线。</p>
+  <h2>用菜单圈地</h2>
+  <ol>
+    <li>站在预定中心，打开「划定领地」。三个草方块可快速选择 5 × 5 × 5、7 × 5 × 7 或 9 × 5 × 9，预计分别为 125、245、405 铜钱。</li>
+    <li>需要自定范围时，点蓝色羊毛记录脚下方块。走到斜对角，重新打开「划定领地」，点橙色羊毛记录第二点。两点需有高度差，记得覆盖地板与屋顶。也可直接用木锄选两点。</li>
+    <li>核对绿宝石上的尺寸、预计费用与余额。点绿宝石使用自动名称，或点「清空并自定义」后用字母数字键取名。下一步点绿色羊毛确认创建。若提示失败，先检查余额、重叠范围和名额。</li>
+  </ol>
   <p class="warning"><strong>跨国建造须先获得许可。</strong>即使能成功圈地，也要遵守国界规则。未经许可在他国境内建造设施将封禁 3 天。</p>
-  <h2>圈下第一块地</h2>
+  <h2>用命令圈地</h2>
   <ol>
     <li>在准备建家的地方输入 <code>/res info</code>，检查是否已有领主。避开大厅、道路和公共设施。</li>
     <li>输入 <code>/res limits</code> 查看数量和尺寸上限，用 <code>/balance</code> 查余额。</li>
@@ -144,7 +152,9 @@
   <p>站在自己的领地里，输入 <code>/res pset Steve build true</code>。需要让对方开箱时，再单独输入 <code>/res pset Steve container true</code>。</p>
   <p>要明确禁止对方建造或开箱，把对应命令末尾的 <code>true</code> 改成 <code>false</code>。请好友实际试一次，确认权限符合预期。</p>
   <h2>转让已有领地</h2>
-  <p>市场开放后，用 <code>/res market list</code> 查在售领地，用 <code>/res market info JianYe</code> 核实范围和售价。买方确认后输入 <code>/res market buy JianYe</code>。</p>
+  <p>卖家在「我的领地」中选择地块，点「挂牌出售」，用数字键输入总价并确认。先搬走私人物品。成交前可在同一位置撤回挂牌。</p>
+  <p>买家打开「领地市场」，核对领主、世界、范围和总价。有传送权限时可先实地查看。点击购买并确认，若卖家改价，请刷新后重新核对。市场空白时表示暂无挂牌。</p>
+  <p>用命令时，输入 <code>/res market list sell</code> 查在售领地，用 <code>/res market info JianYe</code> 核实范围和售价。买方确认后输入 <code>/res market buy JianYe</code>。</p>
   <p>卖方先搬走私人物资，再用 <code>/res market sell JianYe 800</code> 按总价 800 挂牌。尚未成交时用 <code>/res market unsell JianYe</code> 撤下。示例价格仅供演示。</p>
 </template>
 
@@ -152,7 +162,7 @@
   <h1>国库上缴、转账与开店</h1>
   <p class="article-lead">涉及钱款的命令可能立即成交。下文的玩家名和金额都是示例，功能与费用以服内实际开放情况为准。</p>
   <h2>直接从菜单上缴</h2>
-  <p>把要卖的物品拿在主手，打开 <code>/menu</code> →「上缴国库」，选择 1 个、最多 16 个或主手全部。核对物品与总价后点击绿色羊毛确认，红色羊毛取消。也可以输入 <code>/supply menu</code>。</p>
+  <p>把物品放在快捷栏，打开 <code>/menu</code> →「上缴国库」，点选物品切换主手，再选择 1 个、最多 16 个或主手全部。核对物品与总价后点击绿色羊毛确认，红色羊毛取消。也可以输入 <code>/supply menu</code>。</p>
   <h2>用命令上缴国库</h2>
   <p>选国后，在生存或冒险模式下即可远程上缴。政府按物品数量付铜钱，实物自动存入国库。想自己定价，可以在下方查看开店步骤。</p>
   <ol>
