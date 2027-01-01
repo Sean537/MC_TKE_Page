@@ -128,15 +128,85 @@
     });
   });
 
-  var dialog = document.getElementById("article-dialog");
-  var dialogTitle = document.getElementById("dialog-title");
-  var articleContent = document.getElementById("article-content");
-  var closeButton = document.getElementById("dialog-close");
-  var shareButton = document.getElementById("article-share");
-  var cards = document.querySelectorAll("[data-article]");
-  var lastFocusedElement = null;
-  var activeArticleId = null;
-  var articleDocumentPromise = null;
+  const reader = document.getElementById("reader");
+  const chosen = new URLSearchParams(location.search).get("article");
+  if (!reader) {
+    if (chosen || location.hash === "#news") {
+      const dest = new URL(chosen?.startsWith("staff-") ? "admin.html" : "articles.html", location.href);
+      if (chosen) dest.searchParams.set("article", chosen);
+      location.replace(dest.href);
+    }
+    return;
+  }
+  const articleContent = document.getElementById("article-content");
+  const shareButton = document.getElementById("article-share");
+  const directory = document.getElementById("directory");
+  const search = document.getElementById("find");
+  const toc = document.getElementById("toc");
+  const compact = matchMedia("(max-width: 760px)");
+  const templates = [...document.querySelectorAll("template[data-group]")];
+  const links = new Map();
+  let activeArticleId;
+  let category;
+  let section;
+  for (const t of templates) {
+    if (category !== t.dataset.group) {
+      category = t.dataset.group;
+      section = document.createElement("section");
+      const heading = document.createElement("h3");
+      heading.textContent = category;
+      section.append(heading);
+      directory.append(section);
+    }
+    const a = document.createElement("a");
+    a.textContent = t.content.querySelector("h1").textContent;
+    a.href = "?article=" + encodeURIComponent(t.id);
+    links.set(t.id, a);
+    section.append(a);
+  }
+  function layout() { toc.open = !compact.matches; }
+  layout();
+  compact.addEventListener("change", layout);
+  search.addEventListener("input", () => {
+    const term = search.value.trim().toLowerCase();
+    let hits = 0;
+    for (const t of templates) {
+      const a = links.get(t.id);
+      a.hidden = !t.content.textContent.toLowerCase().includes(term);
+      if (!a.hidden) hits++;
+    }
+    for (const group of directory.children) group.hidden = !group.querySelector("a:not([hidden])");
+    document.getElementById("no-hit").hidden = hits > 0;
+  });
+  function display(id, scroll) {
+    if (lightbox.open) closeLightbox();
+    activeArticleId = links.has(id) ? id : templates[0].id;
+    const t = document.getElementById(activeArticleId);
+    const selected = links.get(activeArticleId);
+    for (const a of links.values()) a.removeAttribute("aria-current");
+    selected.setAttribute("aria-current", "page");
+    document.title = selected.textContent + " · " + reader.dataset.title + " · MC 三国时代";
+    document.getElementById("category").textContent = t.dataset.group;
+    articleContent.replaceChildren(t.content.cloneNode(true));
+    prepareArticleImages();
+    if (compact.matches) toc.open = false;
+    if (scroll) {
+      articleContent.focus({preventScroll:true});
+      window.scrollTo({top:0,behavior:"instant"});
+    }
+  }
+  reader.addEventListener("click", e => {
+    const a = e.target.closest("a");
+    if (!a || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || e.button !== 0) return;
+    const url = new URL(a.href);
+    const id = url.searchParams.get("article");
+    if (url.pathname !== location.pathname || url.origin !== location.origin || !links.has(id)) return;
+    e.preventDefault();
+    if (id !== activeArticleId) history.pushState({}, "", url);
+    display(id, true);
+  });
+  window.addEventListener("popstate", () => display(new URLSearchParams(location.search).get("article"), true));
+
   var lightbox = document.getElementById("image-lightbox");
   var lightboxImage = document.getElementById("lightbox-image");
   var lightboxCaption = document.getElementById("lightbox-caption");
@@ -147,61 +217,6 @@
   var articleImages = [];
   var currentImageIndex = 0;
   var lastImageTrigger = null;
-
-  function loadArticleDocument() {
-    if (!articleDocumentPromise) {
-      articleDocumentPromise = fetch(new URL("articles.html", document.baseURI))
-        .then(function (response) {
-          if (!response.ok) throw new Error("文章文件加载失败");
-          return response.text();
-        })
-        .then(function (html) {
-          return new DOMParser().parseFromString(html, "text/html");
-        });
-    }
-    return articleDocumentPromise;
-  }
-
-  function updateArticleUrl(articleId) {
-    if (!window.history || !window.history.replaceState) return;
-    var url = new URL(window.location.href);
-    if (articleId) {
-      url.searchParams.set("article", articleId);
-    } else {
-      url.searchParams.delete("article");
-    }
-    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-  }
-
-  function openArticle(card, preserveUrl) {
-    var title = card.getAttribute("data-title") || "文章";
-    if (!dialog || !dialogTitle || !articleContent) return;
-
-    lastFocusedElement = card;
-    activeArticleId = card.getAttribute("data-article");
-    if (preserveUrl !== false) updateArticleUrl(activeArticleId);
-    dialogTitle.textContent = title;
-    articleContent.innerHTML = '<p class="article-error">正在加载文章…</p>';
-    if (typeof dialog.showModal === "function") {
-      dialog.showModal();
-    } else {
-      dialog.setAttribute("open", "");
-    }
-    articleContent.scrollTop = 0;
-    if (closeButton) closeButton.focus();
-
-    loadArticleDocument().then(function (articleDocument) {
-      if (!dialog.open || lastFocusedElement !== card) return;
-      var template = articleDocument.getElementById(card.getAttribute("data-article"));
-      if (!template || !template.content) throw new Error("找不到文章模板");
-      articleContent.replaceChildren(document.importNode(template.content, true));
-      prepareArticleImages();
-      articleContent.scrollTop = 0;
-    }).catch(function () {
-      if (!dialog.open || lastFocusedElement !== card) return;
-      articleContent.innerHTML = '<p class="article-error">文章暂时无法加载。请通过网页服务器访问，并确认 articles.html 已部署。</p>';
-    });
-  }
 
   function prepareArticleImages() {
     if (!articleContent) return;
@@ -260,26 +275,6 @@
     renderLightboxImage();
   }
 
-  function closeArticle() {
-    if (!dialog) return;
-    if (typeof dialog.close === "function" && dialog.open) {
-      dialog.close();
-    } else {
-      dialog.removeAttribute("open");
-    }
-  }
-
-  cards.forEach(function (card) {
-    card.addEventListener("click", function () { openArticle(card); });
-    card.addEventListener("keydown", function (event) {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openArticle(card);
-      }
-    });
-  });
-
-  if (closeButton) closeButton.addEventListener("click", closeArticle);
   if (shareButton) {
     shareButton.addEventListener("click", function () {
       if (!activeArticleId) return;
@@ -309,7 +304,7 @@
       if (event.target === lightbox) closeLightbox();
     });
     lightbox.addEventListener("close", function () {
-      if (lastImageTrigger && dialog && dialog.open) lastImageTrigger.focus();
+      if (lastImageTrigger && lastImageTrigger.isConnected) lastImageTrigger.focus();
     });
   }
   document.addEventListener("keydown", function (event) {
@@ -326,22 +321,5 @@
     }
   });
 
-  if (dialog) {
-    dialog.addEventListener("click", function (event) {
-      if (event.target === dialog) closeArticle();
-    });
-    dialog.addEventListener("close", function () {
-      activeArticleId = null;
-      updateArticleUrl(null);
-      if (lastFocusedElement) lastFocusedElement.focus();
-    });
-  }
-
-  var sharedArticleId = new URLSearchParams(window.location.search).get("article");
-  if (sharedArticleId) {
-    var sharedCard = Array.prototype.find.call(cards, function (card) {
-      return card.getAttribute("data-article") === sharedArticleId;
-    });
-    if (sharedCard) openArticle(sharedCard, false);
-  }
-}());
+  display(chosen, false);
+})();

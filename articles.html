@@ -1,9 +1,74 @@
-<!--
-  新闻文章正文统一维护于此文件。
-  在 index.html 的新闻卡片中将 data-article 设置为下方 template 的 id，
-  页面会按需读取本文档并在弹窗中展示对应的 HTML 内容。
--->
-<template id="article-welcome">
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="三国时代玩家入服、选国、领地、交易、资源传送和公告文章。">
+  <title>玩家指南与公告 · MC 三国时代</title>
+  <link rel="icon" type="image/png" href="server-icon.ico">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="reader-page">
+  <header class="topbar">
+    <nav class="nav container" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="MC三国时代主页">
+        <img src="images/server-logo.png" alt="MC三国时代服务器图标" width="42" height="42">
+        <span class="brand-name">MC三国时代</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="articles.html" aria-current="page">玩家指南与公告</a>
+        <a href="admin.html">管理手册</a>
+      </div>
+    </nav>
+  </header>
+  <main class="container reading" id="reader" data-title="玩家指南与公告">
+    <aside>
+      <details id="toc" open>
+        <summary>玩家指南与公告</summary>
+        <input type="search" id="find" aria-label="搜索标题和正文" placeholder="搜索标题、命令或问题">
+        <nav id="directory" aria-label="文章列表"></nav>
+        <p id="no-hit" hidden>没有找到相关文章，请换个关键词。</p>
+        <a class="cross" href="admin.html">腐竹与官吏手册 →</a>
+      </details>
+    </aside>
+    <div class="page">
+      <div class="dialog-header">
+        <span class="dialog-title">三国时代 · <span id="category"></span></span>
+        <button class="dialog-share" type="button" id="article-share">复制分享链接</button>
+      </div>
+      <article class="article-content" id="article-content" tabindex="-1"><noscript>请启用 JavaScript 以查看目录及正文。</noscript></article>
+    </div>
+  </main>
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-top">
+        <div class="footer-block">
+          <span class="footer-label">网站与文档</span>
+          <div class="footer-links">
+            <a href="admin.html">腐竹与官吏手册 →</a>
+            <a href="https://github.com/Sean537/MC_TKE_Page" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://gitee.com/sean537/MC_TKE_Page" target="_blank" rel="noopener noreferrer">Gitee ↗</a>
+          </div>
+        </div>
+        <div class="footer-block">
+          <span class="footer-label">腐竹 · Sean537</span>
+          <div class="footer-links">
+            <a href="mailto:wushaoquan666@outlook.com">wushaoquan666@outlook.com</a>
+            <a href="https://github.com/Sean537" target="_blank" rel="noopener noreferrer">GitHub @Sean537 ↗</a>
+            <a href="https://www.ithink537.top" target="_blank" rel="noopener noreferrer">www.ithink537.top ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© MC三国时代 · Minecraft Three Kingdoms Era</span>
+        <span>非 Mojang Studios 官方产品，未获 Mojang 或 Microsoft 认可。</span>
+      </div>
+    </div>
+  </footer>
+
+<template id="article-welcome" data-group="入服与规则">
   <h1>三国时代 - 入群必看</h1>
   <p class="article-lead">欢迎来到 MC 三国时代。进入服务器前，请阅读以下特色与规则，并与其他玩家共同维护良好的游戏环境。</p>
   <h2>服务器特色</h2>
@@ -19,7 +84,7 @@
   <p>请遵守规则、尊重其他玩家。祝你在三国时代游玩愉快！</p>
 </template>
 
-<template id="article-join">
+<template id="article-join" data-group="入服与规则">
   <h1>如何加入服务器</h1>
   <p class="article-lead">MC 三国时代支持 Java 与基岩版互通，请使用服务器当前支持的游戏版本 <strong>1.21.11</strong>（相近版本也可游玩）。</p>
   <h2>Java 版</h2>
@@ -32,7 +97,33 @@
   <p>玩家交流群：QQ群 <strong>1091127792</strong>。</p>
 </template>
 
-<template id="article-land">
+<template id="article-menu" data-group="玩家指南">
+  <h1>选国与游戏菜单</h1>
+  <p class="article-lead">登录成功后打开聊天栏。Java 版默认按 T，基岩版点击聊天按钮。输入命令时请保留开头的半角斜杠。</p>
+  <h2>第一步 · 选择国籍</h2>
+  <p>输入 <code>/nation</code> 打开国籍菜单。红色羊毛代表魏，绿色代表蜀，黄色代表吴。确认后左键单击或触屏点选，选定后不能自行改国。</p>
+  <p>看到加入成功的提示后，等待几秒让视野恢复。如果能转身移动，却在大厅边缘被拦下，请把提示截图发给管理员，无需反复选国。</p>
+  <h2>第二步 · 日常操作</h2>
+  <p>选国后输入 <code>/menu</code>。点「帮助」或输入 <code>/guide</code> 查看常用命令。点「传送至主城」或输入 <code>/capital</code> 返回主城。</p>
+  <ul>
+    <li><strong>上缴国库</strong> · 手持物品选数量，再确认报价。<a href="prices.html">查询基础价目表</a>。</li>
+    <li><strong>开店指南</strong> · 查看如何用自己的空箱创建商店。</li>
+    <li><strong>我的余额</strong> · <code>/balance</code> 查看可用资金。</li>
+    <li><strong>我的领地</strong> · <code>/res list</code> 核对自己的领地名称。</li>
+    <li><strong>脚下领地</strong> · <code>/res info</code> 查看所在位置的领主与权限。</li>
+    <li><strong>圈地上限</strong> · <code>/res limits</code> 查看可申请的范围。</li>
+    <li><strong>领地市场</strong> · <code>/res market list</code> 浏览在售领地。</li>
+  </ul>
+  <h2>前往资源世界</h2>
+  <p>选国后在 <code>/menu</code> 点击「资源世界」，再点目的地的指南针。也可以输入 <code>/resource</code> 打开列表，或 <code>/resource list</code> 查看名称。</p>
+  <p>例如输入 <code>/resource 白桦营地</code>。初始站点还有西南林地和东北高地，名称以游戏内列表为准。落点被堵时请换一个站点并告诉官吏。出发前确认主城已开放，使用 <code>/capital</code> 返回。</p>
+  <h2>跨区与传送</h2>
+  <p>使用 <code>/tp 玩家名</code> 前往对方身边。拜访前建议先用 <code>/tpa 玩家名</code> 征求同意。进入有名称的领地或保护区，聊天栏会显示欢迎消息。游戏中还有不定时的「你知道吗？」提示。</p>
+  <h2>遇到问题</h2>
+  <p>如果提示没有权限，请向玩家群提供游戏名、所在世界、操作时间、输入的命令和报错截图。请遮住登录密码，别发送注册或登录命令的完整截图。</p>
+</template>
+
+<template id="article-land" data-group="玩家指南">
   <h1>第一次圈地与合建</h1>
   <p class="article-lead">先选国，再找地。以下用 <code>JianYe</code> 作领地名，用 <code>Steve</code> 作好友名，输入时换成自己的内容。领地名使用英文字母、数字、短横线或下划线。</p>
   <p class="warning"><strong>跨国建造须先获得许可。</strong>即使能成功圈地，也要遵守国界规则。未经许可在他国境内建造设施将封禁 3 天。</p>
@@ -46,7 +137,7 @@
   </ol>
   <p>也可以手持木锄，左、右键分别选取两个对角点，再检查选区。按体积计费时，长 16、宽 16、高 12 格共 3072 格，按每格 1 铜钱计算，费用为 3072 铜钱。魏、蜀、吴公民每人最多 5 块，每块最大长 32、宽 32、高 64 格。</p>
   <h2>用 WorldEdit 施工</h2>
-  <p>选国后可在自己的领地内使用木斧选区，或站在两个对角分别输入 <code>//pos1</code>、<code>//pos2</code>。木锄用于圈地，木斧用于施工。</p>
+  <p>选国后可以直接在允许建造的野外施工，不必先买地。进入他人领地需取得相应权限，公共建筑保护区内不能放置或破坏方块。使用木斧选区，或站在两个对角分别输入 <code>//pos1</code>、<code>//pos2</code>。木锄用于圈地，木斧用于施工。</p>
   <p>例如用 <code>//set stone</code> 填充石头，或用 <code>//replace stone glass</code> 把石头换成玻璃。选区必须是体积不超过 32768 格的长方体。单次实际修改超过 300 格会整次取消，缩小选区再试。</p>
   <p class="warning">普通玩家需自备目标材料，原方块不会返还。只支持普通实心方块、玻璃和空气，不能改动容器或受保护区。请先小范围试用。</p>
   <h2>只让好友帮忙建造</h2>
@@ -57,7 +148,7 @@
   <p>卖方先搬走私人物资，再用 <code>/res market sell JianYe 800</code> 按总价 800 挂牌。尚未成交时用 <code>/res market unsell JianYe</code> 撤下。示例价格仅供演示。</p>
 </template>
 
-<template id="article-trade">
+<template id="article-trade" data-group="玩家指南">
   <h1>国库上缴、转账与开店</h1>
   <p class="article-lead">涉及钱款的命令可能立即成交。下文的玩家名和金额都是示例，功能与费用以服内实际开放情况为准。</p>
   <h2>直接从菜单上缴</h2>
@@ -89,30 +180,7 @@
   </ol>
 </template>
 
-<template id="article-menu">
-  <h1>选国与游戏菜单</h1>
-  <p class="article-lead">登录成功后打开聊天栏。Java 版默认按 T，基岩版点击聊天按钮。输入命令时请保留开头的半角斜杠。</p>
-  <h2>第一步 · 选择国籍</h2>
-  <p>输入 <code>/nation</code> 打开国籍菜单。红色羊毛代表魏，绿色代表蜀，黄色代表吴。确认后左键单击或触屏点选，选定后不能自行改国。</p>
-  <p>看到加入成功的提示后，等待几秒让视野恢复。如果能转身移动，却在大厅边缘被拦下，请把提示截图发给管理员，无需反复选国。</p>
-  <h2>第二步 · 日常操作</h2>
-  <p>选国后输入 <code>/menu</code>。点「帮助」或输入 <code>/guide</code> 查看常用命令。点「传送至主城」或输入 <code>/capital</code> 返回主城。</p>
-  <ul>
-    <li><strong>上缴国库</strong> · 手持物品选数量，再确认报价。<a href="prices.html">查询基础价目表</a>。</li>
-    <li><strong>开店指南</strong> · 查看如何用自己的空箱创建商店。</li>
-    <li><strong>我的余额</strong> · <code>/balance</code> 查看可用资金。</li>
-    <li><strong>我的领地</strong> · <code>/res list</code> 核对自己的领地名称。</li>
-    <li><strong>脚下领地</strong> · <code>/res info</code> 查看所在位置的领主与权限。</li>
-    <li><strong>圈地上限</strong> · <code>/res limits</code> 查看可申请的范围。</li>
-    <li><strong>领地市场</strong> · <code>/res market list</code> 浏览在售领地。</li>
-  </ul>
-  <h2>跨区与传送</h2>
-  <p>使用 <code>/tp 玩家名</code> 前往对方身边。拜访前建议先用 <code>/tpa 玩家名</code> 征求同意。进入有名称的领地或保护区，聊天栏会显示欢迎消息。游戏中还有不定时的「你知道吗？」提示。</p>
-  <h2>遇到问题</h2>
-  <p>如果提示没有权限，请向玩家群提供游戏名、所在世界、操作时间、输入的命令和报错截图。请遮住登录密码，别发送注册或登录命令的完整截图。</p>
-</template>
-
-<template id="article-1">
+<template id="article-1" data-group="军情公告">
   <h1>我国家安全部粉碎“伪汉”亡吴阴谋</h1>
   <h2>——联合魏国开展“净网排爆”专项行动，伪汉方面拒不认罪终尝败果</h2>
   <p class="article-lead">本报特约记者 建业前线报道</p>
@@ -120,25 +188,25 @@
 
   <h2>阴谋败露：地下暗流涌动，“地道战”终被勘破</h2>
   <p>据悉，自开服以来，伪汉势力凭借其所谓“主席令”的封建残余作风，在西蜀一隅暗流涌动。近期，我国家安全部在日常边境地质勘探中，敏锐察觉到我建业城地下结构存在异常空洞，并伴有不稳定的红石脉冲信号。经技术部门连夜排查，最终在我建业城墙核心区及吴魏边境沿线，发现了大量伪装巧妙的地下通道。</p>
-  <img src="https://cdn.imgos.cn/vip/6458/2026/10/01/6abe303774ade.jpg" alt="1">
-  <img src="https://cdn.imgos.cn/vip/6458/2026/10/01/6abe3039d8fec.jpg" alt="2">
-  <img src="https://cdn.imgos.cn/vip/6458/2026/10/01/6abe303a0d328.jpg" alt="3">
+  <img src="images/articles/1/1.jpg" alt="军情配图 1">
+  <img src="images/articles/1/2.jpg" alt="军情配图 2">
+  <img src="images/articles/1/3.jpg" alt="军情配图 3">
   <p>“他们妄图通过挖空地基的方式，从地下神不知鬼不觉地渗透至我腹地。”我部高级探员在匿名采访中透露，“这些地道不仅威胁我主城安全，更企图以此实施大规模的地下爆破，其心可诛。”</p>
   
   <h2>拒不认罪：伪汉狡辩苍白无力，叫嚣“无关他人”</h2>
   <p>在铁证如山的地下工事前，伪汉相关账号非但没有收敛，反而试图以拙劣的借口逃避制裁。面对我部的严正质询，伪汉代表在服务器公共频道公然辩称：“那个通道是我自己搞的，单纯是我家范围”、“城墙不是我搞的”、“无关蜀国其他人”。</p>
-  <img src="https://cdn.imgos.cn/vip/6458/2026/10/01/6abe3034b5a40.jpg" alt="4">
-  <img src="https://cdn.imgos.cn/vip/6458/2026/10/01/6abe30361bafc.jpg" alt="5">
-  <img src="https://cdn.imgos.cn/vip/6458/2026/10/01/6abe303bdb23a.jpg" alt="6">
+  <img src="images/articles/1/4.jpg" alt="军情配图 4">
+  <img src="images/articles/1/5.jpg" alt="军情配图 5">
+  <img src="images/articles/1/6.jpg" alt="军情配图 6">
   <p>这种试图割裂集体责任、将破坏行为个人化的言论，引发了服务器内广大中立玩家及魏国盟友的强烈愤慨。魏国方面随即发表声明，严厉谴责伪汉势力的恐怖主义行径，并表示将与我吴国保持最密切的战略协作，共同维护MC三国时代的和平与稳定。</p>
   
   <h2>雷霆制裁：外交交涉强硬，严正交涉终有果</h2>
   <p>针对伪汉方面的恶劣行径，我大吴外交部已于第一时间向伪汉当局提出了严正交涉和强烈抗议。鉴于伪汉方面在调查期间态度傲慢、拒不配合，且在公共区域滥用法术与红石科技制造恐慌，我部决定依据《MC三国时代服务器临时治安管理条例》，对伪汉势力实施以下制裁：</p>
   <ol>
     <li><strong>全面排爆行动</strong>：即日起，由我部特种工程连队对全服范围内的非法TNT埋设点进行彻底清理。经精确清点，本次缴获并当即销毁的TNT共计 19,112 枚。</li>
-    <img src="https://cdn.imgos.cn/vip/6458/2026/10/01/6abe3031af74d.jpg" alt="7">
+    <img src="images/articles/1/7.jpg" alt="军情配图 7">
     <li><strong>剥夺特权三日</strong>：撤销伪汉阵营所有管理员（OP）权限，为期三日。在此期间，伪汉方面不得以任何形式篡改地形、滥用指令或修改游戏规则。</li>
-    <img src="https://cdn.imgos.cn/vip/6458/2026/10/01/6abe30364c322.jpg" alt="8">
+    <img src="images/articles/1/8.jpg" alt="军情配图 8">
     <li><strong>全域军事管制</strong>：在接下来的72小时内，伪汉领地周边将设立临时军事禁区，限制其人员与物资的非必要流动。</li>
   </ol>
 
@@ -146,20 +214,18 @@
   <p>此次“净网排爆”行动，不仅是对敌对势力的一次沉重打击，更是对服务器法治精神的有力捍卫。我们严正警告所有企图破坏和平、滥用红石科技的势力：天网恢恢，疏而不漏。任何危害主权和领土完整的行为，都将遭到最坚决的反击！</p>
   <p>目前，我大吴已进入全面战备状态，枕戈待旦，厉兵秣马。无论是地上的坚船利炮，还是地下的暗流涌动，我们都已做好万全准备。伪汉若执迷不悟，继续玩火自焚，我大吴铁骑必将以其人之道还治其人之身，让他们见识一下什么叫真正的“火烧连营七百里”！</p>
   <p>（编辑：建业邸报 摄影：前线勘探队）</p>
-  <img src="https://cdn.imgos.cn/vip/6458/2026/10/01/6abe303731327.jpg" alt="9">
+  <img src="images/articles/1/9.jpg" alt="军情配图 9">
 </template>
+  <dialog class="image-lightbox" id="image-lightbox" aria-label="文章图片预览">
+    <div class="lightbox-stage">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+      <button class="lightbox-arrow lightbox-previous" id="lightbox-previous" type="button" aria-label="上一张图片">‹</button>
+      <img class="lightbox-image" id="lightbox-image" alt="">
+      <button class="lightbox-arrow lightbox-next" id="lightbox-next" type="button" aria-label="下一张图片">›</button>
+      <p class="lightbox-caption" id="lightbox-caption" aria-live="polite"></p>
+      <span class="lightbox-counter" id="lightbox-counter"></span>
+    </div>
+  </dialog>
 
-<template id="article-template">
-  <h1>公告与文章模板</h1>
-  <p class="article-lead">此静态页面支持在 articles.html 中使用 HTML 编写长篇公告、更新日志、活动介绍或玩家指南。文章内容会在点击新闻卡片后显示。</p>
-  <h2>如何添加文章</h2>
-  <ol>
-    <li>在 articles.html 中复制一个现有的 <code>&lt;template&gt;</code>，为它设置唯一的 id。</li>
-    <li>在 index.html 的新闻列表复制一张 <code>.news-card</code> 卡片，并将 <code>data-article</code> 设置为模板 id。</li>
-    <li>修改卡片上的标题和摘要，然后在 articles.html 的模板中用 HTML 编写完整正文。</li>
-    <li>保存并推送到 GitHub，GitHub Pages 会发布更新后的静态页面。</li>
-  </ol>
-  <h2>可使用的正文标签</h2>
-  <p>例如 <code>&lt;h2&gt;</code>、<code>&lt;p&gt;</code>、<code>&lt;ul&gt;</code>、<code>&lt;ol&gt;</code>、<code>&lt;li&gt;</code>、<code>&lt;strong&gt;</code>、<code>&lt;a&gt;</code> 和 <code>&lt;img&gt;</code>。使用图片时，建议放在 images 文件夹并使用相对路径。</p>
-  <p>该方式无需服务器端程序或数据库，适用于 GitHub Pages。</p>
-</template>
+</body>
+</html>

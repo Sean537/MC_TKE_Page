@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="腐竹与官吏排查服务器问题、维护建筑与管理经济的操作手册。">
+  <title>管理手册 · MC 三国时代</title>
+  <link rel="icon" type="image/png" href="server-icon.ico">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="reader-page">
+  <header class="topbar">
+    <nav class="nav container" aria-label="主导航">
+      <a class="brand" href="index.html" aria-label="MC三国时代主页">
+        <img src="images/server-logo.png" alt="MC三国时代服务器图标" width="42" height="42">
+        <span class="brand-name">MC三国时代</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">首页</a>
+        <a href="articles.html">玩家指南与公告</a>
+        <a href="admin.html" aria-current="page">管理手册</a>
+      </div>
+    </nav>
+  </header>
+  <main class="container reading" id="reader" data-title="管理手册">
+    <aside>
+      <details id="toc" open>
+        <summary>管理手册</summary>
+        <input type="search" id="find" aria-label="搜索标题和正文" placeholder="搜索标题、命令或问题">
+        <nav id="directory" aria-label="文章列表"></nav>
+        <p id="no-hit" hidden>没有找到相关文章，请换个关键词。</p>
+        <a class="cross" href="articles.html">返回玩家指南 →</a>
+      </details>
+    </aside>
+    <div class="page">
+      <div class="dialog-header">
+        <span class="dialog-title">腐竹与官吏 · <span id="category"></span></span>
+        <button class="dialog-share" type="button" id="article-share">复制分享链接</button>
+      </div>
+      <article class="article-content" id="article-content" tabindex="-1"><noscript>请启用 JavaScript 以查看目录及正文。</noscript></article>
+    </div>
+  </main>
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-top">
+        <div class="footer-block">
+          <span class="footer-label">网站与文档</span>
+          <div class="footer-links">
+            <a href="admin.html">腐竹与官吏手册 →</a>
+            <a href="https://github.com/Sean537/MC_TKE_Page" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://gitee.com/sean537/MC_TKE_Page" target="_blank" rel="noopener noreferrer">Gitee ↗</a>
+          </div>
+        </div>
+        <div class="footer-block">
+          <span class="footer-label">腐竹 · Sean537</span>
+          <div class="footer-links">
+            <a href="mailto:wushaoquan666@outlook.com">wushaoquan666@outlook.com</a>
+            <a href="https://github.com/Sean537" target="_blank" rel="noopener noreferrer">GitHub @Sean537 ↗</a>
+            <a href="https://www.ithink537.top" target="_blank" rel="noopener noreferrer">www.ithink537.top ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© MC三国时代 · Minecraft Three Kingdoms Era</span>
+        <span>非 Mojang Studios 官方产品，未获 Mojang 或 Microsoft 认可。</span>
+      </div>
+    </div>
+  </footer>
+
+<template id="staff-start" data-group="值班速查">
+<h1>腐竹与官吏值班手册</h1>
+<p class="article-lead">先找玩家遇到的现象，再查对应章节。左边可搜索命令、插件名和报错关键词。需要发给玩家的教程，请转到 <a href="articles.html">玩家指南</a>。</p>
+<p class="warning">这是公开的操作手册。页面分区用于区分读者，实际操作由游戏权限控制。不要在这里或公开群聊粘贴密码、后台地址、密钥、数据库或完整日志。</p>
+<h2>接报后先做什么</h2>
+<ol><li>记下游戏名、Java 或基岩版、发生时间、世界、坐标、输入的命令和完整提示。索要截图时提醒遮住登录信息。</li><li>确认影响一人、一个区域还是全服。用同权限非 OP 测试号复现，管理员账号可能跳过限制。</li><li>涉及丢失物资或扣款时先暂停受影响的交易，记录双方余额、箱子内容和时间。查清前避免重复支付、回档或补偿。</li></ol>
+<h2>按问题找处理流程</h2>
+<ul>
+<li><a href="?article=staff-login">进不去、选国后仍冻结、前缀错误</a></li>
+<li><a href="?article=staff-public">保护公共建筑、检查破坏与放置权限</a></li>
+<li><a href="?article=staff-land">领地授权、圈地费用、WorldEdit 超限</a></li>
+<li><a href="?article=staff-travel">资源世界、主城、出生点、传送失败</a></li>
+<li><a href="?article=staff-stock">国库箱子、调价、物资和付款异常</a></li>
+<li><a href="?article=staff-money">转账、商店税费、余额不一致</a></li>
+<li><a href="?article=staff-audit">建筑损坏、查证、回滚和申诉</a></li>
+<li><a href="?article=staff-menu">菜单、提示、计分板和文章维护</a></li>
+<li><a href="?article=staff-server">启动失败、卡顿、版本与备份恢复</a></li>
+</ul>
+<h2>谁来处理</h2>
+<p><strong>官吏 admin</strong> 负责现场核实、日常巡查、标记公共区域、资源传送点和国库。<strong>腐竹 serverowner</strong> 负责权限变更、配置、插件、经济补偿、回滚和备份。下文标注「腐竹」的操作若无权限，请转交处理。控制台输入命令时去掉首个斜杠。</p>
+</template>
+
+<template id="staff-login" data-group="值班速查">
+<h1>入服、登录与国籍</h1>
+<p class="article-lead">依次检查连接、AuthMe 认证、LuckPerms 组和 WorldGuard 区域。每次只改一处，复测后记录。</p>
+<h2>只有部分玩家无法连接</h2>
+<p>先对照<a href="articles.html?article=article-join">入服指南</a>核对版本、地址和端口。Java 版分别测试 IPv4 与 IPv6。基岩版核对 Geyser、Floodgate 是否启用，确认公网转发与当前传输协议、内部监听及实际对外端口一致。状态页查询失败不等于游戏服务已停。</p>
+<h2>注册、登录或名字异常</h2>
+<p>让玩家在游戏内按 AuthMe 提示操作。多人共用网络时可能碰到每 IP 注册上限。腐竹核对账号归属和注册记录后处理，避免直接清空注册库。基岩版名字保留完整前缀，重名时优先按 UUID 核对。忘记密码按私下身份核验流程处理，任何人都不用提交旧密码。</p>
+<h2>出生点黑屏或无法移动</h2>
+<ol><li>确认已经登录，执行 <code>/nation</code>。没有选国时被固定并失明是正常流程。菜单打不开时先查 DeluxeMenus 与 TKEGate。</li><li>腐竹执行 <code>/lp user Steve parent info</code>，确认实际国家是 <code>wei</code>、<code>shu</code> 或 <code>wu</code>。有国家组但仍冻结，检查组的世界上下文和 AuthMe 状态。组继承了 default 也可能完全正常。</li><li>能走动、只在边界出现 “not permitted to leave” 时，用 <code>/rg info faction_hall</code> 检查 exit、exit-via-teleport 和重叠区域。先核对归属，别直接删除大厅。</li></ol>
+<h2>纠正选错的国家 · 腐竹</h2>
+<p>先记录原有组和前缀。以从魏改蜀为例，确认工单后依次执行以下命令。先加新组再移除旧组，保留其他任职与权限。</p>
+<pre><code>/lp user Steve parent add shu
+/lp user Steve parent remove wei
+/lp user Steve parent info</code></pre>
+<p>若操作中断，立即复查是否出现双国籍。不要使用 <code>parent set</code> 一次性替换所有父组。显示异常再核对聊天格式、权重和 PlaceholderAPI。</p>
+</template>
+
+<template id="staff-public" data-group="世界与建筑">
+<h1>公共建筑保护</h1>
+<p class="article-lead">WorldEdit 用于选范围，WorldGuard 保存保护规则。目标是让腐竹和官吏维护建筑，普通玩家可以经过，但不能放置或破坏方块。</p>
+<h2>快捷方式 · 官吏或腐竹</h2>
+<ol><li>站在建筑所在世界，用 <code>/res info</code> 和 <code>/rg info</code> 检查是否涉及他人领地或已有区域。先解决重叠，避免覆盖私人权利。</li><li>输入 <code>//sel cuboid</code> 和 <code>//wand</code>，用木斧左键点最低一角，右键点最高对角。把屋顶、外墙、地下室、台阶和必要缓冲带都包含进去。<code>//size</code> 查看尺寸。</li><li>确实要保护从地底到天空的整列空间时再用 <code>//expand vert</code>。只保护建筑本身时跳过。</li><li>输入 <code>/publicarea town_hall</code>。名称以小写英文字母开头，可含数字和下划线，最长 36 位。重复名称或与已有非全局保护区相交会拒绝。</li><li>用 <code>/rg info town_hall</code> 验证成员和标志。没有区域查询权限时请腐竹复核。</li></ol>
+<h2>原生命令 · 腐竹备用</h2>
+<p>在选好范围后用下面这组命令替代快捷命令。若已经成功创建，请勿再次 define。把每行的 town_hall 都换成同一个区域 ID。</p>
+<pre><code>/rg define town_hall
+/rg addmember town_hall g:admin
+/rg addmember town_hall g:serverowner
+/rg flag town_hall block-break -g nonmembers deny
+/rg flag town_hall block-place -g nonmembers deny
+/rg info town_hall</code></pre>
+<p>可用 <code>/rg flag town_hall greeting 欢迎来到议事厅</code> 设置中文欢迎词。普通玩家不能加入此区的成员或所有者名单，否则也可能获得施工权。需要开放按钮或门时只针对实际交互调整，避免直接放开 build。</p>
+<h2>交付验收与撤销</h2>
+<p>分别用非 OP 公民、官吏和腐竹验证区域内、边界外、屋顶和地下。普通号在区内尝试放置、破坏与批量施工，在外面应恢复正常。若普通号能改，查旁路权限、OP、父子区域和优先级。若官吏不能改，查 Vault 的组解析、Residence、原版出生保护及叠加规则。</p>
+<p>本规则只处理玩家放置和破坏。防 TNT、苦力怕、火焰、流体、活塞或防止取走箱内物品需要另外检查相应规则，不能只依赖这两个标志。</p>
+<p>边界错误时腐竹重新选区后用 <code>/rg redefine town_hall</code>，随后检查标志。确需撤销且已备份时用 <code>/rg remove town_hall</code>。该操作解除保护，不会拆除建筑。</p>
+</template>
+
+<template id="staff-land" data-group="世界与建筑">
+<h1>私人领地与批量施工</h1>
+<p class="article-lead">未被保护且允许建造的野外可以直接施工。圈地用于保护已有或计划中的建筑。跨国建造仍需遵守服务器规则。</p>
+<h2>圈地失败或收费异常</h2>
+<p>先查 <code>/res limits</code>、<code>/res select size</code>、<code>/balance</code>。木锄选领地，木斧选 WorldEdit。按体积每格 1 铜钱，10 × 8 × 10 共 800 铜钱。公民最多 5 块，每块最大 X 32、Y 64、Z 32。Officer 放宽至世界实际范围，不代表自动免单。</p>
+<p>腐竹检查 <code>/lp user Steve permission check residence.group.citizen</code> 和 <code>/lp user Steve permission check residence.group.officer</code>，对照 Residence 的 groups.yml。检查是否选到其他领地、公共区或不允许创建的世界。删除领地不保证退费，别用删地排查。</p>
+<h2>允许合建，仍然不能替换</h2>
+<p>让领主站在目标领地内对指定玩家设置。建造、放置、破坏可以分别限制。替换已有方块通常同时需要破坏和放置权限。只授予确有需要的权限。</p>
+<pre><code>/res pset Steve build true
+/res pset Steve place true
+/res pset Steve destroy true</code></pre>
+<p>撤销时将对应的 true 改为 false，并重新测试。开箱另由 container 控制。再检查子领地及 WorldGuard 是否另有禁止标志。</p>
+<h2>批量操作被取消</h2>
+<p>普通玩家用 <code>//pos1</code>、<code>//pos2</code> 和 <code>//size</code> 核对选区。<code>//set stone</code>、<code>//replace stone glass</code> 的备用入口为 <code>/buildset stone</code>、<code>/buildreplace stone glass</code>。只支持已加载的长方体，选区体积最多 32768 格，单次实际变更最多 300 格。超过 300 格会在写入前拒绝。</p>
+<p>检查背包是否有足量普通材料，选区是否含容器、特殊方块、他人未授权领地或公共区。旧材料不返还，不能依赖普通玩家撤销。因崩服中断时先检查现场和日志，再决定是否恢复。</p>
+</template>
+
+<template id="staff-travel" data-group="世界与建筑">
+<h1>资源传送点、主城与大厅</h1>
+<p class="article-lead">主城是公共返回点，选国大厅只用于新人，资源点保存在独立的 resource 世界。三者互不替代。</p>
+<h2>资源点的增删改查 · 官吏或腐竹</h2>
+<p>先用 <code>/resource list</code> 查当前名称。可直接 <code>/resource 白桦营地</code> 进入该世界，再走到目标位置。若没有任何点，腐竹先用 <code>/mv list</code> 确认世界，使用 <code>/mvtp resource</code> 前往。</p>
+<ol><li>选远离岩浆、火、悬崖及私人领地的平整位置。脚下需为完整实心方块，脚和头部为空气。站好并朝向出口。</li><li>新增用 <code>/resource add 北岸</code>。名字限 1–18 个汉字、英文字母、数字、短横线或下划线，不能含空格。保留字为 list、menu、help、add、move、rename、remove。</li><li>改名用 <code>/resource rename 北岸 北岸驿站</code>。保留原位置，旧名字不再有效。</li><li>迁移时站在新位置输入 <code>/resource move 北岸驿站</code>。原名称不变。新打开的菜单会读取最新列表。</li><li>确需移除时执行 <code>/resource remove 北岸驿站 confirm</code>。只移除传送点，不删除世界或建筑。</li></ol>
+<p>让非 OP 玩家通过 <code>/menu</code> →「资源世界」及 <code>/resource 北岸驿站</code> 各测试一次，最后确认能用 <code>/capital</code> 返回。</p>
+<h2>落点失效或世界加载失败</h2>
+<p>先查 Multiverse 的世界名、加载状态、传送权限和 WorldGuard 的 entry、exit 标志。落脚地被挖掉或被封住会拒传，请迁移。重置资源世界前先撤离玩家、备份世界与已有点位，确认没有私人财产要保留。重置后旧坐标必须逐一重验。不要直接删除仍在使用的世界目录。</p>
+<h2>主城与新人大厅</h2>
+<p>官吏或腐竹站在主城安全位置执行 <code>/setcapital</code>，用 <code>/capital</code> 复测。新人大厅位置用 <code>/tkesethall</code> 设置，需要对应权限。核对 faction_hall 的范围，不要把主城设成冻结点。普通公民可用 <code>/tp Steve</code>，请求传送用 <code>/tpa Steve</code>。</p>
+</template>
+
+<template id="staff-stock" data-group="国库与经济">
+<h1>国库收购、仓库与核账</h1>
+<p class="article-lead">国库按实物入箱并增发铜钱。玩家间买卖走商店。<a href="prices.html">价目表</a>是初始建议价，游戏内价格优先。</p>
+<h2>新建和迁移仓库</h2>
+<ol><li>官吏在受保护区域内准备专用空单箱。避免双箱、漏斗、商店箱和自动分拣。确保非管理账号打不开箱子。</li><li>关上箱子，五格内对准它执行 <code>/treasury bind</code>。多个共用箱分别绑定。<code>/treasury bind WHEAT</code> 可建小麦专箱。专箱优先，空间不足时再找共用箱。</li><li><code>/treasury list</code> 查坐标和绑定。迁移前先清空，关箱并对准原箱输入 <code>/treasury unbind</code>，再绑定新箱。不要用 WorldEdit 移动绑定箱。</li></ol>
+<h2>调价和停收</h2>
+<p><code>/treasury price WHEAT 2.50</code> 每个收购 2.5 铜钱。<code>/treasury price WHEAT 0</code> 暂停，<code>/treasury price WHEAT 2</code> 恢复到 2。只接受目录内物品和最多两位小数。调价会使未确认报价失效。用 <code>/supply WHEAT</code> 核对，再用普通号少量试交。</p>
+<h2>有报价但不能成交</h2>
+<p>查看主手物品、数量、装备耐久和容器内容。报价 30 秒有效，期间不要换手。管理员打开箱子时该箱暂停入库。至少一个可用箱须能容纳整单，必要时分批上缴。物资不足、满箱、停收、未绑定、世界未加载和经济服务异常应分别排查。</p>
+<h2>扣货后没有到账</h2>
+<p>立即停止重复交易。腐竹按交易时间和 UUID 查 TKEWarehouse 日志中相同流水号的记录。<code>PAID</code> 表示付款接口已成功，先核余额和后续消费。<code>ROLLBACK</code> 表示接口拒付，检查物品是否已退回。<code>CHECK</code> 或只有 <code>BEGIN</code> 时，核对箱子、背包、余额及存档，不要直接补发。</p>
+<p>记录核账结果后再恢复收购。世界、背包和经济插件各自存档，崩服时不能假设三者同时保存。若自动化农场造成异常增发，先停收对应物资再调价。</p>
+</template>
+
+<template id="staff-money" data-group="国库与经济">
+<h1>玩家商店、税费与余额</h1>
+<p class="article-lead">先确认是 QuickShop 箱子、ChestShop 招牌、国库上缴还是玩家转账。只有商品交易涉及这里的交易税。</p>
+<h2>费用与测试</h2>
+<p>普通店新建 1000 铜钱，同商品改价 100，商品交易税 0.1%。使用两个非 OP 账号，分别记录开店前、开店后、改价后、试买后的余额。成交 1000 铜钱对应 1 铜钱税额，微额交易可能按插件精度取整。</p>
+<ul><li>QuickShop 的税率用 <code>0.001</code>，开店和改价走其原生配置。店主手持商品轻点空箱，核对价格和数量。</li><li>ChestShop 的税率用 <code>0.1</code>，创建和编辑收费由 TKECivic 处理。其原生开店费为 0，避免重复扣款。换商品或重建按新店处理。若没扣费，先查免单权限和插件是否启用。</li></ul>
+<h2>无法开店或无法购买</h2>
+<p>检查是否有余额、空箱、招牌空间、建造权及开店权限。不要在同一箱叠加商店、国库或其他锁箱工具。买家交易失败时查库存、背包空位、交易方向、店主资金、保护区交互与领地权限。不要把整片领地的 container 开给所有人。</p>
+<h2>余额显示不一致</h2>
+<p>腐竹在控制台用 <code>vault-info</code> 核对 Economy 为 EssentialsX Economy。查 <code>/balance</code> 和交易日志，区分计分板延迟与真实余额。确认没有重复的经济提供者。不要把历史 Vault 账本和 EssentialsX 数据叠加。</p>
+<p>若转账未到，复查完整账号、基岩版前缀、确认提示和双方余额。只有经过核账并有处理记录时才补偿。不要用覆盖余额代替差额修正。</p>
+</template>
+
+<template id="staff-audit" data-group="巡查与维护">
+<h1>破坏调查、回滚与申诉</h1>
+<p class="article-lead">先保存现场和证据，明确时间、范围与账号，再决定修复方式。记录中的账号并不自动等同于责任人。</p>
+<h2>查方块和容器 · 官吏</h2>
+<ol><li>记录世界和坐标，询问最后正常时间及是否允许合建。输入 <code>/co inspect</code> 打开检查模式，查受损方块和相邻方块，查看相关容器。完成后再次输入同一命令关闭。</li><li>以现场为中心，执行 <code>/co lookup t:2h r:10 a:block</code>。锁定账号后用 <code>/co lookup u:Steve t:2h r:10</code> 缩小范围。容器可用 <code>/co lookup t:2h r:10 a:container</code>。</li><li>核对是玩家、爆炸、流体、活塞还是插件编辑。部分插件批量写入可能没有逐格记录。查不到时保留现场，别在缺少证据时处罚。</li></ol>
+<h2>局部回滚 · 腐竹</h2>
+<p class="warning">以下命令会影响存档。示例中的 Steve、30 分钟、5 格必须换成核定范围。先备份并在正确世界站到现场，不使用全局回滚。</p>
+<pre><code>/co lookup u:Steve t:30m r:5 a:block
+/co rollback u:Steve t:30m r:5 a:block #preview
+/co cancel</code></pre>
+<p>预览后若范围正确，可重新预览并用 <code>/co apply</code> 应用。若版本不支持预览，先在备份副本验证。误改时停止现场活动，核对范围后使用对应的 <code>/co restore</code> 或恢复快照。不能仅靠方块回滚恢复经济余额、国籍和完整插件数据。</p>
+<h2>处罚与申诉</h2>
+<p>核对规则生效时间、许可记录、玩家 UUID、处罚插件与处置人。跨国违规按现行群规办理。保留处理依据、期限和申诉结论。多个插件可能注册同名处罚命令，先核对来源，避免双重封禁或漏解封。公开说明不附私人聊天和登录信息。</p>
+</template>
+
+<template id="staff-menu" data-group="巡查与维护">
+<h1>菜单、计分板与网页</h1>
+<h2>入口对应关系</h2>
+<ul><li><code>/nation</code> 和 <code>/menu</code> 由 DeluxeMenus 注册。国籍动作由 TKEGate 核实，菜单不执行权限管理命令。</li><li><code>/resource</code>、<code>/guide</code>、<code>/capital</code>、<code>/publicarea</code> 和普通玩家施工由 TKECivic 处理。<code>/supply</code> 与 <code>/treasury</code> 属于 TKEWarehouse。</li><li>菜单书为 ItemJoin 的可选物品。没有自动发书时可直接用 <code>/menu</code>。zMenu 不应重复注册相同命令。</li></ul>
+<h2>菜单打不开或点击无效</h2>
+<p>先试底层命令。能执行则查按钮、物品栏位置和左键动作。腐竹用 <code>/dm list</code> 确认 nation 与 game，核对 DeluxeMenus 的 config.yml 及 gui_menus 目录。仅调整菜单 YAML 后可用 <code>/dm reload</code>，检查日志是否解析失败。改 JAR 要完整重启。</p>
+<h2>欢迎语、提示或计分板有问题</h2>
+<p>TKECivic 的 region-names 将 WorldGuard 区域 ID 映射为中文。已设置 greeting 时使用原提示。Residence 旧领地可能另有自定义消息。确认离开再进入，检查是否重叠。随机提示默认每 8–18 分钟出现一次，检查 tips 和已选国状态。</p>
+<p>余额或前缀显示原始占位符时，查 PlaceholderAPI 的 Vault 和 LuckPerms 扩展是否加载，再核对玩家实际组、权重和 EssentialsXChat 格式。不要同时启用多个同名扩展。</p>
+<h2>网页没有更新</h2>
+<p>检查本地提交是否已推送到发布分支、静态站点部署是否成功，以及浏览器缓存。文章标题、正文与分享 ID 保持对应。价格页是静态基准价，改价后要另行维护。管理手册也是公开网页，不存放后台凭据或私有工单。</p>
+</template>
+
+<template id="staff-server" data-group="巡查与维护">
+<h1>开停服、性能与恢复</h1>
+<p class="article-lead">本章供腐竹维护。先确认是测试服还是正式服，记录改动、版本、备份位置与回退条件。</p>
+<h2>例行开服检查</h2>
+<ol><li>检查可用磁盘空间与最新备份。启动后等待控制台 Done，再查 <code>plugins</code>、<code>mv list</code>、<code>vault-info</code> 和 <code>dm list</code>。插件显示已加载不代表业务完全正常。</li><li>用普通账号验证登录、选国、建造边界、主城和资源点往返。小额试交或交易后核对箱子与余额。</li><li>停服前公告并暂停交易，执行 <code>save-all flush</code> 后 <code>stop</code>，等世界和数据库保存完成。不要用 PlugManX 或全服 reload 热换存档、经济、认证和权限插件。</li></ol>
+<h2>启动失败或插件变红</h2>
+<p>从 latest.log 找第一次错误及其 Caused by，核对 Java、Paper 和插件版本、依赖、重复 JAR 与 YAML 缩进。AuthMe 依赖未就绪时，选国、国库和管理功能会一起受影响。WorldEdit 先于 WorldGuard，CMILib 与 Residence 配套，Essentials 系列保持版本一致。</p>
+<p>依赖下载或公钥服务失败时检查时间、网络、证书和服务状态。不要通过关闭认证或证书验证解决。端口占用时查重复实例。若世界缺失，先核对目录、挂载和 Multiverse 配置，别用同名新世界覆盖。</p>
+<h2>卡顿、掉线或存档异常</h2>
+<p>用 <code>/tps</code>、<code>/mspt</code> 和 <code>/spark healthreport</code> 判断范围，区分全服 tick 慢、单人网络延迟和客户端渲染卡顿。重点检查资源世界新地形生成、漏斗与实体密集区、红石、批量施工及定时任务。一次调整一项并对比。分享诊断报告前审阅其中的信息。</p>
+<h2>备份和回退</h2>
+<p>在停服或一致性快照下备份全部世界、plugins、权限库、AuthMe、Essentials 玩家数据、商店、领地、国库绑定、CoreProtect 数据与服务器配置。另存外部数据库快照。定期在隔离目录试恢复，确认能启动及查账。</p>
+<p>错改配置时只恢复受影响文件；损坏的世界和跨库交易需要按同一时间点对齐。保留故障现场与最新数据，避免用测试服账户、面板配置或旧经济库覆盖线上。恢复后按开服清单复测并记录损失区间。</p>
+</template>
+
+  <dialog class="image-lightbox" id="image-lightbox" aria-label="文章图片预览">
+    <div class="lightbox-stage">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+      <button class="lightbox-arrow lightbox-previous" id="lightbox-previous" type="button" aria-label="上一张图片">‹</button>
+      <img class="lightbox-image" id="lightbox-image" alt="">
+      <button class="lightbox-arrow lightbox-next" id="lightbox-next" type="button" aria-label="下一张图片">›</button>
+      <p class="lightbox-caption" id="lightbox-caption" aria-live="polite"></p>
+      <span class="lightbox-counter" id="lightbox-counter"></span>
+    </div>
+  </dialog>
+
+</body>
+</html>
