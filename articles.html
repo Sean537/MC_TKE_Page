@@ -32,6 +32,65 @@
   <p>玩家交流群：QQ群 <strong>1091127792</strong>。</p>
 </template>
 
+<template id="article-land">
+  <h1>第一次圈地与合建</h1>
+  <p class="article-lead">先选国，再找地。以下用 <code>JianYe</code> 作领地名，用 <code>Steve</code> 作好友名，输入时换成自己的内容。</p>
+  <p class="warning"><strong>跨国建造须先获得许可。</strong>即使能成功圈地，也要遵守国界规则。未经许可在他国境内建造设施将封禁 3 天。</p>
+  <h2>圈下第一块地</h2>
+  <ol>
+    <li>在准备建家的地方输入 <code>/res info</code>，检查是否已有领主。避开大厅、道路和公共设施。</li>
+    <li>输入 <code>/res limits</code> 查看数量和尺寸上限，用 <code>/balance</code> 查余额。</li>
+    <li>站在预定中心，输入 <code>/res select 4 3 4</code> 试选小范围。三个数字是沿 X、Y、Z 方向向两边延伸的距离，记得把地下室和屋顶算进去。</li>
+    <li>用 <code>/res select size</code> 检查选区。范围太大就减小数字重新选。先核对服务器显示的计费规则与余额，再输入 <code>/res create JianYe</code>，创建时可能直接扣款。</li>
+    <li>用 <code>/res list</code> 检查名下领地，在房屋各层用 <code>/res info</code> 核对保护范围。</li>
+  </ol>
+  <h2>只让好友帮忙建造</h2>
+  <p>站在自己的领地里，输入 <code>/res pset Steve build true</code>。需要让对方开箱时，再单独输入 <code>/res pset Steve container true</code>。</p>
+  <p>要明确禁止对方建造或开箱，把对应命令末尾的 <code>true</code> 改成 <code>false</code>。请好友实际试一次，确认权限符合预期。</p>
+  <h2>转让已有领地</h2>
+  <p>市场开放后，用 <code>/res market list</code> 查在售领地，用 <code>/res market info JianYe</code> 核实范围和售价。买方确认后输入 <code>/res market buy JianYe</code>。</p>
+  <p>卖方先搬走私人物资，再用 <code>/res market sell JianYe 800</code> 按总价 800 挂牌。尚未成交时用 <code>/res market unsell JianYe</code> 撤下。示例价格仅供演示。</p>
+</template>
+
+<template id="article-trade">
+  <h1>查余额、转账与开店</h1>
+  <p class="article-lead">涉及钱款的命令可能立即成交。下文的玩家名和金额都是示例，功能与费用以服内实际开放情况为准。</p>
+  <h2>转账给另一位玩家</h2>
+  <ol>
+    <li>输入 <code>/balance</code> 查看余额。请对方确认完整游戏名，基岩版玩家要保留服内名字自带的前缀。</li>
+    <li>例如向 Steve 转 1，输入 <code>/pay Steve 1</code>。如果出现二次确认，先核对收款人和金额。</li>
+    <li>双方各查一次余额。对方确认收到后再支付余款。若没有回执，先查账，避免重复付款。</li>
+  </ol>
+  <h2>在箱子商店买卖</h2>
+  <p>看清招牌上的交易方向。店主<strong>出售</strong>时，你付钱拿货。店主<strong>收购</strong>时，你交货收钱。先核对物品、附魔、每份数量和每份价格。</p>
+  <p>在 QuickShop 商店，空手左键轻点箱子，按聊天提示输入数量。基岩版用攻击键轻点一次，别长按。如果没有数量提示，先确认商店类型，别反复点击。</p>
+  <h2>开一家出售店</h2>
+  <ol>
+    <li>开店权限开放后，在自己有建造权的地方放一个单箱，给商店牌留出空间。</li>
+    <li>手持要卖的物品轻点箱子，看到 QuickShop 询价后按提示输入售价。检查生成的商店牌，再把同款商品放入箱中。</li>
+    <li>请朋友试买一份，核对库存和到账金额。朋友无法交易时，请管理员检查领地保护与商店权限，别直接开放所有箱子。</li>
+  </ol>
+</template>
+
+<template id="article-menu">
+  <h1>选国与游戏菜单</h1>
+  <p class="article-lead">登录成功后打开聊天栏。Java 版默认按 T，基岩版点击聊天按钮。输入命令时请保留开头的半角斜杠。</p>
+  <h2>第一步 · 选择国籍</h2>
+  <p>输入 <code>/guoji</code> 打开国籍菜单。红色羊毛代表魏，绿色代表蜀，黄色代表吴。确认后左键单击或触屏点选，选定后不能自行改国。</p>
+  <p>看到加入成功的提示后，等待几秒让视野恢复。如果能转身移动，却在大厅边缘被拦下，请把提示截图发给管理员，无需反复选国。</p>
+  <h2>第二步 · 日常操作</h2>
+  <p>综合菜单开放后，输入 <code>/caidan</code>。点击下列按钮即可查询信息。若提示未知命令，可直接使用对应指令。</p>
+  <ul>
+    <li><strong>我的余额</strong> · <code>/balance</code> 查看可用资金。</li>
+    <li><strong>我的领地</strong> · <code>/res list</code> 核对自己的领地名称。</li>
+    <li><strong>脚下领地</strong> · <code>/res info</code> 查看所在位置的领主与权限。</li>
+    <li><strong>圈地上限</strong> · <code>/res limits</code> 查看可申请的范围。</li>
+    <li><strong>领地市场</strong> · <code>/res market list</code> 浏览在售领地。</li>
+  </ul>
+  <h2>遇到问题</h2>
+  <p>如果提示没有权限，请向玩家群提供游戏名、所在世界、操作时间、输入的命令和报错截图。请遮住登录密码，别发送注册或登录命令的完整截图。</p>
+</template>
+
 <template id="article-1">
   <h1>我国家安全部粉碎“伪汉”亡吴阴谋</h1>
   <h2>——联合魏国开展“净网排爆”专项行动，伪汉方面拒不认罪终尝败果</h2>
